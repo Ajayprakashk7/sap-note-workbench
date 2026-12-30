@@ -796,3 +796,38 @@ export function renderManualCsv(p: Plan): string {
     rows.push([m.id, m.phase, m.type, m.owner, m.system, String(m.transportable), String(m.blocking), String(m.effortMinutes), q(m.notes.join(";")), q(m.step), "", ""].join(","));
   return rows.join("\n") + "\n";
 }
+
+/** One vertex per note number, with prerequisites pointing to their dependents. */
+export function renderDot(input: Input, p: Plan): string {
+  const imported = new Set(input.notes.map(n => n.note));
+  const ids = new Set(imported);
+  const blocked = new Set(p.bulk.compatibility.filter(c => c.status === "blocked").map(c => c.note));
+  const wave = new Map<string, string>();
+  for (const w of p.bulk.waves) for (const id of w.notes) wave.set(id, w.id);
+  for (const w of p.bulk.reviewWaves ?? []) for (const id of w.notes) wave.set(id, w.id + " (review only)");
+
+  const quote = (s: string) => JSON.stringify(s);
+  const edges = new Set<string>();
+  const conflicts = new Set<string>();
+  for (const n of input.notes) {
+    for (const spec of n.prerequisites ?? []) {
+      const pre = parsePrerequisite(spec);
+      ids.add(pre.note);
+      const label = pre.version ? ` [label=${quote("v" + pre.version)}]` : "";
+      edges.add(`  ${quote(pre.note)} -> ${quote(n.note)}${label};`);
+    }
+    for (const other of n.conflicts ?? []) if (imported.has(other)) {
+      conflicts.add(n.note);
+      conflicts.add(other);
+    }
+  }
+
+  const lines = ["digraph prerequisites {", "  rankdir=LR;"];
+  for (const id of ids) {
+    const attrs = [`label=${quote(id + " / " + (wave.get(id) ?? "no wave"))}`];
+    if (blocked.has(id) || conflicts.has(id)) attrs.push('style=filled', 'fillcolor="mistyrose"', 'color="red"');
+    if (conflicts.has(id)) attrs.push("shape=octagon");
+    lines.push(`  ${quote(id)} [${attrs.join(", ")}];`);
+  }
+  return [...lines, ...edges, "}", ""].join("\n");
+}

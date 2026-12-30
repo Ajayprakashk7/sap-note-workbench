@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { plan, analyzeBulk, renderManualCsv, renderMarkdown, parseCsv } from "../dist/index.js";
+import { plan, analyzeBulk, renderDot, renderManualCsv, renderMarkdown, parseCsv } from "../dist/index.js";
 
 const sys = [
   { sid: "DEV", role: "DEV", kernel: "7.93", inventoryComplete:true, components: { SAP_BASIS: "758/2", S4CORE: "107/2" } },
@@ -90,4 +90,23 @@ test("performance: 500 fictional notes planned fast", () => {
   assert.equal(p.bulk.uniqueNotes, 500);
   assert.ok((p.bulk.reviewWaves??[]).length >= 10); assert.equal(p.bulk.waves.length,0);
   assert.ok(ms < 2000, `500 notes took ${ms}ms`);
+});
+
+test("DOT links prerequisites to dependents and marks both sides of a conflict", () => {
+  const input = inp([note(1), note(2, { prerequisites: ["1:1"] }),
+    note(3, { prerequisites: ["2@v1"], conflicts: ["1"] })]);
+  const dot = renderDot(input, plan(input));
+  assert.ok(dot.includes('"1" -> "2" [label="v1"];'));
+  assert.ok(dot.includes('"2" -> "3" [label="v1"];'));
+  assert.match(dot, /"1" \[label="1 \/ .*color="red".*shape=octagon/);
+  assert.match(dot, /"3" \[label="3 \/ .*color="red".*shape=octagon/);
+});
+
+test("DOT labels waves and quotes external prerequisite identifiers", () => {
+  const input = inp([note(1)]);
+  assert.match(renderDot(input, plan(input)), /"1" \[label="1 \/ WAVE-1"/);
+  const external = inp([note(2, { prerequisites: ['x"y:1'] })]);
+  const dot = renderDot(external, plan(external));
+  assert.ok(dot.includes('"x\\"y" -> "2"'));
+  assert.match(dot, /"2" \[label="2 \/ no wave".*color="red"/);
 });
