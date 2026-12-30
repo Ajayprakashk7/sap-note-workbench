@@ -4,14 +4,14 @@
 
 ## Executive summary (bulk funnel)
 
-- Notes: 4 unique (4 imported, 0 duplicates removed) · ready: 1 · blocked: 3 · unknown compatibility: 0 · manual-heavy: 0 · pruned: 0 · waves: 1
-- Estimated effort: 3.5h one-by-one vs 4.1h funnel (saved ~0h). Estimate only: 30 min human review/note one-by-one vs exception-only review + 5 min/note batch handling + wave overhead; manual effort 30 min/consolidated activity. Tune via config.effort. Not a measured saving.
+- Notes: 4 unique (4 imported, 0 duplicates removed) · automatic candidates for native SNOTE Batch Processing: 0 · blocked: 3 · unknown compatibility: 0 · manual-heavy: 0 · pruned: 0 · waves: 0
+- Estimated effort: 3.5h one-by-one vs 5.5h funnel (saved ~0h). Estimate only: 30 min human review/note one-by-one vs exception-only review + 5 min/note native SNOTE Batch Processing handling + wave overhead; manual effort 30 min/consolidated activity (nontransportable steps counted per system). Tune via config.effort. Not a measured saving.
 
 ## Funnel
 
 - imported: 4 remaining (0 removed)
 - deduplicated: 4 remaining (0 removed)
-- relevance + superseded/SP + implemented pruning: 4 remaining (0 removed)
+- relevance + superseded/SP + implemented pruning (obsolete-but-implemented kept): 4 remaining (0 removed)
 
 ## Compatibility matrix summary (note x system, pre-DEV check)
 
@@ -19,24 +19,29 @@
 - compatible: 6 cells
 - implemented: 1 cells
 
-## Waves (bundle compatible notes; TCI candidates flagged)
+## Waves for native SNOTE Batch Processing (topological order preserved; this tool prepares waves, SNOTE implements — it is not a replacement engine)
 
-- **WAVE-1** risk=medium components=SAP_BASIS notes=1 manual=1 tci=0 est=1.6h: 3001001
+- none
 
-## Manual activities register (consolidated across notes)
+## Manual activities register (transportable consolidated across notes; nontransportable per system, never across systems)
 
-- owner developer: 1 activities (0 blocking), 1 note-links, ~0.5h
-- owner functional-team: 2 activities (1 blocking), 2 note-links, ~1h
+- owner developer: 3 activities (0 blocking), 3 note-links, ~1.5h
+- owner functional-team: 4 activities (1 blocking), 4 note-links, ~2h
 
-- [ ] MA-1 (post) Run report ZEXAMPLE_SETUP in DEV · owner: developer · type: report-run · notes: 3001001
-- [ ] MA-3 (post) Verify customizing table content ZEXAMPLE_CUST · owner: functional-team · type: customizing · notes: 3001003
-- [ ] MA-2 (pre, blocking) Create customizing entry in ZEXAMPLE_CUST · owner: functional-team · type: customizing · notes: 3001002
+- [ ] MA-1 (post, DEV, nontransportable) Run report ZEXAMPLE_SETUP in DEV · owner: developer · type: report-run · notes: 3001001
+- [ ] MA-2 (post, PRD, nontransportable) Run report ZEXAMPLE_SETUP in DEV · owner: developer · type: report-run · notes: 3001001
+- [ ] MA-3 (post, QAS, nontransportable) Run report ZEXAMPLE_SETUP in DEV · owner: developer · type: report-run · notes: 3001001
+- [ ] MA-4 (post, DEV, nontransportable) Verify customizing table content ZEXAMPLE_CUST · owner: functional-team · type: customizing · notes: 3001003
+- [ ] MA-5 (post, PRD, nontransportable) Verify customizing table content ZEXAMPLE_CUST · owner: functional-team · type: customizing · notes: 3001003
+- [ ] MA-6 (post, QAS, nontransportable) Verify customizing table content ZEXAMPLE_CUST · owner: functional-team · type: customizing · notes: 3001003
+- [ ] MA-7 (pre, blocking, DEV, transportable) Create customizing entry in ZEXAMPLE_CUST · owner: functional-team · type: customizing · notes: 3001002
 
 ## Exceptions — human review only for these
 
-- 3001002: kernel 7.89 < 7.93
-- 3001003: S4CORE 107/2 < 107/4; irreversible
-- 3001004: conflicts with 3001002 in set
+- 3001001 v3: manual activity required — process/confirm manually in SNOTE, not an automatic candidate
+- 3001002 v1: manual activity required — process/confirm manually in SNOTE, not an automatic candidate; kernel 7.89 < 7.93
+- 3001003 v2: manual activity required — process/confirm manually in SNOTE, not an automatic candidate; S4CORE 107/2 < 107/4; prerequisite 3001002 is not an automatic candidate and exact-version completion in DEV is not proved; irreversible
+- 3001004 v1: conflicts with 3001002 in set
 
 ## Implementation order (prerequisites first)
 
@@ -68,18 +73,22 @@
 
 ## Manual-step checklist
 
-- [ ] (implementation (DEV)) note 3001001 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport
-- [ ] (post-implementation (DEV)) note 3001001 — Run report ZEXAMPLE_SETUP in DEV · owner: developer · evidence: screenshot/log + transport entry
+- [ ] (implementation (DEV)) note 3001001 — Implement individually in SNOTE in DEV (not an automatic candidate — see exceptions), assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport
+- [ ] (post-implementation (DEV)) note 3001001 — Run report ZEXAMPLE_SETUP in DEV · owner: developer · evidence: screenshot/log per system (nontransportable)
+- [ ] (post-implementation (QAS)) note 3001001 — Run report ZEXAMPLE_SETUP in DEV [repeat in QAS: nontransportable, never consolidated across systems] · owner: developer · evidence: screenshot/log in QAS
+- [ ] (post-implementation (PRD)) note 3001001 — Run report ZEXAMPLE_SETUP in DEV [repeat in PRD: nontransportable, never consolidated across systems] · owner: developer · evidence: screenshot/log in PRD
 - [ ] (transport) note 3001001 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4
-- [ ] (pre-implementation (DEV)) note 3001002 — Create customizing entry in ZEXAMPLE_CUST · owner: functional-team · evidence: screenshot/log + transport entry
-- [ ] (implementation (DEV)) note 3001002 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport
+- [ ] (pre-implementation (DEV)) note 3001002 — Create customizing entry in ZEXAMPLE_CUST · owner: functional-team · evidence: screenshot/log + transport entry (transportable)
+- [ ] (implementation (DEV)) note 3001002 — Implement individually in SNOTE in DEV (not an automatic candidate — see exceptions), assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport
 - [ ] (transport) note 3001002 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4
 - [ ] (post-import) note 3001002 — Restart system in agreed window, verify work processes and jobs · owner: basis-team · evidence: SM50/SM37 check
-- [ ] (pre-implementation (DEV)) note 3001003 — Import TCI package via SPAM, then implement in SNOTE · owner: basis-team · evidence: SPAM log
-- [ ] (implementation (DEV)) note 3001003 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport
-- [ ] (post-implementation (DEV)) note 3001003 — Verify customizing table content ZEXAMPLE_CUST · owner: functional-team · evidence: screenshot/log + transport entry
+- [ ] (pre-implementation (DEV)) note 3001003 — Import ready TCI package via SPAM, then implement in SNOTE · owner: basis-team · evidence: SPAM log
+- [ ] (implementation (DEV)) note 3001003 — Implement individually in SNOTE in DEV (not an automatic candidate — see exceptions), assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport
+- [ ] (post-implementation (DEV)) note 3001003 — Verify customizing table content ZEXAMPLE_CUST · owner: functional-team · evidence: screenshot/log per system (nontransportable)
+- [ ] (post-implementation (QAS)) note 3001003 — Verify customizing table content ZEXAMPLE_CUST [repeat in QAS: nontransportable, never consolidated across systems] · owner: functional-team · evidence: screenshot/log in QAS
+- [ ] (post-implementation (PRD)) note 3001003 — Verify customizing table content ZEXAMPLE_CUST [repeat in PRD: nontransportable, never consolidated across systems] · owner: functional-team · evidence: screenshot/log in PRD
 - [ ] (transport) note 3001003 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4
-- [ ] (implementation (DEV)) note 3001004 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport
+- [ ] (implementation (DEV)) note 3001004 — Implement individually in SNOTE in DEV (not an automatic candidate — see exceptions), assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport
 - [ ] (transport) note 3001004 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4
 
 ## Test plan
@@ -105,11 +114,11 @@
 - Note 3001002: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.
 - Note 3001004: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.
 - Note 3001003: IRREVERSIBLE — rollback is system restore or forward-fix note only; get explicit approval.
-- Manual steps: reverse customizing/table-content changes from recorded before-values in the checklist evidence.
+- Manual steps: reverse customizing/table-content changes from recorded before-values in the checklist evidence; nontransportable steps must be reversed per system.
 - If PRD import fails mid-sequence: stop, do not import later transports, assess with sap-import-guard before retrying.
 
 ## Input hashes (SHA-256)
 
-- notes.json: `79eccf2a89bd06c3dfb4c592fe05af48edaa2515f3b37313f0f1c1d3fa2d36ab`
+- notes.json: `8e5f7a3703bc25c7df587cbcc46eb2895b88cc2acfae118aba3372531af43227`
 - systems.json: `f38e581da14f016289c624be431bb5e99a6b68af265c1b98d1f44678661ce68b`
 - implemented.csv: `ceb26ecd15b944bf30fe7a8fbf2e77636e37d6d16cb984d85e05a9d100a456da`
