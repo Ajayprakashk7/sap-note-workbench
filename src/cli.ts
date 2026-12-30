@@ -1,0 +1,66 @@
+#!/usr/bin/env node
+import { writeFileSync, mkdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { loadInput, loadConfig, plan, renderMarkdown, renderHtml, renderManualCsv, diffPlans, VERSION, type Plan } from "./index.js";
+
+const args = process.argv.slice(2);
+const cmd = args[0];
+const flag = (n: string) => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : undefined; };
+const has = (n: string) => args.includes(n);
+if (!cmd || cmd === "--help" || cmd === "-h") {
+  console.log(`sap-note-workbench ${VERSION}
+Offline SAP Note implementation planning from user-supplied metadata.
+Never connects to SAP. Contains no SAP Note text.
+
+Usage:
+  sap-note-workbench plan <input-dir> [--as-of YYYY-MM-DD] [--out DIR] [--name NAME]
+                                      [--anonymise] [--fail-on no-go|caution|never] [--json]
+  sap-note-workbench diff <old-plan.json> <new-plan.json>
+
+Input dir: notes.json|notes.csv, systems.json|systems.csv,
+           implemented.csv|implemented.json (optional), config.json (optional)
+Exit: 0 GO, 1 GO-WITH-CAUTION/NO-GO per --fail-on, 2 INCOMPLETE/usage error`);
+  process.exit(cmd ? 0 : 2);
+}
+if (cmd === "diff") {
+  if (!args[1] || !args[2]) { console.error("diff needs two plan JSON files"); process.exit(2); }
+  const a = JSON.parse(readFileSync(args[1], "utf8")) as Plan;
+  const b = JSON.parse(readFileSync(args[2], "utf8")) as Plan;
+  console.log(JSON.stringify(diffPlans(a, b), null, 2));
+  process.exit(0);
+}
+if (cmd !== "plan" || !args[1]) { console.error("unknown command; try --help"); process.exit(2); }
+const dir = args[1];
+const asOf = flag("--as-of") ?? new Date().toISOString().slice(0, 10);
+let p: Plan;
+try { p = plan(loadInput(dir), asOf, loadConfig(dir)); }
+catch (e: any) { console.error(`input error: ${e.message}`); process.exit(2); }
+const anon = has("--anonymise");
+const out = flag("--out");
+if (out) {
+  mkdirSync(out, { recursive: true });
+  const name = flag("--name") ?? "note-plan";
+  writeFileSync(join(out, `${name}.md`), renderMarkdown(p, anon));
+  writeFileSync(join(out, `${name}.html`), renderHtml(p, anon));
+  writeFileSync(join(out, `${name}.json`), JSON.stringify(p, null, 2) + "\n");
+  writeFileSync(join(out, `${name}-manual-checklist.csv`), renderManualCsv(p));
+}
+if (has("--json")) console.log(JSON.stringify(p, null, 2));
+else {
+  console.log(`Verdict: ${p.verdict}  notes: ${p.order.length}  findings: ${p.findings.length}` +
+    ` (critical ${p.findings.filter(f => f.severity === "critical").length})`);
+  console.log(`Order: ${p.order.length > 20 ? p.order.slice(0, 20).join(" -> ") + ` -> … (${p.order.length} notes, full order in report)` : p.order.join(" -> ") || "none"}`);
+  if (p.bulk) { const e = p.bulk.executive;
+    console.log(`Bulk: ${e.total} unique, ${e.pruned} pruned, ${e.ready} ready in ${e.waves} wave(s), ${e.blocked} blocked, ${p.bulk.exceptions.length} exceptions for human review`);
+    console.log(`Manual activities: ${p.bulk.manualRegister.length} consolidated; estimated ${e.estimatedHoursOneByOne}h one-by-one vs ${e.estimatedHoursFunnel}h funnel (estimate)`);
+  }
+  for (const f of p.findings.slice(0, 30)) console.log(`  ${f.severity.toUpperCase()} ${f.rule}${f.note ? " note " + f.note : ""}: ${f.message}`);
+  if (p.findings.length > 30) console.log(`  …and ${p.findings.length - 30} more findings (see report)`);
+  if (out) console.log(`Evidence pack written to ${out}`);
+}
+const failOn = flag("--fail-on") ?? "no-go";
+if (p.verdict === "INCOMPLETE") process.exit(2);
+if (failOn === "never") process.exit(0);
+if (p.verdict === "NO-GO") process.exit(1);
+if (failOn === "caution" && p.verdict === "GO-WITH-CAUTION") process.exit(1);
+process.exit(0);
