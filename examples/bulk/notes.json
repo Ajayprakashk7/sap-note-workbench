@@ -1,0 +1,1735 @@
+[
+  {
+    "note": "3100000",
+    "version": "1",
+    "title": "Fictional bulk note 1",
+    "component": "S4CORE",
+    "priority": "hotnews",
+    "correctionInstructions": 1,
+    "objects": [
+      "PROG:ZBULK_0"
+    ],
+    "reversible": false,
+    "manualPre": [
+      "Create customizing entry in ZCUST"
+    ],
+    "manualPost": [
+      "Run report ZSETUP",
+      "Verify customizing table content",
+      "Check result with functional team"
+    ],
+    "status": "Obsolete",
+    "includedIn": "SAP_BASIS:758/9",
+    "tci": true,
+    "kernelMin": "7.99",
+    "downtime": true
+  },
+  {
+    "note": "3100001",
+    "version": "1",
+    "title": "Fictional bulk note 2",
+    "component": "SAP_BASIS",
+    "priority": "medium",
+    "correctionInstructions": 2,
+    "objects": [
+      "PROG:ZBULK_1"
+    ],
+    "reversible": true
+  },
+  {
+    "note": "3100002",
+    "version": "1",
+    "title": "Fictional bulk note 3",
+    "component": "SAP_BASIS",
+    "priority": "medium",
+    "correctionInstructions": 3,
+    "objects": [
+      "PROG:ZBULK_2"
+    ],
+    "reversible": true
+  },
+  {
+    "note": "3100003",
+    "version": "1",
+    "title": "Fictional bulk note 4",
+    "component": "S4CORE",
+    "priority": "medium",
+    "correctionInstructions": 4,
+    "objects": [
+      "PROG:ZBULK_3"
+    ],
+    "reversible": true
+  },
+  {
+    "note": "3100004",
+    "version": "1",
+    "title": "Fictional bulk note 5",
+    "component": "SAP_BASIS",
+    "priority": "medium",
+    "correctionInstructions": 1,
+    "objects": [
+      "PROG:ZBULK_4"
+    ],
+    "reversible": true,
+    "manualPost": [
+      "Run report ZSETUP"
+    ]
+  },
+  {
+    "note": "3100005",
+    "version": "1",
+    "title": "Fictional bulk note 6",
+    "component": "SAP_BASIS",
+    "priority": "high",
+    "correctionInstructions": 2,
+    "objects": [
+      "PROG:ZBULK_5"
+    ],
+    "reversible": true,
+    "manualPre": [
+      "Create customizing entry in ZCUST"
+    ]
+  },
+  {
+    "note": "3100006",
+    "version": "1",
+    "title": "Fictional bulk note 7",
+    "component": "S4CORE",
+    "priority": "medium",
+    "correctionInstructions": 3,
+    "objects": [
+      "PROG:ZBULK_6"
+    ],
+    "reversible": true
+  },
+  {
+    "note": "3100007",
+    "version": "1",
+    "title": "Fictional bulk note 8",
+    "component": "SAP_BASIS",
+    "priority": "medium",
+    "correctionInstructions": 4,
+    "objects": [
+      "PROG:ZBULK_7"
+    ],
+    "reversible": true
+  },
+  {
+    "note": "3100008",
+    "version": "1",
+    "title": "Fictional bulk note 9",
+    "component": "SAP_BASIS",
+    "priority": "medium",
+    "correctionInstructions": 1,
+    "objects": [
+      "PROG:ZBULK_8"
+    ],
+    "reversible": true,
+    "manualPost": [
+      "Run report ZSETUP"
+    ]
+  },
+  {
+    "note": "3100009",
+    "version": "1",
+    "title": "Fictional bulk note 10",
+    "component": "S4CORE",
+    "priority": "medium",
+    "correctionInstructions": 2,
+    "objects": [
+      "PROG:ZBULK_9"
+    ],
+    "reversible": true,
+    "prerequisites": [
+      "3100008"
+    ]
+  },
+  {
+    "note": "3100010",
+    "version": "1",
+    "title": "Fictional bulk note 11",
+    "component": "SAP_BASIS",
+    "priority": "high",
+    "correctionInstructions": 3,
+    "objects": [
+      "PROG:ZBULK_10"
+    ],
+    "reversible": true,
+    "manualPre": [
+      "Create customizing entry in ZCUST"
+    ],
+    "tci": true
+  },
+  {
+    "note": "3100011",
+    "version": "1",
+    "title": "Fictional bulk note 12",
+    "component": "SAP_BASIS",
+    "priority": "medium",
+    "correctionInstructions": 4,
+    "objects": [
+      "PROG:ZBULK_11"
+    ],
+    "reversible": true,
+    "status": "Obsolete"
+  },
+  {
+    "note": "3100012",
+    "version": "1",
+    "title": "Fictional bulk note 13",
+    "component": "S4CORE",
+    "priority": "medium",
+    "correctionInstructions": 1,
+    "objects": [
+      "PROG:ZBULK_12"
+    ],
+    "reversible": true,
+    "manualPost": [
+      "Run report ZSETUP"
+    ]
+  },
+  {
+    "note": "3100013",
+    "version": "1",
+    "title": "Fictional bulk note 14",
+    "component": "SAP_BASIS",
+    "priority": "medium",
+    "correctionInstructions": 2,
+    "objects": [
+      "PROG:ZBULK_13"
+    ],
+    "reversible": true,
+    "manualPost": [
+      "Verify customizing table content",
+      "Check result with functional team"
+    ]
+  },
+  {
+    "note": "3100014",
+    "version": "1",
+    "title": "Fictional bulk note 15",
+    "component": "SAP_BASIS",
+    "priority": "medium",
+    "correctionInstructions": 3,
+    "objects": [
+      "PROG:ZBULK_14"
+    ],
+    "reversible": true
+  },
+  {
+    "note": "3100015",
+    "version": "1",
+    "title": "Fictional bulk note 16",
+    "component": "S4CORE",
+    "priority": "high",
+    "correctionInstructions": 4,
+    "objects": [
+      "PROG:ZBULK_15"
+    ],
+    "reversible": true,
+    "manualPre": [
+      "Create customizing entry in ZCUST"
+    ],
+    "includedIn": "SAP_BASIS:758/9"
+  },
+  {
+    "note": "3100016",
+    "version": "1",
+    "title": "Fictional bulk note 17",
+    "component": "SAP_BASIS",
+    "priority": "medium",
+    "correctionInstructions": 1,
+    "objects": [
+      "PROG:ZBULK_16"
+    ],
+    "reversible": true,
+    "manualPost": [
+      "Run report ZSETUP"
+    ]
+  },
+  {
+    "note": "3100017",
+    "version": "1",
+    "title": "Fictional bulk note 18",
+    "component": "SAP_BASIS",
+    "priority": "hotnews",
+    "correctionInstructions": 2,
+    "objects": [
+      "PROG:ZBULK_17"
+    ],
+    "reversible": true
+  },
+  {
+    "note": "3100018",
+    "version": "1",
+    "title": "Fictional bulk note 19",
+    "component": "S4CORE",
+    "priority": "medium",
+    "correctionInstructions": 3,
+    "objects": [
+      "PROG:ZBULK_18"
+    ],
+    "reversible": true,
+    "prerequisites": [
+      "3100017"
+    ]
+  },
+  {
+    "note": "3100019",
+    "version": "1",
+    "title": "Fictional bulk note 20",
+    "component": "SAP_BASIS",
+    "priority": "medium",
+    "correctionInstructions": 4,
+    "objects": [
+      "PROG:ZBULK_19"
+    ],
+    "reversible": true,
+    "supersededBy": "3100018"
+  },
+  {
+    "note": "3100020",
+    "version": "1",
+    "title": "Fictional bulk note 21",
+    "component": "SAP_BASIS",
+    "priority": "high",
+    "correctionInstructions": 1,
+    "objects": [
+      "PROG:ZBULK_20"
+    ],
+    "reversible": true,
+    "manualPre": [
+      "Create customizing entry in ZCUST"
+    ],
+    "manualPost": [
+      "Run report ZSETUP"
+    ],
+    "tci": true
+  },
+  {
+    "note": "3100021",
+    "version": "1",
+    "title": "Fictional bulk note 22",
+    "component": "S4CORE",
+    "priority": "medium",
+    "correctionInstructions": 2,
+    "objects": [
+      "PROG:ZBULK_21"
+    ],
+    "reversible": true
+  },
+  {
+    "note": "3100022",
+    "version": "1",
+    "title": "Fictional bulk note 23",
+    "component": "SAP_BASIS",
+    "priority": "medium",
+    "correctionInstructions": 3,
+    "objects": [
+      "PROG:ZBULK_22"
+    ],
+    "reversible": true,
+    "status": "Obsolete"
+  },
+  {
+    "note": "3100023",
+    "version": "1",
+    "title": "Fictional bulk note 24",
+    "component": "SAP_BASIS",
+    "priority": "medium",
+    "correctionInstructions": 4,
+    "objects": [
+      "PROG:ZBULK_23"
+    ],
+    "reversible": false
+  },
+  {
+    "note": "3100024",
+    "version": "1",
+    "title": "Fictional bulk note 25",
+    "component": "S4CORE",
+    "priority": "medium",
+    "correctionInstructions": 1,
+    "objects": [
+      "PROG:ZBULK_24"
+    ],
+    "reversible": true,
+    "manualPost": [
+      "Run report ZSETUP"
+    ]
+  },
+  {
+    "note": "3100025",
+    "version": "1",
+    "title": "Fictional bulk note 26",
+    "component": "SAP_BASIS",
+    "priority": "high",
+    "correctionInstructions": 2,
+    "objects": [
+      "PROG:ZBULK_25"
+    ],
+    "reversible": true,
+    "manualPre": [
+      "Create customizing entry in ZCUST"
+    ]
+  },
+  {
+    "note": "3100026",
+    "version": "1",
+    "title": "Fictional bulk note 27",
+    "component": "SAP_BASIS",
+    "priority": "medium",
+    "correctionInstructions": 3,
+    "objects": [
+      "PROG:ZBULK_26"
+    ],
+    "reversible": true,
+    "manualPost": [
+      "Verify customizing table content",
+      "Check result with functional team"
+    ]
+  },
+  {
+    "note": "3100027",
+    "version": "1",
+    "title": "Fictional bulk note 28",
+    "component": "S4CORE",
+    "priority": "medium",
+    "correctionInstructions": 4,
+    "objects": [
+      "PROG:ZBULK_27"
+    ],
+    "reversible": true,
+    "prerequisites": [
+      "3100026"
+    ]
+  },
+  {
+    "note": "3100028",
+    "version": "1",
+    "title": "Fictional bulk note 29",
+    "component": "SAP_BASIS",
+    "priority": "medium",
+    "correctionInstructions": 1,
+    "objects": [
+      "PROG:ZBULK_28"
+    ],
+    "reversible": true,
+    "manualPost": [
+      "Run report ZSETUP"
+    ]
+  },
+  {
+    "note": "3100029",
+    "version": "1",
+    "title": "Fictional bulk note 30",
+    "component": "SAP_BASIS",
+    "priority": "medium",
+    "correctionInstructions": 2,
+    "objects": [
+      "PROG:ZBULK_29"
+    ],
+    "reversible": true,
+    "kernelMin": "7.99"
+  },
+  {
+    "note": "3100030",
+    "version": "1",
+    "title": "Fictional bulk note 31",
+    "component": "S4CORE",
+    "priority": "high",
+    "correctionInstructions": 3,
+    "objects": [
+      "PROG:ZBULK_30"
+    ],
+    "reversible": true,
+    "manualPre": [
+      "Create customizing entry in ZCUST"
+    ],
+    "includedIn": "SAP_BASIS:758/9",
+    "tci": true
+  },
+  {
+    "note": "3100031",
+    "version": "1",
+    "title": "Fictional bulk note 32",
+    "component": "SAP_BASIS",
+    "priority": "medium",
+    "correctionInstructions": 4,
+    "objects": [
+      "PROG:ZBULK_31"
+    ],
+    "reversible": true,
+    "downtime": true
+  },
+  {
+    "note": "3100032",
+    "version": "1",
+    "title": "Fictional bulk note 33",
+    "component": "SAP_BASIS",
+    "priority": "medium",
+    "correctionInstructions": 1,
+    "objects": [
+      "PROG:ZBULK_32"
+    ],
+    "reversible": true,
+    "manualPost": [
+      "Run report ZSETUP"
+    ]
+  },
+  {
+    "note": "3100033",
+    "version": "1",
+    "title": "Fictional bulk note 34",
+    "component": "S4CORE",
+    "priority": "medium",
+    "correctionInstructions": 2,
+    "objects": [
+      "PROG:ZBULK_33"
+    ],
+    "reversible": true,
+    "status": "Obsolete"
+  },
+  {
+    "note": "3100034",
+    "version": "1",
+    "title": "Fictional bulk note 35",
+    "component": "SAP_BASIS",
+    "priority": "hotnews",
+    "correctionInstructions": 3,
+    "objects": [
+      "PROG:ZBULK_34"
+    ],
+    "reversible": true
+  },
+  {
+    "note": "3100035",
+    "version": "1",
+    "title": "Fictional bulk note 36",
+    "component": "SAP_BASIS",
+    "priority": "high",
+    "correctionInstructions": 4,
+    "objects": [
+      "PROG:ZBULK_35"
+    ],
+    "reversible": true,
+    "manualPre": [
+      "Create customizing entry in ZCUST"
+    ]
+  },
+  {
+    "note": "3100036",
+    "version": "1",
+    "title": "Fictional bulk note 37",
+    "component": "S4CORE",
+    "priority": "medium",
+    "correctionInstructions": 1,
+    "objects": [
+      "PROG:ZBULK_36"
+    ],
+    "reversible": true,
+    "prerequisites": [
+      "3100035"
+    ],
+    "manualPost": [
+      "Run report ZSETUP"
+    ]
+  },
+  {
+    "note": "3100037",
+    "version": "1",
+    "title": "Fictional bulk note 38",
+    "component": "SAP_BASIS",
+    "priority": "medium",
+    "correctionInstructions": 2,
+    "objects": [
+      "PROG:ZBULK_37"
+    ],
+    "reversible": true
+  },
+  {
+    "note": "3100038",
+    "version": "1",
+    "title": "Fictional bulk note 39",
+    "component": "SAP_BASIS",
+    "priority": "medium",
+    "correctionInstructions": 3,
+    "objects": [
+      "PROG:ZBULK_38"
+    ],
+    "reversible": true,
+    "supersededBy": "3100037"
+  },
+  {
+    "note": "3100039",
+    "version": "1",
+    "title": "Fictional bulk note 40",
+    "component": "S4CORE",
+    "priority": "medium",
+    "correctionInstructions": 4,
+    "objects": [
+      "PROG:ZBULK_39"
+    ],
+    "reversible": true,
+    "manualPost": [
+      "Verify customizing table content",
+      "Check result with functional team"
+    ]
+  },
+  {
+    "note": "3100040",
+    "version": "1",
+    "title": "Fictional bulk note 41",
+    "component": "SAP_BASIS",
+    "priority": "high",
+    "correctionInstructions": 1,
+    "objects": [
+      "PROG:ZBULK_0"
+    ],
+    "reversible": true,
+    "manualPre": [
+      "Create customizing entry in ZCUST"
+    ],
+    "manualPost": [
+      "Run report ZSETUP"
+    ],
+    "tci": true
+  },
+  {
+    "note": "3100041",
+    "version": "1",
+    "title": "Fictional bulk note 42",
+    "component": "SAP_BASIS",
+    "priority": "medium",
+    "correctionInstructions": 2,
+    "objects": [
+      "PROG:ZBULK_1"
+    ],
+    "reversible": true
+  },
+  {
+    "note": "3100042",
+    "version": "1",
+    "title": "Fictional bulk note 43",
+    "component": "S4CORE",
+    "priority": "medium",
+    "correctionInstructions": 3,
+    "objects": [
+      "PROG:ZBULK_2"
+    ],
+    "reversible": true
+  },
+  {
+    "note": "3100043",
+    "version": "1",
+    "title": "Fictional bulk note 44",
+    "component": "SAP_BASIS",
+    "priority": "medium",
+    "correctionInstructions": 4,
+    "objects": [
+      "PROG:ZBULK_3"
+    ],
+    "reversible": true
+  },
+  {
+    "note": "3100044",
+    "version": "1",
+    "title": "Fictional bulk note 45",
+    "component": "SAP_BASIS",
+    "priority": "medium",
+    "correctionInstructions": 1,
+    "objects": [
+      "PROG:ZBULK_4"
+    ],
+    "reversible": true,
+    "manualPost": [
+      "Run report ZSETUP"
+    ],
+    "status": "Obsolete"
+  },
+  {
+    "note": "3100045",
+    "version": "1",
+    "title": "Fictional bulk note 46",
+    "component": "S4CORE",
+    "priority": "high",
+    "correctionInstructions": 2,
+    "objects": [
+      "PROG:ZBULK_5"
+    ],
+    "reversible": true,
+    "prerequisites": [
+      "3100044"
+    ],
+    "manualPre": [
+      "Create customizing entry in ZCUST"
+    ],
+    "includedIn": "SAP_BASIS:758/9"
+  },
+  {
+    "note": "3100046",
+    "version": "1",
+    "title": "Fictional bulk note 47",
+    "component": "SAP_BASIS",
+    "priority": "medium",
+    "correctionInstructions": 3,
+    "objects": [
+      "PROG:ZBULK_6"
+    ],
+    "reversible": false
+  },
+  {
+    "note": "3100047",
+    "version": "1",
+    "title": "Fictional bulk note 48",
+    "component": "SAP_BASIS",
+    "priority": "medium",
+    "correctionInstructions": 4,
+    "objects": [
+      "PROG:ZBULK_7"
+    ],
+    "reversible": true
+  },
+  {
+    "note": "3100048",
+    "version": "1",
+    "title": "Fictional bulk note 49",
+    "component": "S4CORE",
+    "priority": "medium",
+    "correctionInstructions": 1,
+    "objects": [
+      "PROG:ZBULK_8"
+    ],
+    "reversible": true,
+    "manualPost": [
+      "Run report ZSETUP"
+    ]
+  },
+  {
+    "note": "3100049",
+    "version": "1",
+    "title": "Fictional bulk note 50",
+    "component": "SAP_BASIS",
+    "priority": "medium",
+    "correctionInstructions": 2,
+    "objects": [
+      "PROG:ZBULK_9"
+    ],
+    "reversible": true
+  },
+  {
+    "note": "3100050",
+    "version": "1",
+    "title": "Fictional bulk note 51",
+    "component": "SAP_BASIS",
+    "priority": "high",
+    "correctionInstructions": 3,
+    "objects": [
+      "PROG:ZBULK_10"
+    ],
+    "reversible": true,
+    "manualPre": [
+      "Create customizing entry in ZCUST"
+    ],
+    "tci": true
+  },
+  {
+    "note": "3100051",
+    "version": "1",
+    "title": "Fictional bulk note 52",
+    "component": "S4CORE",
+    "priority": "hotnews",
+    "correctionInstructions": 4,
+    "objects": [
+      "PROG:ZBULK_11"
+    ],
+    "reversible": true
+  },
+  {
+    "note": "3100052",
+    "version": "1",
+    "title": "Fictional bulk note 53",
+    "component": "SAP_BASIS",
+    "priority": "medium",
+    "correctionInstructions": 1,
+    "objects": [
+      "PROG:ZBULK_12"
+    ],
+    "reversible": true,
+    "manualPost": [
+      "Run report ZSETUP",
+      "Verify customizing table content",
+      "Check result with functional team"
+    ]
+  },
+  {
+    "note": "3100053",
+    "version": "1",
+    "title": "Fictional bulk note 54",
+    "component": "SAP_BASIS",
+    "priority": "medium",
+    "correctionInstructions": 2,
+    "objects": [
+      "PROG:ZBULK_13"
+    ],
+    "reversible": true
+  },
+  {
+    "note": "3100054",
+    "version": "1",
+    "title": "Fictional bulk note 55",
+    "component": "S4CORE",
+    "priority": "medium",
+    "correctionInstructions": 3,
+    "objects": [
+      "PROG:ZBULK_14"
+    ],
+    "reversible": true,
+    "prerequisites": [
+      "3100053"
+    ]
+  },
+  {
+    "note": "3100055",
+    "version": "1",
+    "title": "Fictional bulk note 56",
+    "component": "SAP_BASIS",
+    "priority": "high",
+    "correctionInstructions": 4,
+    "objects": [
+      "PROG:ZBULK_15"
+    ],
+    "reversible": true,
+    "manualPre": [
+      "Create customizing entry in ZCUST"
+    ],
+    "status": "Obsolete"
+  },
+  {
+    "note": "3100056",
+    "version": "1",
+    "title": "Fictional bulk note 57",
+    "component": "SAP_BASIS",
+    "priority": "medium",
+    "correctionInstructions": 1,
+    "objects": [
+      "PROG:ZBULK_16"
+    ],
+    "reversible": true,
+    "manualPost": [
+      "Run report ZSETUP"
+    ]
+  },
+  {
+    "note": "3100057",
+    "version": "1",
+    "title": "Fictional bulk note 58",
+    "component": "S4CORE",
+    "priority": "medium",
+    "correctionInstructions": 2,
+    "objects": [
+      "PROG:ZBULK_17"
+    ],
+    "reversible": true,
+    "supersededBy": "3100056"
+  },
+  {
+    "note": "3100058",
+    "version": "1",
+    "title": "Fictional bulk note 59",
+    "component": "SAP_BASIS",
+    "priority": "medium",
+    "correctionInstructions": 3,
+    "objects": [
+      "PROG:ZBULK_18"
+    ],
+    "reversible": true,
+    "kernelMin": "7.99"
+  },
+  {
+    "note": "3100059",
+    "version": "1",
+    "title": "Fictional bulk note 60",
+    "component": "SAP_BASIS",
+    "priority": "medium",
+    "correctionInstructions": 4,
+    "objects": [
+      "PROG:ZBULK_19"
+    ],
+    "reversible": true
+  },
+  {
+    "note": "3100060",
+    "version": "1",
+    "title": "Fictional bulk note 61",
+    "component": "S4CORE",
+    "priority": "high",
+    "correctionInstructions": 1,
+    "objects": [
+      "PROG:ZBULK_20"
+    ],
+    "reversible": true,
+    "manualPre": [
+      "Create customizing entry in ZCUST"
+    ],
+    "manualPost": [
+      "Run report ZSETUP"
+    ],
+    "includedIn": "SAP_BASIS:758/9",
+    "tci": true
+  },
+  {
+    "note": "3100061",
+    "version": "1",
+    "title": "Fictional bulk note 62",
+    "component": "SAP_BASIS",
+    "priority": "medium",
+    "correctionInstructions": 2,
+    "objects": [
+      "PROG:ZBULK_21"
+    ],
+    "reversible": true
+  },
+  {
+    "note": "3100062",
+    "version": "1",
+    "title": "Fictional bulk note 63",
+    "component": "SAP_BASIS",
+    "priority": "medium",
+    "correctionInstructions": 3,
+    "objects": [
+      "PROG:ZBULK_22"
+    ],
+    "reversible": true,
+    "downtime": true
+  },
+  {
+    "note": "3100063",
+    "version": "1",
+    "title": "Fictional bulk note 64",
+    "component": "S4CORE",
+    "priority": "medium",
+    "correctionInstructions": 4,
+    "objects": [
+      "PROG:ZBULK_23"
+    ],
+    "reversible": true,
+    "prerequisites": [
+      "3100062"
+    ]
+  },
+  {
+    "note": "3100064",
+    "version": "1",
+    "title": "Fictional bulk note 65",
+    "component": "SAP_BASIS",
+    "priority": "medium",
+    "correctionInstructions": 1,
+    "objects": [
+      "PROG:ZBULK_24"
+    ],
+    "reversible": true,
+    "manualPost": [
+      "Run report ZSETUP"
+    ]
+  },
+  {
+    "note": "3100065",
+    "version": "1",
+    "title": "Fictional bulk note 66",
+    "component": "SAP_BASIS",
+    "priority": "high",
+    "correctionInstructions": 2,
+    "objects": [
+      "PROG:ZBULK_25"
+    ],
+    "reversible": true,
+    "manualPre": [
+      "Create customizing entry in ZCUST"
+    ],
+    "manualPost": [
+      "Verify customizing table content",
+      "Check result with functional team"
+    ]
+  },
+  {
+    "note": "3100066",
+    "version": "1",
+    "title": "Fictional bulk note 67",
+    "component": "S4CORE",
+    "priority": "medium",
+    "correctionInstructions": 3,
+    "objects": [
+      "PROG:ZBULK_26"
+    ],
+    "reversible": true,
+    "status": "Obsolete"
+  },
+  {
+    "note": "3100067",
+    "version": "1",
+    "title": "Fictional bulk note 68",
+    "component": "SAP_BASIS",
+    "priority": "medium",
+    "correctionInstructions": 4,
+    "objects": [
+      "PROG:ZBULK_27"
+    ],
+    "reversible": true
+  },
+  {
+    "note": "3100068",
+    "version": "1",
+    "title": "Fictional bulk note 69",
+    "component": "SAP_BASIS",
+    "priority": "hotnews",
+    "correctionInstructions": 1,
+    "objects": [
+      "PROG:ZBULK_28"
+    ],
+    "reversible": true,
+    "manualPost": [
+      "Run report ZSETUP"
+    ]
+  },
+  {
+    "note": "3100069",
+    "version": "1",
+    "title": "Fictional bulk note 70",
+    "component": "S4CORE",
+    "priority": "medium",
+    "correctionInstructions": 2,
+    "objects": [
+      "PROG:ZBULK_29"
+    ],
+    "reversible": false
+  },
+  {
+    "note": "3100070",
+    "version": "1",
+    "title": "Fictional bulk note 71",
+    "component": "SAP_BASIS",
+    "priority": "high",
+    "correctionInstructions": 3,
+    "objects": [
+      "PROG:ZBULK_30"
+    ],
+    "reversible": true,
+    "manualPre": [
+      "Create customizing entry in ZCUST"
+    ],
+    "tci": true
+  },
+  {
+    "note": "3100071",
+    "version": "1",
+    "title": "Fictional bulk note 72",
+    "component": "SAP_BASIS",
+    "priority": "medium",
+    "correctionInstructions": 4,
+    "objects": [
+      "PROG:ZBULK_31"
+    ],
+    "reversible": true
+  },
+  {
+    "note": "3100072",
+    "version": "1",
+    "title": "Fictional bulk note 73",
+    "component": "S4CORE",
+    "priority": "medium",
+    "correctionInstructions": 1,
+    "objects": [
+      "PROG:ZBULK_32"
+    ],
+    "reversible": true,
+    "prerequisites": [
+      "3100071"
+    ],
+    "manualPost": [
+      "Run report ZSETUP"
+    ]
+  },
+  {
+    "note": "3100073",
+    "version": "1",
+    "title": "Fictional bulk note 74",
+    "component": "SAP_BASIS",
+    "priority": "medium",
+    "correctionInstructions": 2,
+    "objects": [
+      "PROG:ZBULK_33"
+    ],
+    "reversible": true
+  },
+  {
+    "note": "3100074",
+    "version": "1",
+    "title": "Fictional bulk note 75",
+    "component": "SAP_BASIS",
+    "priority": "medium",
+    "correctionInstructions": 3,
+    "objects": [
+      "PROG:ZBULK_34"
+    ],
+    "reversible": true
+  },
+  {
+    "note": "3100075",
+    "version": "1",
+    "title": "Fictional bulk note 76",
+    "component": "S4CORE",
+    "priority": "high",
+    "correctionInstructions": 4,
+    "objects": [
+      "PROG:ZBULK_35"
+    ],
+    "reversible": true,
+    "manualPre": [
+      "Create customizing entry in ZCUST"
+    ],
+    "includedIn": "SAP_BASIS:758/9"
+  },
+  {
+    "note": "3100076",
+    "version": "1",
+    "title": "Fictional bulk note 77",
+    "component": "SAP_BASIS",
+    "priority": "medium",
+    "correctionInstructions": 1,
+    "objects": [
+      "PROG:ZBULK_36"
+    ],
+    "reversible": true,
+    "manualPost": [
+      "Run report ZSETUP"
+    ],
+    "supersededBy": "3100075"
+  },
+  {
+    "note": "3100077",
+    "version": "1",
+    "title": "Fictional bulk note 78",
+    "component": "SAP_BASIS",
+    "priority": "medium",
+    "correctionInstructions": 2,
+    "objects": [
+      "PROG:ZBULK_37"
+    ],
+    "reversible": true,
+    "status": "Obsolete"
+  },
+  {
+    "note": "3100078",
+    "version": "1",
+    "title": "Fictional bulk note 79",
+    "component": "S4CORE",
+    "priority": "medium",
+    "correctionInstructions": 3,
+    "objects": [
+      "PROG:ZBULK_38"
+    ],
+    "reversible": true,
+    "manualPost": [
+      "Verify customizing table content",
+      "Check result with functional team"
+    ]
+  },
+  {
+    "note": "3100079",
+    "version": "1",
+    "title": "Fictional bulk note 80",
+    "component": "SAP_BASIS",
+    "priority": "medium",
+    "correctionInstructions": 4,
+    "objects": [
+      "PROG:ZBULK_39"
+    ],
+    "reversible": true
+  },
+  {
+    "note": "3100080",
+    "version": "1",
+    "title": "Fictional bulk note 81",
+    "component": "SAP_BASIS",
+    "priority": "high",
+    "correctionInstructions": 1,
+    "objects": [
+      "PROG:ZBULK_0"
+    ],
+    "reversible": true,
+    "manualPre": [
+      "Create customizing entry in ZCUST"
+    ],
+    "manualPost": [
+      "Run report ZSETUP"
+    ],
+    "tci": true
+  },
+  {
+    "note": "3100081",
+    "version": "1",
+    "title": "Fictional bulk note 82",
+    "component": "S4CORE",
+    "priority": "medium",
+    "correctionInstructions": 2,
+    "objects": [
+      "PROG:ZBULK_1"
+    ],
+    "reversible": true,
+    "prerequisites": [
+      "3100080"
+    ]
+  },
+  {
+    "note": "3100082",
+    "version": "1",
+    "title": "Fictional bulk note 83",
+    "component": "SAP_BASIS",
+    "priority": "medium",
+    "correctionInstructions": 3,
+    "objects": [
+      "PROG:ZBULK_2"
+    ],
+    "reversible": true
+  },
+  {
+    "note": "3100083",
+    "version": "1",
+    "title": "Fictional bulk note 84",
+    "component": "SAP_BASIS",
+    "priority": "medium",
+    "correctionInstructions": 4,
+    "objects": [
+      "PROG:ZBULK_3"
+    ],
+    "reversible": true
+  },
+  {
+    "note": "3100084",
+    "version": "1",
+    "title": "Fictional bulk note 85",
+    "component": "S4CORE",
+    "priority": "medium",
+    "correctionInstructions": 1,
+    "objects": [
+      "PROG:ZBULK_4"
+    ],
+    "reversible": true,
+    "manualPost": [
+      "Run report ZSETUP"
+    ]
+  },
+  {
+    "note": "3100085",
+    "version": "1",
+    "title": "Fictional bulk note 86",
+    "component": "SAP_BASIS",
+    "priority": "hotnews",
+    "correctionInstructions": 2,
+    "objects": [
+      "PROG:ZBULK_5"
+    ],
+    "reversible": true,
+    "manualPre": [
+      "Create customizing entry in ZCUST"
+    ]
+  },
+  {
+    "note": "3100086",
+    "version": "1",
+    "title": "Fictional bulk note 87",
+    "component": "SAP_BASIS",
+    "priority": "medium",
+    "correctionInstructions": 3,
+    "objects": [
+      "PROG:ZBULK_6"
+    ],
+    "reversible": true
+  },
+  {
+    "note": "3100087",
+    "version": "1",
+    "title": "Fictional bulk note 88",
+    "component": "S4CORE",
+    "priority": "medium",
+    "correctionInstructions": 4,
+    "objects": [
+      "PROG:ZBULK_7"
+    ],
+    "reversible": true,
+    "kernelMin": "7.99"
+  },
+  {
+    "note": "3100088",
+    "version": "1",
+    "title": "Fictional bulk note 89",
+    "component": "SAP_BASIS",
+    "priority": "medium",
+    "correctionInstructions": 1,
+    "objects": [
+      "PROG:ZBULK_8"
+    ],
+    "reversible": true,
+    "manualPost": [
+      "Run report ZSETUP"
+    ],
+    "status": "Obsolete"
+  },
+  {
+    "note": "3100089",
+    "version": "1",
+    "title": "Fictional bulk note 90",
+    "component": "SAP_BASIS",
+    "priority": "medium",
+    "correctionInstructions": 2,
+    "objects": [
+      "PROG:ZBULK_9"
+    ],
+    "reversible": true
+  },
+  {
+    "note": "3100090",
+    "version": "1",
+    "title": "Fictional bulk note 91",
+    "component": "S4CORE",
+    "priority": "high",
+    "correctionInstructions": 3,
+    "objects": [
+      "PROG:ZBULK_10"
+    ],
+    "reversible": true,
+    "prerequisites": [
+      "3100089"
+    ],
+    "manualPre": [
+      "Create customizing entry in ZCUST"
+    ],
+    "includedIn": "SAP_BASIS:758/9",
+    "tci": true
+  },
+  {
+    "note": "3100091",
+    "version": "1",
+    "title": "Fictional bulk note 92",
+    "component": "SAP_BASIS",
+    "priority": "medium",
+    "correctionInstructions": 4,
+    "objects": [
+      "PROG:ZBULK_11"
+    ],
+    "reversible": true,
+    "manualPost": [
+      "Verify customizing table content",
+      "Check result with functional team"
+    ]
+  },
+  {
+    "note": "3100092",
+    "version": "1",
+    "title": "Fictional bulk note 93",
+    "component": "SAP_BASIS",
+    "priority": "medium",
+    "correctionInstructions": 1,
+    "objects": [
+      "PROG:ZBULK_12"
+    ],
+    "reversible": false,
+    "manualPost": [
+      "Run report ZSETUP"
+    ]
+  },
+  {
+    "note": "3100093",
+    "version": "1",
+    "title": "Fictional bulk note 94",
+    "component": "S4CORE",
+    "priority": "medium",
+    "correctionInstructions": 2,
+    "objects": [
+      "PROG:ZBULK_13"
+    ],
+    "reversible": true,
+    "downtime": true
+  },
+  {
+    "note": "3100094",
+    "version": "1",
+    "title": "Fictional bulk note 95",
+    "component": "SAP_BASIS",
+    "priority": "medium",
+    "correctionInstructions": 3,
+    "objects": [
+      "PROG:ZBULK_14"
+    ],
+    "reversible": true
+  },
+  {
+    "note": "3100095",
+    "version": "1",
+    "title": "Fictional bulk note 96",
+    "component": "SAP_BASIS",
+    "priority": "high",
+    "correctionInstructions": 4,
+    "objects": [
+      "PROG:ZBULK_15"
+    ],
+    "reversible": true,
+    "manualPre": [
+      "Create customizing entry in ZCUST"
+    ],
+    "supersededBy": "3100094"
+  },
+  {
+    "note": "3100096",
+    "version": "1",
+    "title": "Fictional bulk note 97",
+    "component": "S4CORE",
+    "priority": "medium",
+    "correctionInstructions": 1,
+    "objects": [
+      "PROG:ZBULK_16"
+    ],
+    "reversible": true,
+    "manualPost": [
+      "Run report ZSETUP"
+    ]
+  },
+  {
+    "note": "3100097",
+    "version": "1",
+    "title": "Fictional bulk note 98",
+    "component": "SAP_BASIS",
+    "priority": "medium",
+    "correctionInstructions": 2,
+    "objects": [
+      "PROG:ZBULK_17"
+    ],
+    "reversible": true
+  },
+  {
+    "note": "3100098",
+    "version": "1",
+    "title": "Fictional bulk note 99",
+    "component": "SAP_BASIS",
+    "priority": "medium",
+    "correctionInstructions": 3,
+    "objects": [
+      "PROG:ZBULK_18"
+    ],
+    "reversible": true
+  },
+  {
+    "note": "3100099",
+    "version": "1",
+    "title": "Fictional bulk note 100",
+    "component": "S4CORE",
+    "priority": "medium",
+    "correctionInstructions": 4,
+    "objects": [
+      "PROG:ZBULK_19"
+    ],
+    "reversible": true,
+    "prerequisites": [
+      "3100098"
+    ],
+    "status": "Obsolete"
+  },
+  {
+    "note": "3100100",
+    "version": "1",
+    "title": "Fictional bulk note 101",
+    "component": "SAP_BASIS",
+    "priority": "high",
+    "correctionInstructions": 1,
+    "objects": [
+      "PROG:ZBULK_20"
+    ],
+    "reversible": true,
+    "manualPre": [
+      "Create customizing entry in ZCUST"
+    ],
+    "manualPost": [
+      "Run report ZSETUP"
+    ],
+    "tci": true
+  },
+  {
+    "note": "3100101",
+    "version": "1",
+    "title": "Fictional bulk note 102",
+    "component": "SAP_BASIS",
+    "priority": "medium",
+    "correctionInstructions": 2,
+    "objects": [
+      "PROG:ZBULK_21"
+    ],
+    "reversible": true
+  },
+  {
+    "note": "3100102",
+    "version": "1",
+    "title": "Fictional bulk note 103",
+    "component": "S4CORE",
+    "priority": "hotnews",
+    "correctionInstructions": 3,
+    "objects": [
+      "PROG:ZBULK_22"
+    ],
+    "reversible": true
+  },
+  {
+    "note": "3100103",
+    "version": "1",
+    "title": "Fictional bulk note 104",
+    "component": "SAP_BASIS",
+    "priority": "medium",
+    "correctionInstructions": 4,
+    "objects": [
+      "PROG:ZBULK_23"
+    ],
+    "reversible": true
+  },
+  {
+    "note": "3100104",
+    "version": "1",
+    "title": "Fictional bulk note 105",
+    "component": "SAP_BASIS",
+    "priority": "medium",
+    "correctionInstructions": 1,
+    "objects": [
+      "PROG:ZBULK_24"
+    ],
+    "reversible": true,
+    "manualPost": [
+      "Run report ZSETUP",
+      "Verify customizing table content",
+      "Check result with functional team"
+    ]
+  },
+  {
+    "note": "3100105",
+    "version": "1",
+    "title": "Fictional bulk note 106",
+    "component": "S4CORE",
+    "priority": "high",
+    "correctionInstructions": 2,
+    "objects": [
+      "PROG:ZBULK_25"
+    ],
+    "reversible": true,
+    "manualPre": [
+      "Create customizing entry in ZCUST"
+    ],
+    "includedIn": "SAP_BASIS:758/9"
+  },
+  {
+    "note": "3100106",
+    "version": "1",
+    "title": "Fictional bulk note 107",
+    "component": "SAP_BASIS",
+    "priority": "medium",
+    "correctionInstructions": 3,
+    "objects": [
+      "PROG:ZBULK_26"
+    ],
+    "reversible": true
+  },
+  {
+    "note": "3100107",
+    "version": "1",
+    "title": "Fictional bulk note 108",
+    "component": "SAP_BASIS",
+    "priority": "medium",
+    "correctionInstructions": 4,
+    "objects": [
+      "PROG:ZBULK_27"
+    ],
+    "reversible": true
+  },
+  {
+    "note": "3100108",
+    "version": "1",
+    "title": "Fictional bulk note 109",
+    "component": "S4CORE",
+    "priority": "medium",
+    "correctionInstructions": 1,
+    "objects": [
+      "PROG:ZBULK_28"
+    ],
+    "reversible": true,
+    "prerequisites": [
+      "3100107"
+    ],
+    "manualPost": [
+      "Run report ZSETUP"
+    ]
+  },
+  {
+    "note": "3100109",
+    "version": "1",
+    "title": "Fictional bulk note 110",
+    "component": "SAP_BASIS",
+    "priority": "medium",
+    "correctionInstructions": 2,
+    "objects": [
+      "PROG:ZBULK_29"
+    ],
+    "reversible": true
+  },
+  {
+    "note": "3100110",
+    "version": "1",
+    "title": "Fictional bulk note 111",
+    "component": "SAP_BASIS",
+    "priority": "high",
+    "correctionInstructions": 3,
+    "objects": [
+      "PROG:ZBULK_30"
+    ],
+    "reversible": true,
+    "manualPre": [
+      "Create customizing entry in ZCUST"
+    ],
+    "status": "Obsolete",
+    "tci": true
+  },
+  {
+    "note": "3100111",
+    "version": "1",
+    "title": "Fictional bulk note 112",
+    "component": "S4CORE",
+    "priority": "medium",
+    "correctionInstructions": 4,
+    "objects": [
+      "PROG:ZBULK_31"
+    ],
+    "reversible": true
+  },
+  {
+    "note": "3100112",
+    "version": "1",
+    "title": "Fictional bulk note 113",
+    "component": "SAP_BASIS",
+    "priority": "medium",
+    "correctionInstructions": 1,
+    "objects": [
+      "PROG:ZBULK_32"
+    ],
+    "reversible": true,
+    "manualPost": [
+      "Run report ZSETUP"
+    ]
+  },
+  {
+    "note": "3100113",
+    "version": "1",
+    "title": "Fictional bulk note 114",
+    "component": "SAP_BASIS",
+    "priority": "medium",
+    "correctionInstructions": 2,
+    "objects": [
+      "PROG:ZBULK_33"
+    ],
+    "reversible": true
+  },
+  {
+    "note": "3100114",
+    "version": "1",
+    "title": "Fictional bulk note 115",
+    "component": "S4CORE",
+    "priority": "medium",
+    "correctionInstructions": 3,
+    "objects": [
+      "PROG:ZBULK_34"
+    ],
+    "reversible": true,
+    "supersededBy": "3100113"
+  },
+  {
+    "note": "3100115",
+    "version": "1",
+    "title": "Fictional bulk note 116",
+    "component": "SAP_BASIS",
+    "priority": "high",
+    "correctionInstructions": 4,
+    "objects": [
+      "PROG:ZBULK_35"
+    ],
+    "reversible": false,
+    "manualPre": [
+      "Create customizing entry in ZCUST"
+    ]
+  },
+  {
+    "note": "3100116",
+    "version": "1",
+    "title": "Fictional bulk note 117",
+    "component": "SAP_BASIS",
+    "priority": "medium",
+    "correctionInstructions": 1,
+    "objects": [
+      "PROG:ZBULK_36"
+    ],
+    "reversible": true,
+    "manualPost": [
+      "Run report ZSETUP"
+    ],
+    "kernelMin": "7.99"
+  },
+  {
+    "note": "3100117",
+    "version": "1",
+    "title": "Fictional bulk note 118",
+    "component": "S4CORE",
+    "priority": "medium",
+    "correctionInstructions": 2,
+    "objects": [
+      "PROG:ZBULK_37"
+    ],
+    "reversible": true,
+    "prerequisites": [
+      "3100116"
+    ],
+    "manualPost": [
+      "Verify customizing table content",
+      "Check result with functional team"
+    ]
+  },
+  {
+    "note": "3100118",
+    "version": "1",
+    "title": "Fictional bulk note 119",
+    "component": "SAP_BASIS",
+    "priority": "medium",
+    "correctionInstructions": 3,
+    "objects": [
+      "PROG:ZBULK_38"
+    ],
+    "reversible": true
+  },
+  {
+    "note": "3100119",
+    "version": "1",
+    "title": "Fictional bulk note 120",
+    "component": "SAP_BASIS",
+    "priority": "hotnews",
+    "correctionInstructions": 4,
+    "objects": [
+      "PROG:ZBULK_39"
+    ],
+    "reversible": true
+  },
+  {
+    "note": "3100001",
+    "version": "1",
+    "title": "Fictional bulk note 2",
+    "component": "SAP_BASIS",
+    "priority": "medium",
+    "correctionInstructions": 2,
+    "objects": [
+      "PROG:ZBULK_1"
+    ],
+    "reversible": true
+  }
+]

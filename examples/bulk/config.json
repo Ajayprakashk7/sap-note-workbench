@@ -1,0 +1,10 @@
+{
+  "targetComponents": {
+    "SAP_BASIS": "758/9"
+  },
+  "waveSize": 25,
+  "owners": {
+    "basis": "basis-team",
+    "customizing": "functional-team"
+  }
+}

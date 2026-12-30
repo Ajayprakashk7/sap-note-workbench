@@ -1,0 +1,29 @@
+[
+  {
+    "sid": "DEV",
+    "role": "DEV",
+    "kernel": "7.93",
+    "components": {
+      "SAP_BASIS": "758/2",
+      "S4CORE": "107/2"
+    }
+  },
+  {
+    "sid": "QAS",
+    "role": "QAS",
+    "kernel": "7.93",
+    "components": {
+      "SAP_BASIS": "758/2",
+      "S4CORE": "107/2"
+    }
+  },
+  {
+    "sid": "PRD",
+    "role": "PRD",
+    "kernel": "7.93",
+    "components": {
+      "SAP_BASIS": "758/2",
+      "S4CORE": "107/2"
+    }
+  }
+]
