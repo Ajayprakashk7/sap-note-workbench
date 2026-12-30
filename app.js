@@ -30,25 +30,45 @@
 })();
 (() => {
   const buttons = [...document.querySelectorAll('[data-note]')];
-  const findings = [...document.querySelectorAll('[data-finding]')];
   const mapNodes = [...document.querySelectorAll('[data-map]')];
-  const empty = document.querySelector('#empty');
-  const data = {
-    all: ['OVERVIEW / CRITICAL FINDINGS','Three critical blockers.','The report has additional non-critical findings and manual requirements. No automatic candidate passed.'],
-    3001001: ['NOTE 3001001 / VERSION 3','Manual review required.','Fixture says manual post activity required; exact-version prerequisite for 3001002. Note implementation is not automatic.'],
-    3001002: ['NOTE 3001002 / VERSION 1','Kernel minimum not met.','Requires restart and manual pre activity. The documented conflict is with 3001004.'],
-    3001003: ['NOTE 3001003 / VERSION 2','Component minimum not met.','Requires 3001002 v1 and TCI readiness; marked irreversible. Confirm actual rollback arrangements.'],
-    3001004: ['NOTE 3001004 / VERSION 1','Conflicts with 3001002.','The fictional report identifies conflict with 3001002 in the same plan.']
-  };
+  const list = document.querySelector('#findings-list');
+  list.setAttribute('tabindex','0');
+  list.setAttribute('aria-label','Fixture findings');
+  const initial = list.innerHTML;
+  const fixture = JSON.parse(document.getElementById('fixture-data').textContent);
+  const heading = document.querySelector('#inspect-heading');
+  const detail = document.querySelector('#inspect-detail');
+  const label = document.querySelector('#inspect-label');
+  const versions = {'3001001':'3','3001002':'1','3001003':'2','3001004':'1'};
+  function renderFinding(f) {
+    const item = document.createElement('div');
+    item.className='finding';
+    item.dataset.finding=f.note;
+    const code = document.createElement('span');
+    code.className='mono'; code.textContent=f.rule;
+    const body = document.createElement('div');
+    const title = document.createElement('strong');
+    title.textContent=(f.system ? f.system+' · ' : '')+f.severity.toUpperCase();
+    const text = document.createElement('small'); text.textContent=f.message;
+    body.append(title,text); item.append(code,body); return item;
+  }
   function filter(note) {
     buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.note === note)));
     mapNodes.forEach(n=>n.classList.toggle('selected',n.dataset.map===note));
-    findings.forEach(f => {f.hidden = note!=='all' && f.dataset.finding !== note;});
-    empty.hidden = findings.some(f => !f.hidden);
-    const [label,heading,detail]=data[note];
-    document.querySelector('#inspect-label').textContent=label;
-    document.querySelector('#inspect-heading').textContent=heading;
-    document.querySelector('#inspect-detail').textContent=detail;
+    if(note==='all'){
+      list.innerHTML=initial;
+      label.textContent='OVERVIEW / 3 SELECTED CRITICAL FINDINGS';
+      heading.textContent='12 critical findings.';
+      detail.textContent='3 of 12 critical findings shown. 9 scoped manual review activities; no automatic candidate passed.';
+    } else {
+      const findings=fixture.findings.filter(f=>f.note===note);
+      const critical=findings.filter(f=>f.severity==='critical').length;
+      label.textContent='NOTE '+note+' / VERSION '+versions[note];
+      heading.textContent=findings.length+' findings · '+critical+' critical.';
+      detail.textContent='Actual v1.3.1 fixture findings. No automatic candidate passed; review the complete report before any decision.';
+      list.replaceChildren(...findings.map(renderFinding));
+    }
+    list.scrollTop=0;
     if (window.gsap && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       const panel=document.querySelector('.plan-inspector');
       window.gsap.killTweensOf(panel);
