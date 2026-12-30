@@ -1,0 +1,6 @@
+System Recommendations export (fictional)
+sep=;
+System;SAP Note;Version;Short Text;Affected Component;Priority;Category;Implementation Status;Manual Activity;Release Date;Custom Column
+DEV;0003001002;1;Fictional security correction;SAP_BASIS;HotNews;Security Note;Can be implemented;Yes;2026-12-01;xyz
+DEV;0003001003;2;Fictional TCI correction;S4CORE;High;Correction;Can be implemented;No;2026-12-02;xyz
+DEV;0003001004;1;Fictional conflicting correction;SAP_BASIS;Medium;Correction;Cannot be implemented;;2026-12-03;xyz
