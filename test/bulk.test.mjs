@@ -7,14 +7,14 @@ const sys = [
   { sid: "QAS", role: "QAS", kernel: "7.93", components: { SAP_BASIS: "758/2", S4CORE: "107/2" } },
   { sid: "PRD", role: "PRD", kernel: "7.93", components: { SAP_BASIS: "758/2", S4CORE: "107/2" } },
 ];
-const note = (id, extra = {}) => ({ note: String(id), component: "SAP_BASIS", correctionInstructions: 1, objects: [`PROG:Z${id}`], ...extra });
+const note = (id, extra = {}) => ({ note: String(id), version: "1", component: "SAP_BASIS", correctionInstructions: 1, objects: [`PROG:Z${id}`], snoteApplicability: "applicable", manualActivityStatus: "none", ...extra });
 const inp = (notes, extra = {}) => ({ notes, systems: sys, implemented: [], hashes: {}, missing: [], ...extra });
 
 test("bulk dedupe + pruning: obsolete, superseded, implemented, included-in-SP, irrelevant", () => {
   const notes = [note(1), note(1), note(2, { status: "Obsolete" }), note(3, { supersededBy: "4" }), note(4),
     note(5, { includedIn: "SAP_BASIS:758/2" }), note(6, { includedIn: "SAP_BASIS:758/9" }),
     note(7, { component: "NOT_INSTALLED" }), note(8)];
-  const implemented = sys.map(s => ({ note: "8", sid: s.sid }));
+  const implemented = sys.map(s => ({ note: "8", sid: s.sid, version: "1" }));
   const b = plan(inp(notes, { implemented }), "2026-12-30", { targetComponents: { SAP_BASIS: "758/9" } }).bulk;
   assert.equal(b.duplicatesRemoved, 1); assert.equal(b.uniqueNotes, 8);
   const pruned = Object.fromEntries(b.pruned.map(p => [p.note, p.reason]));
@@ -50,10 +50,10 @@ test("manual register consolidates same step, groups owner/type, blocking pre", 
   assert.ok(p.bulk.manualByType["report-run"] >= 1);
   assert.equal(p.bulk.executive.manualHeavy, 1);
   const csv = renderManualCsv(p);
-  assert.match(csv, /^id,phase,type,owner,blocking/); assert.match(csv, /MA-1/);
+  assert.match(csv, /^id,phase,type,owner,system,transportable,blocking/); assert.match(csv, /MA-1/);
 });
 test("waves bundle by risk/component with effort + tci candidates", () => {
-  const notes = Array.from({ length: 60 }, (_, i) => note(1000 + i, i % 10 === 0 ? { tci: true } : {}));
+  const notes = Array.from({ length: 60 }, (_, i) => note(1000 + i, i % 10 === 0 ? { tci: true, tciReady: true } : {}));
   const b = plan(inp(notes), "2026-12-30", { waveSize: 25 }).bulk;
   assert.equal(b.waves.length, 3); assert.equal(b.waves[0].notes.length, 25);
   assert.ok(b.waves.every(w => w.effortHours > 0));
@@ -83,7 +83,7 @@ test("performance: 500 fictional notes planned fast", () => {
     component: i % 3 ? "SAP_BASIS" : "S4CORE",
     prerequisites: i > 0 && i % 7 === 0 ? [String(3000000 + i - 1)] : [],
     manualPre: i % 5 === 0 ? ["Create customizing entry in ZCUST"] : [],
-    manualPost: i % 4 === 0 ? ["Run report ZSETUP"] : [],
+    manualPost: i % 4 === 0 ? ["Run report ZSETUP"] : [], manualActivityStatus: i % 5 === 0 || i % 4 === 0 ? "required" : "none",
     status: i % 11 === 0 ? "Obsolete" : undefined,
   }));
   const t0 = Date.now(); const p = plan(inp(notes)); const ms = Date.now() - t0;

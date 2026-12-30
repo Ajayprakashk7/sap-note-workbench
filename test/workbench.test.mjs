@@ -7,11 +7,11 @@ import { join } from "node:path";
 import { plan, topoOrder, cmpVersion, parseCsv, loadInput, renderMarkdown, renderHtml, diffPlans, anonymise } from "../dist/index.js";
 
 const sys = [
-  { sid: "DEV", role: "DEV", kernel: "7.93", components: { SAP_BASIS: "758/2" } },
-  { sid: "QAS", role: "QAS", kernel: "7.93", components: { SAP_BASIS: "758/2" } },
-  { sid: "PRD", role: "PRD", kernel: "7.93", components: { SAP_BASIS: "758/2" } },
+  { sid: "DEV", role: "DEV", kernel: "7.93", components: { SAP_BASIS: "758/2", S4CORE: "107/2" } },
+  { sid: "QAS", role: "QAS", kernel: "7.93", components: { SAP_BASIS: "758/2", S4CORE: "107/2" } },
+  { sid: "PRD", role: "PRD", kernel: "7.93", components: { SAP_BASIS: "758/2", S4CORE: "107/2" } },
 ];
-const note = (id, extra = {}) => ({ note: id, component: "SAP_BASIS", correctionInstructions: 1, objects: ["PROG:ZX"], ...extra });
+const note = (id, extra = {}) => ({ note: id, version: "1", component: "SAP_BASIS", correctionInstructions: 1, objects: ["PROG:ZX"], snoteApplicability: "applicable", manualActivityStatus: "none", ...extra });
 const inp = (notes, extra = {}) => ({ notes, systems: sys, implemented: [], hashes: {}, missing: [], ...extra });
 const rules = p => p.findings.map(f => f.rule);
 
@@ -25,13 +25,13 @@ test("cycle detected NW011 NO-GO", () => {
 });
 test("missing prerequisite NW002", () => assert.ok(rules(plan(inp([note("1", { prerequisites: ["9"] })]))).includes("NW002")));
 test("implemented prerequisite satisfies NW002", () => {
-  const p = plan(inp([note("1", { prerequisites: ["9"] })], { implemented: [{ note: "9", sid: "DEV" }] }));
+  const p = plan(inp([note("1", { prerequisites: ["9:1"] })], { implemented: [{ note: "9", sid: "DEV", version: "1" }] }));
   assert.ok(!rules(p).includes("NW002"));
 });
 test("conflict NW003", () => assert.ok(rules(plan(inp([note("1", { conflicts: ["2"] }), note("2")]))).includes("NW003")));
 test("supersedes NW004", () => assert.ok(rules(plan(inp([note("1", { supersedes: ["2"] }), note("2")]))).includes("NW004")));
 test("missing component NW005", () => assert.ok(rules(plan(inp([{ note: "1", correctionInstructions: 1 }]))).includes("NW005")));
-test("empty metadata NW006", () => assert.ok(rules(plan(inp([{ note: "1", component: "X" }]))).includes("NW006")));
+test("empty metadata NW006", () => assert.ok(rules(plan(inp([{ note: "1", version: "1", component: "SAP_BASIS" }]))).includes("NW006")));
 test("irreversible NW007 + rollback wording", () => {
   const p = plan(inp([note("1", { reversible: false })]));
   assert.ok(rules(p).includes("NW007")); assert.ok(p.rollback.join(" ").includes("IRREVERSIBLE"));
@@ -53,7 +53,7 @@ test("kernel unknown NW014 not OK", () => {
   assert.ok(rules(p).includes("NW014"));
 });
 test("component unknown NW015 / below NW016", () => {
-  assert.ok(rules(plan(inp([note("1", { componentMin: "S4CORE:107/4" })]))).includes("NW015"));
+  assert.ok(rules(plan(inp([note("1", { componentMin: "UNKNOWN_COMP:1" })]))).includes("NW015"));
   assert.ok(rules(plan(inp([note("1", { componentMin: "SAP_BASIS:758/9" })]))).includes("NW016"));
 });
 test("object collision NW017", () => assert.ok(rules(plan(inp([note("1"), note("2")]))).includes("NW017")));
@@ -66,7 +66,7 @@ test("missing input INCOMPLETE NW000", () => {
 test("clean plan GO", () => assert.equal(plan(inp([note("1")])).verdict, "GO"));
 test("caution verdict on medium", () => assert.equal(plan(inp([note("1", { restart: true })])).verdict, "GO-WITH-CAUTION"));
 test("sequence DEV QAS PRD, implemented excluded", () => {
-  const p = plan(inp([note("1"), note("2")], { implemented: [{ note: "1", sid: "DEV" }] }));
+  const p = plan(inp([note("1"), note("2")], { implemented: [{ note: "1", sid: "DEV", version: "1" }] }));
   assert.deepEqual(p.sequence.map(s => s.system), ["DEV", "QAS", "PRD"]);
   assert.deepEqual(p.sequence[0].notes, ["2"]); assert.deepEqual(p.sequence[2].notes, ["1", "2"]);
 });
@@ -90,7 +90,7 @@ test("baseline suppresses unexpired, refires expired", () => {
   const p = plan(inp([note("1", { restart: true })]), "2026-12-30", cfg);
   assert.ok(!rules(p).includes("NW009")); assert.equal(p.suppressed.length, 1);
   const p2 = plan(inp([note("1", { restart: true })]), "2027-02-01", cfg);
-  assert.ok(rules(p2).includes("NW009")); assert.match(p2.findings[0].message, /expired/);
+  assert.ok(rules(p2).includes("NW009")); assert.match(p2.findings.find(f => f.rule === "NW009").message, /expired/);
 });
 test("cmpVersion", () => {
   assert.ok(cmpVersion("7.93", "7.89") > 0); assert.ok(cmpVersion("755/12", "755/9") > 0);
