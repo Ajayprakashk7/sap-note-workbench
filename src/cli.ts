@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { writeFileSync, mkdirSync, readFileSync } from "node:fs";
+import { existsSync, writeFileSync, mkdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { loadInput, loadConfig, plan, renderMarkdown, renderHtml, renderManualCsv, diffPlans, VERSION, type Plan } from "./index.js";
 import { importExports, writeImported } from "./importer.js";
@@ -14,6 +14,7 @@ Offline SAP Note implementation planning from user-supplied metadata.
 Never connects to SAP. Contains no SAP Note text.
 
 Usage:
+  sap-note-workbench init [dir] [--force]   Write fictional CSV templates (default: current directory)
   sap-note-workbench plan <input-dir> [--as-of YYYY-MM-DD] [--out DIR] [--name NAME]
                                       [--anonymise] [--fail-on no-go|caution|never] [--json]
   sap-note-workbench diff <old-plan.json> <new-plan.json>
@@ -26,6 +27,31 @@ Input dir: notes.json|notes.csv, systems.json|systems.csv,
            implemented.csv|implemented.json (optional), config.json (optional)
 Exit: 0 GO, 1 GO-WITH-CAUTION/NO-GO per --fail-on, 2 INCOMPLETE/usage error`);
   process.exit(cmd ? 0 : 2);
+}
+if (cmd === "init") {
+  const paths = args.slice(1).filter(a => a !== "--force");
+  if (paths.length > 1 || paths[0]?.startsWith("-")) {
+    console.error("usage: sap-note-workbench init [dir] [--force]");
+    process.exit(2);
+  }
+  const out = paths[0] ?? ".";
+  const templates = {
+    "notes.csv": "note,version,component,prerequisites,manualActivityStatus,manualPre,manualPost\n" +
+      "3001002,1,SAP_BASIS,3001001:3,required,Check example settings,Verify example output\n",
+    "systems.csv": "sid,role,kernel,components\nDEV,DEV,7.93,SAP_BASIS:758/2\n",
+    "implemented.csv": "note,sid,version\n3001001,DEV,3\n",
+  };
+  try {
+    mkdirSync(out, { recursive: true });
+    const force = has("--force");
+    const existing = Object.keys(templates).find(name => existsSync(join(out, name)));
+    if (existing && !force) throw new Error(`${existing} already exists. Use --force to replace the templates.`);
+    for (const [name, csv] of Object.entries(templates)) {
+      writeFileSync(join(out, name), csv, { flag: force ? "w" : "wx" });
+    }
+    console.log(`CSV templates written to ${out}. Replace the fictional rows before planning.`);
+  } catch (e: any) { console.error(`init error: ${e.message}`); process.exit(2); }
+  process.exit(0);
 }
 if (cmd === "diff") {
   if (!args[1] || !args[2]) { console.error("diff needs two plan JSON files"); process.exit(2); }
