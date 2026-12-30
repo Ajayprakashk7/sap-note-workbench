@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-import { existsSync, writeFileSync, mkdirSync, readFileSync } from "node:fs";
-import { join } from "node:path";
+import { readFileSync } from "node:fs";
+import { writePack } from "./output.js";
 import { loadInput, loadConfig, plan, renderMarkdown, renderHtml, renderManualCsv, renderDot, diffPlans, VERSION, type Plan } from "./index.js";
 import { importExports, writeImported } from "./importer.js";
 
@@ -8,6 +8,7 @@ const args = process.argv.slice(2);
 const cmd = args[0];
 const flag = (n: string) => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : undefined; };
 const has = (n: string) => args.includes(n);
+
 if (!cmd || cmd === "--help" || cmd === "-h") {
   console.log(`sap-note-workbench ${VERSION}
 Offline SAP Note implementation planning from user-supplied metadata.
@@ -42,13 +43,7 @@ if (cmd === "init") {
     "implemented.csv": "note,sid,version,status\n3001001,DEV,3,complete\n",
   };
   try {
-    mkdirSync(out, { recursive: true });
-    const force = has("--force");
-    const existing = Object.keys(templates).find(name => existsSync(join(out, name)));
-    if (existing && !force) throw new Error(`${existing} already exists. Use --force to replace the templates.`);
-    for (const [name, csv] of Object.entries(templates)) {
-      writeFileSync(join(out, name), csv, { flag: force ? "w" : "wx" });
-    }
+    writePack(out, templates, has("--force"));
     console.log(`CSV templates written to ${out}. Replace the fictional rows before planning.`);
   } catch (e: any) { console.error(`init error: ${e.message}`); process.exit(2); }
   process.exit(0);
@@ -86,16 +81,21 @@ let p: Plan, input: ReturnType<typeof loadInput>;
 try { input = loadInput(dir); p = plan(input, asOf, loadConfig(dir)); }
 catch (e: any) { console.error(`input error: ${e.message}`); process.exit(2); }
 const anon = has("--anonymise");
-if(anon)console.error("Privacy warning: --anonymise masks transport identifiers in Markdown/HTML only. JSON/CSV and other fields remain private; do not share without review.");
+if(anon)console.error("Privacy warning: --anonymise masks transport identifiers in Markdown/HTML only. JSON, CSV, DOT and other fields remain private; do not share without review.");
 const out = flag("--out");
 if (out) {
-  mkdirSync(out, { recursive: true });
-  const name = flag("--name") ?? "note-plan";
-  writeFileSync(join(out, `${name}.md`), renderMarkdown(p, anon));
-  writeFileSync(join(out, `${name}.html`), renderHtml(p, anon));
-  writeFileSync(join(out, `${name}.json`), JSON.stringify(p, null, 2) + "\n");
-  writeFileSync(join(out, `${name}-graph.dot`), renderDot(input, p));
-  writeFileSync(join(out, `${name}-manual-checklist.csv`), renderManualCsv(p));
+  try {
+    const name = flag("--name") ?? "note-plan";
+    if (!/^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$/.test(name))
+      throw new Error("--name must be a simple output basename (letters, digits, dots, underscores, hyphens)");
+    writePack(out, {
+      [`${name}.md`]: renderMarkdown(p, anon),
+      [`${name}.html`]: renderHtml(p, anon),
+      [`${name}.json`]: JSON.stringify(p, null, 2) + "\n",
+      [`${name}-graph.dot`]: renderDot(input, p),
+      [`${name}-manual-checklist.csv`]: renderManualCsv(p),
+    }, true);
+  } catch (e: any) { console.error(`output error: ${e.message}`); process.exit(2); }
 }
 if (has("--json")) console.log(JSON.stringify(p, null, 2));
 else {
