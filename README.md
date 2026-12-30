@@ -27,7 +27,7 @@ cd sap-note-workbench && npm ci --ignore-scripts && npm run build
 node dist/cli.js plan examples/sample --as-of 2026-12-30 --out examples --name sample-report
 ```
 
-To start your own input directory, run `node dist/cli.js init input`. Replace the fictional rows in `notes.csv` (including prerequisites and manual steps), `systems.csv` and `implemented.csv`, then run `node dist/cli.js plan input`. Omitting the directory writes to the current directory. Existing templates are protected unless you pass `--force`. The single DEV example is intentionally incomplete and cannot establish readiness. Use a fresh directory because JSON notes and systems take precedence over CSV.
+To start your own input directory, run `node dist/cli.js init input`. Replace the fictional rows in `notes.csv` (including prerequisites and manual steps), `systems.csv` and `implemented.csv`, then run `node dist/cli.js plan input`. Omitting the directory writes to the current directory. Existing ordinary templates are protected unless you pass `--force`. Symlinks (including dangling links), multiply-linked files and directories are refused; use a dedicated writable directory on a filesystem supporting hard links. The single DEV example is intentionally incomplete and cannot establish readiness. Use a fresh directory because JSON notes and systems take precedence over CSV.
 
 Real output on the fictional sample:
 
@@ -40,6 +40,8 @@ Manual review activities: 9 scoped; effort estimate withheld
   CRITICAL NW013 note 3001002: Kernel 7.89 below minimum 7.93
   CRITICAL NW016 note 3001003: S4CORE 107/2 below minimum 107/4
 ```
+
+All `init`, `plan --out`, and `import --out` writers reject symbolic-link directories (including intermediate components), symbolic-link/dangling members, multiply-linked files and nonregular members. Standard macOS system aliases `/tmp` and `/var` are resolved only to their exact `/private` targets. Use a dedicated trusted directory; path identity checks are not a lock against concurrent or malicious local filesystem changes. For local report packs, `--name` must start with a letter or digit and contain only letters, digits, dots, underscores or hyphens (up to 128 characters). Existing ordinary report files may be replaced. All destinations are checked before output, staged, and published individually (not an atomic multi-file transaction). Never run writers concurrently in the same directory; after an interruption inspect the pack before use. DOT contains raw note and prerequisite metadata, including with `--anonymise`; do not share without review.
 
 With `--out`, the pack includes `<name>-graph.dot`. For the sample, render it with `dot -Tsvg examples/sample-report-graph.dot -o graph.svg` (Graphviz optional). Arrows run from prerequisite to dependent and show any required version. Each note number appears once. Red nodes indicate a block in at least one system or a declared conflict between input notes. Octagons mark both sides of a conflict. Review-only waves are advisory. “No wave” also covers prerequisites outside the input list.
 

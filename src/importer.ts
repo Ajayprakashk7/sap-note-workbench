@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
-import { readFileSync, readdirSync, existsSync, mkdirSync, writeFileSync, statSync } from "node:fs";
+import { readFileSync, readdirSync, existsSync, statSync } from "node:fs";
+import { writePack } from "./output.js";
 import { join, basename, extname } from "node:path";
 import type { NoteMeta, SystemInfo, Implemented } from "./index.js";
 
@@ -400,13 +401,11 @@ export function renderImportReport(r: ImportResult): string {
 
 /** Write a workbench input directory + mapping report. Returns written paths. */
 export function writeImported(r: ImportResult, outDir: string): string[] {
-  mkdirSync(outDir, { recursive: true });
-  const written: string[] = [];
-  const put = (name: string, content: string) => { writeFileSync(join(outDir, name), content); written.push(join(outDir, name)); };
-  put("notes.json", JSON.stringify(r.notes, null, 2) + "\n");
-  put("systems.json", JSON.stringify(r.systems, null, 2) + "\n");
-  put("implemented.csv", "note,sid,version,status\n" + r.implemented.map(i => `${i.note},${i.sid},${i.version ?? ""},${i.status??""}`).join("\n") + (r.implemented.length ? "\n" : ""));
-  put("import-report.md", renderImportReport(r));
-  put("import-report.json", JSON.stringify({ files: r.files, warnings: r.warnings, unknownFields: r.unknownFields, blockingIssues:r.blockingIssues }, null, 2) + "\n");
-  return written;
+  return writePack(outDir, {
+    "notes.json": JSON.stringify(r.notes, null, 2) + "\n",
+    "systems.json": JSON.stringify(r.systems, null, 2) + "\n",
+    "implemented.csv": "note,sid,version,status\n" + r.implemented.map(i => `${i.note},${i.sid},${i.version ?? ""},${i.status??""}`).join("\n") + (r.implemented.length ? "\n" : ""),
+    "import-report.md": renderImportReport(r),
+    "import-report.json": JSON.stringify({ files: r.files, warnings: r.warnings, unknownFields: r.unknownFields, blockingIssues:r.blockingIssues }, null, 2) + "\n",
+  }, true);
 }
