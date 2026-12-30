@@ -108,7 +108,7 @@
     {
       "phase": "implementation (DEV)",
       "note": "3001001",
-      "step": "Download signed note, implement in SNOTE in DEV, assign transport, review object changes",
+      "step": "Implement individually in SNOTE in DEV (not an automatic candidate — see exceptions), assign transport, review object changes",
       "owner": "basis-team",
       "evidence": "SNOTE status + transport"
     },
@@ -117,7 +117,21 @@
       "note": "3001001",
       "step": "Run report ZEXAMPLE_SETUP in DEV",
       "owner": "developer",
-      "evidence": "screenshot/log + transport entry"
+      "evidence": "screenshot/log per system (nontransportable)"
+    },
+    {
+      "phase": "post-implementation (QAS)",
+      "note": "3001001",
+      "step": "Run report ZEXAMPLE_SETUP in DEV [repeat in QAS: nontransportable, never consolidated across systems]",
+      "owner": "developer",
+      "evidence": "screenshot/log in QAS"
+    },
+    {
+      "phase": "post-implementation (PRD)",
+      "note": "3001001",
+      "step": "Run report ZEXAMPLE_SETUP in DEV [repeat in PRD: nontransportable, never consolidated across systems]",
+      "owner": "developer",
+      "evidence": "screenshot/log in PRD"
     },
     {
       "phase": "transport",
@@ -131,12 +145,12 @@
       "note": "3001002",
       "step": "Create customizing entry in ZEXAMPLE_CUST",
       "owner": "functional-team",
-      "evidence": "screenshot/log + transport entry"
+      "evidence": "screenshot/log + transport entry (transportable)"
     },
     {
       "phase": "implementation (DEV)",
       "note": "3001002",
-      "step": "Download signed note, implement in SNOTE in DEV, assign transport, review object changes",
+      "step": "Implement individually in SNOTE in DEV (not an automatic candidate — see exceptions), assign transport, review object changes",
       "owner": "basis-team",
       "evidence": "SNOTE status + transport"
     },
@@ -157,14 +171,14 @@
     {
       "phase": "pre-implementation (DEV)",
       "note": "3001003",
-      "step": "Import TCI package via SPAM, then implement in SNOTE",
+      "step": "Import ready TCI package via SPAM, then implement in SNOTE",
       "owner": "basis-team",
       "evidence": "SPAM log"
     },
     {
       "phase": "implementation (DEV)",
       "note": "3001003",
-      "step": "Download signed note, implement in SNOTE in DEV, assign transport, review object changes",
+      "step": "Implement individually in SNOTE in DEV (not an automatic candidate — see exceptions), assign transport, review object changes",
       "owner": "basis-team",
       "evidence": "SNOTE status + transport"
     },
@@ -173,7 +187,21 @@
       "note": "3001003",
       "step": "Verify customizing table content ZEXAMPLE_CUST",
       "owner": "functional-team",
-      "evidence": "screenshot/log + transport entry"
+      "evidence": "screenshot/log per system (nontransportable)"
+    },
+    {
+      "phase": "post-implementation (QAS)",
+      "note": "3001003",
+      "step": "Verify customizing table content ZEXAMPLE_CUST [repeat in QAS: nontransportable, never consolidated across systems]",
+      "owner": "functional-team",
+      "evidence": "screenshot/log in QAS"
+    },
+    {
+      "phase": "post-implementation (PRD)",
+      "note": "3001003",
+      "step": "Verify customizing table content ZEXAMPLE_CUST [repeat in PRD: nontransportable, never consolidated across systems]",
+      "owner": "functional-team",
+      "evidence": "screenshot/log in PRD"
     },
     {
       "phase": "transport",
@@ -185,7 +213,7 @@
     {
       "phase": "implementation (DEV)",
       "note": "3001004",
-      "step": "Download signed note, implement in SNOTE in DEV, assign transport, review object changes",
+      "step": "Implement individually in SNOTE in DEV (not an automatic candidate — see exceptions), assign transport, review object changes",
       "owner": "basis-team",
       "evidence": "SNOTE status + transport"
     },
@@ -235,7 +263,7 @@
     "Note 3001002: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.",
     "Note 3001004: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.",
     "Note 3001003: IRREVERSIBLE — rollback is system restore or forward-fix note only; get explicit approval.",
-    "Manual steps: reverse customizing/table-content changes from recorded before-values in the checklist evidence.",
+    "Manual steps: reverse customizing/table-content changes from recorded before-values in the checklist evidence; nontransportable steps must be reversed per system.",
     "If PRD import fails mid-sequence: stop, do not import later transports, assess with sap-import-guard before retrying."
   ],
   "flags": {
@@ -251,7 +279,7 @@
     ]
   },
   "hashes": {
-    "notes.json": "79eccf2a89bd06c3dfb4c592fe05af48edaa2515f3b37313f0f1c1d3fa2d36ab",
+    "notes.json": "8e5f7a3703bc25c7df587cbcc46eb2895b88cc2acfae118aba3372531af43227",
     "systems.json": "f38e581da14f016289c624be431bb5e99a6b68af265c1b98d1f44678661ce68b",
     "implemented.csv": "ceb26ecd15b944bf30fe7a8fbf2e77636e37d6d16cb984d85e05a9d100a456da"
   },
@@ -261,6 +289,41 @@
     "duplicatesRemoved": 0,
     "uniqueNotes": 4,
     "pruned": [],
+    "automaticCandidates": [],
+    "automaticExclusions": [
+      {
+        "note": "3001001",
+        "version": "3",
+        "reasons": [
+          "manual activity required — process/confirm manually in SNOTE, not an automatic candidate",
+          "already implemented in DEV (DEV) — no SNOTE batch entry needed; transport/verify onward systems separately"
+        ]
+      },
+      {
+        "note": "3001002",
+        "version": "1",
+        "reasons": [
+          "manual activity required — process/confirm manually in SNOTE, not an automatic candidate",
+          "kernel 7.89 < 7.93"
+        ]
+      },
+      {
+        "note": "3001003",
+        "version": "2",
+        "reasons": [
+          "manual activity required — process/confirm manually in SNOTE, not an automatic candidate",
+          "S4CORE 107/2 < 107/4",
+          "prerequisite 3001002 is not an automatic candidate and exact-version completion in DEV is not proved"
+        ]
+      },
+      {
+        "note": "3001004",
+        "version": "1",
+        "reasons": [
+          "conflicts with 3001002 in set"
+        ]
+      }
+    ],
     "funnel": [
       {
         "stage": "imported",
@@ -273,7 +336,7 @@
         "removed": 0
       },
       {
-        "stage": "relevance + superseded/SP + implemented pruning",
+        "stage": "relevance + superseded/SP + implemented pruning (obsolete-but-implemented kept)",
         "remaining": 4,
         "removed": 0
       }
@@ -281,24 +344,30 @@
     "compatibility": [
       {
         "note": "3001001",
+        "version": "3",
         "system": "DEV",
         "status": "implemented",
-        "reasons": []
+        "reasons": [
+          "exact version 3 implemented in DEV"
+        ]
       },
       {
         "note": "3001001",
+        "version": "3",
         "system": "QAS",
         "status": "compatible",
         "reasons": []
       },
       {
         "note": "3001001",
+        "version": "3",
         "system": "PRD",
         "status": "compatible",
         "reasons": []
       },
       {
         "note": "3001002",
+        "version": "1",
         "system": "DEV",
         "status": "blocked",
         "reasons": [
@@ -307,18 +376,21 @@
       },
       {
         "note": "3001002",
+        "version": "1",
         "system": "QAS",
         "status": "compatible",
         "reasons": []
       },
       {
         "note": "3001002",
+        "version": "1",
         "system": "PRD",
         "status": "compatible",
         "reasons": []
       },
       {
         "note": "3001003",
+        "version": "2",
         "system": "DEV",
         "status": "blocked",
         "reasons": [
@@ -327,18 +399,21 @@
       },
       {
         "note": "3001003",
+        "version": "2",
         "system": "QAS",
         "status": "compatible",
         "reasons": []
       },
       {
         "note": "3001003",
+        "version": "2",
         "system": "PRD",
         "status": "compatible",
         "reasons": []
       },
       {
         "note": "3001004",
+        "version": "1",
         "system": "DEV",
         "status": "blocked",
         "reasons": [
@@ -347,6 +422,7 @@
       },
       {
         "note": "3001004",
+        "version": "1",
         "system": "QAS",
         "status": "blocked",
         "reasons": [
@@ -355,6 +431,7 @@
       },
       {
         "note": "3001004",
+        "version": "1",
         "system": "PRD",
         "status": "blocked",
         "reasons": [
@@ -378,10 +455,40 @@
           "3001001"
         ],
         "blocking": false,
-        "effortMinutes": 30
+        "effortMinutes": 30,
+        "system": "DEV",
+        "transportable": false
+      },
+      {
+        "id": "MA-2",
+        "phase": "post",
+        "step": "Run report ZEXAMPLE_SETUP in DEV",
+        "type": "report-run",
+        "owner": "developer",
+        "notes": [
+          "3001001"
+        ],
+        "blocking": false,
+        "effortMinutes": 30,
+        "system": "PRD",
+        "transportable": false
       },
       {
         "id": "MA-3",
+        "phase": "post",
+        "step": "Run report ZEXAMPLE_SETUP in DEV",
+        "type": "report-run",
+        "owner": "developer",
+        "notes": [
+          "3001001"
+        ],
+        "blocking": false,
+        "effortMinutes": 30,
+        "system": "QAS",
+        "transportable": false
+      },
+      {
+        "id": "MA-4",
         "phase": "post",
         "step": "Verify customizing table content ZEXAMPLE_CUST",
         "type": "customizing",
@@ -390,10 +497,40 @@
           "3001003"
         ],
         "blocking": false,
-        "effortMinutes": 30
+        "effortMinutes": 30,
+        "system": "DEV",
+        "transportable": false
       },
       {
-        "id": "MA-2",
+        "id": "MA-5",
+        "phase": "post",
+        "step": "Verify customizing table content ZEXAMPLE_CUST",
+        "type": "customizing",
+        "owner": "functional-team",
+        "notes": [
+          "3001003"
+        ],
+        "blocking": false,
+        "effortMinutes": 30,
+        "system": "PRD",
+        "transportable": false
+      },
+      {
+        "id": "MA-6",
+        "phase": "post",
+        "step": "Verify customizing table content ZEXAMPLE_CUST",
+        "type": "customizing",
+        "owner": "functional-team",
+        "notes": [
+          "3001003"
+        ],
+        "blocking": false,
+        "effortMinutes": 30,
+        "system": "QAS",
+        "transportable": false
+      },
+      {
+        "id": "MA-7",
         "phase": "pre",
         "step": "Create customizing entry in ZEXAMPLE_CUST",
         "type": "customizing",
@@ -402,58 +539,59 @@
           "3001002"
         ],
         "blocking": true,
-        "effortMinutes": 30
+        "effortMinutes": 30,
+        "system": "DEV",
+        "transportable": true
       }
     ],
     "manualByOwner": {
       "developer": {
-        "activities": 1,
-        "notes": 1,
-        "effortHours": 0.5,
+        "activities": 3,
+        "notes": 3,
+        "effortHours": 1.5,
         "blocking": 0
       },
       "functional-team": {
-        "activities": 2,
-        "notes": 2,
-        "effortHours": 1,
+        "activities": 4,
+        "notes": 4,
+        "effortHours": 2,
         "blocking": 1
       }
     },
     "manualByType": {
-      "report-run": 1,
-      "customizing": 2
+      "report-run": 3,
+      "customizing": 4
     },
-    "waves": [
-      {
-        "id": "WAVE-1",
-        "notes": [
-          "3001001"
-        ],
-        "components": [
-          "SAP_BASIS"
-        ],
-        "risk": "medium",
-        "manualActivities": 1,
-        "tciCandidates": [],
-        "effortHours": 1.6
-      }
-    ],
+    "waves": [],
     "exceptions": [
       {
-        "note": "3001002",
+        "note": "3001001",
+        "version": "3",
         "reasons": [
+          "manual activity required — process/confirm manually in SNOTE, not an automatic candidate"
+        ]
+      },
+      {
+        "note": "3001002",
+        "version": "1",
+        "reasons": [
+          "manual activity required — process/confirm manually in SNOTE, not an automatic candidate",
           "kernel 7.89 < 7.93"
         ]
       },
       {
         "note": "3001003",
+        "version": "2",
         "reasons": [
+          "manual activity required — process/confirm manually in SNOTE, not an automatic candidate",
           "S4CORE 107/2 < 107/4",
+          "prerequisite 3001002 is not an automatic candidate and exact-version completion in DEV is not proved",
           "irreversible"
         ]
       },
       {
         "note": "3001004",
+        "version": "1",
         "reasons": [
           "conflicts with 3001002 in set"
         ]
@@ -461,16 +599,16 @@
     ],
     "executive": {
       "total": 4,
-      "ready": 1,
+      "ready": 0,
       "blocked": 3,
       "unknown": 0,
       "manualHeavy": 0,
       "pruned": 0,
-      "waves": 1,
+      "waves": 0,
       "estimatedHoursOneByOne": 3.5,
-      "estimatedHoursFunnel": 4.1,
+      "estimatedHoursFunnel": 5.5,
       "estimatedHoursSaved": 0,
-      "estimateNote": "Estimate only: 30 min human review/note one-by-one vs exception-only review + 5 min/note batch handling + wave overhead; manual effort 30 min/consolidated activity. Tune via config.effort. Not a measured saving."
+      "estimateNote": "Estimate only: 30 min human review/note one-by-one vs exception-only review + 5 min/note native SNOTE Batch Processing handling + wave overhead; manual effort 30 min/consolidated activity (nontransportable steps counted per system). Tune via config.effort. Not a measured saving."
     }
   }
 }

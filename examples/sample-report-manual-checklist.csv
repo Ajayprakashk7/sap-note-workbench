@@ -1,4 +1,8 @@
-id,phase,type,owner,blocking,effort_minutes,notes,step,done,evidence
-MA-1,post,report-run,developer,false,30,"3001001","Run report ZEXAMPLE_SETUP in DEV",,
-MA-3,post,customizing,functional-team,false,30,"3001003","Verify customizing table content ZEXAMPLE_CUST",,
-MA-2,pre,customizing,functional-team,true,30,"3001002","Create customizing entry in ZEXAMPLE_CUST",,
+id,phase,type,owner,system,transportable,blocking,effort_minutes,notes,step,done,evidence
+MA-1,post,report-run,developer,DEV,false,false,30,"3001001","Run report ZEXAMPLE_SETUP in DEV",,
+MA-2,post,report-run,developer,PRD,false,false,30,"3001001","Run report ZEXAMPLE_SETUP in DEV",,
+MA-3,post,report-run,developer,QAS,false,false,30,"3001001","Run report ZEXAMPLE_SETUP in DEV",,
+MA-4,post,customizing,functional-team,DEV,false,false,30,"3001003","Verify customizing table content ZEXAMPLE_CUST",,
+MA-5,post,customizing,functional-team,PRD,false,false,30,"3001003","Verify customizing table content ZEXAMPLE_CUST",,
+MA-6,post,customizing,functional-team,QAS,false,false,30,"3001003","Verify customizing table content ZEXAMPLE_CUST",,
+MA-7,pre,customizing,functional-team,DEV,true,true,30,"3001002","Create customizing entry in ZEXAMPLE_CUST",,
