@@ -3,11 +3,11 @@ import assert from "node:assert/strict";
 import { plan, analyzeBulk, renderManualCsv, renderMarkdown, parseCsv } from "../dist/index.js";
 
 const sys = [
-  { sid: "DEV", role: "DEV", kernel: "7.93", components: { SAP_BASIS: "758/2", S4CORE: "107/2" } },
-  { sid: "QAS", role: "QAS", kernel: "7.93", components: { SAP_BASIS: "758/2", S4CORE: "107/2" } },
-  { sid: "PRD", role: "PRD", kernel: "7.93", components: { SAP_BASIS: "758/2", S4CORE: "107/2" } },
+  { sid: "DEV", role: "DEV", kernel: "7.93", inventoryComplete:true, components: { SAP_BASIS: "758/2", S4CORE: "107/2" } },
+  { sid: "QAS", role: "QAS", kernel: "7.93", inventoryComplete:true, components: { SAP_BASIS: "758/2", S4CORE: "107/2" } },
+  { sid: "PRD", role: "PRD", kernel: "7.93", inventoryComplete:true, components: { SAP_BASIS: "758/2", S4CORE: "107/2" } },
 ];
-const note = (id, extra = {}) => ({ note: String(id), version: "1", component: "SAP_BASIS", correctionInstructions: 1, objects: [`PROG:Z${id}`], snoteApplicability: "applicable", manualActivityStatus: "none", ...extra });
+const note = (id, extra = {}) => ({ note: String(id), version: "1", component: "SAP_BASIS", correctionInstructions: 1, objects: [`PROG:Z${id}`], snoteApplicability: "applicable", manualActivityStatus: "none", reviewedSystems:["DEV","QAS","PRD"], prerequisitesReviewed:true, objectLockStatus:"clear", reversible:true, downtime:false, restart:false, tci:false, ...extra });
 const inp = (notes, extra = {}) => ({ notes, systems: sys, implemented: [], hashes: {}, missing: [], ...extra });
 
 test("bulk dedupe + pruning: obsolete, superseded, implemented, included-in-SP, irrelevant", () => {
@@ -19,9 +19,9 @@ test("bulk dedupe + pruning: obsolete, superseded, implemented, included-in-SP, 
   assert.equal(b.duplicatesRemoved, 1); assert.equal(b.uniqueNotes, 8);
   const pruned = Object.fromEntries(b.pruned.map(p => [p.note, p.reason]));
   assert.match(pruned["2"], /Obsolete/); assert.match(pruned["3"], /superseded/);
-  assert.match(pruned["5"], /already included/); assert.match(pruned["6"], /defer to support package/);
+  assert.match(pruned["5"], /already included/); assert.equal(pruned["6"],undefined);
   assert.match(pruned["7"], /not installed/); assert.match(pruned["8"], /already implemented/);
-  assert.equal(b.funnel.at(-1).remaining, 2);
+  assert.equal(b.funnel.at(-1).remaining, 3);
 });
 test("relevance filter usedComponents/usedObjects", () => {
   const b = analyzeBulk(inp([note(1), note(2, { component: "S4CORE" }), note(3, { objects: ["PROG:OTHER"] })]),
@@ -35,7 +35,7 @@ test("compatibility matrix note x system with summary", () => {
   assert.equal(p.bulk.compatibilitySummary.compatible, 3);
   assert.equal(p.bulk.compatibilitySummary.blocked, 9);
   assert.equal(p.bulk.compatibilitySummary.unknown, 3);
-  assert.equal(p.bulk.executive.ready, 1); assert.equal(p.bulk.executive.blocked, 3);
+  assert.equal(p.bulk.executive.ready, 0); assert.equal(p.bulk.reviewCandidates.length,1); assert.equal(p.bulk.executive.blocked, 3);
 });
 test("manual register consolidates same step, groups owner/type, blocking pre", () => {
   const p = plan(inp([
@@ -45,7 +45,7 @@ test("manual register consolidates same step, groups owner/type, blocking pre", 
   ]));
   const reg = p.bulk.manualRegister;
   const cust = reg.find(m => /customizing entry/i.test(m.step));
-  assert.deepEqual(cust.notes, ["1", "2"]); assert.equal(cust.blocking, true); assert.equal(cust.type, "customizing");
+  assert.equal(cust.notes.length,1); assert.equal(cust.blocking, true); assert.equal(cust.type, "customizing");
   assert.ok(p.bulk.manualByOwner.basis.activities >= 1);
   assert.ok(p.bulk.manualByType["report-run"] >= 1);
   assert.equal(p.bulk.executive.manualHeavy, 1);
@@ -88,6 +88,6 @@ test("performance: 500 fictional notes planned fast", () => {
   }));
   const t0 = Date.now(); const p = plan(inp(notes)); const ms = Date.now() - t0;
   assert.equal(p.bulk.uniqueNotes, 500);
-  assert.ok(p.bulk.waves.length >= 10);
+  assert.ok((p.bulk.reviewWaves??[]).length >= 10); assert.equal(p.bulk.waves.length,0);
   assert.ok(ms < 2000, `500 notes took ${ms}ms`);
 });

@@ -23,6 +23,7 @@ export interface ImportResult {
   files: FileReport[]; warnings: string[];
   /** Fields the exports could not prove; these stay unknown in the plan. */
   unknownFields: string[];
+  blockingIssues: string[];
 }
 export interface ImportOptions {
   /** Default SID for exports without a SID column / filename prefix. */
@@ -31,7 +32,7 @@ export interface ImportOptions {
   roles?: Record<string, string>;
 }
 
-const sha = (s: string) => createHash("sha256").update(s).digest("hex");
+const sha = (s: string | Buffer) => createHash("sha256").update(s).digest("hex");
 export const normHeader = (h: string) =>
   h.replace(/^\uFEFF/, "").trim().toLowerCase().replace(/[^a-z0-9]/g, "");
 const stripZeros = (v: string) => v.trim().replace(/^0+(?=\d)/, "");
@@ -42,7 +43,7 @@ export const normVersion = (v: string) => stripZeros(String(v).trim());
 const ALIASES: Record<string, string[]> = {
   note: ["numm", "note", "notenumber", "sapnote", "sapnotenumber", "ossnote", "noteid", "number"],
   version: ["versno", "version", "noteversion", "vers"],
-  title: ["stext", "shorttext", "title", "notetext", "description", "text", "notetitle"],
+  title: ["stext", "shorttext", "title", "notetitle"],
   component: ["component", "softwarecomponent", "affectedcomponent", "comp", "dlvunit", "sapcomponent"],
   applicationComponent: ["themk", "applicationcomponent", "appcomponent"],
   priority: ["priority", "priorit", "notepriority"],
@@ -104,6 +105,7 @@ function splitDelimited(text: string, delim: string): string[][] {
       cur = [];
     } else cell += c;
   }
+  if(q) throw new Error("Unterminated quoted field");
   if (cell || cur.length) { cur.push(cell); if (cur.some(x => x.trim())) rows.push(cur); }
   return rows;
 }
@@ -117,7 +119,7 @@ export function parseExport(text: string): ParsedExport {
   const clean = text.replace(/^\uFEFF/, "").replace(/^sep=.\r?\n/im, "");
   let best: ParsedExport | undefined; let bestScore = -1;
   for (const delim of ["\t", ";", ",", "|"]) {
-    const rows = splitDelimited(clean, delim);
+    let rows:string[][];try{rows=splitDelimited(clean,delim);}catch{continue;}
     for (let h = 0; h < Math.min(rows.length, 10); h++) {
       const headers = rows[h].map(x => x.trim());
       const fields = headers.map(x => aliasToField.get(normHeader(x)));
@@ -134,6 +136,8 @@ export function parseExport(text: string): ParsedExport {
     }
   }
   if (!best) throw new Error("no recognisable header row (need at least 2 known SAP export columns)");
+  const rawRows=splitDelimited(clean,best.delimiter==="tab"?"\t":best.delimiter).slice(best.titleRowsSkipped+1).filter(r=>r.some(x=>x.trim())&&!/^\*+$/.test(r.join("").trim()));
+  if(rawRows.some(r=>r.length!==best!.headers.length))throw new Error("Row width differs from header; refuse incomplete export");
   return best;
 }
 
@@ -164,15 +168,15 @@ export function mapPrstatus(raw: string): {
   implemented: boolean; status?: string; applicability?: string; warning?: string;
 } {
   const v = raw.trim().toLowerCase();
-  if (v === "e" || /completely implemented/.test(v)) return { implemented: true, status: "Completely implemented", applicability: "applicable" };
-  if (v === "v" || /obsolete version implemented/.test(v))
+  if (v === "e" || v === "completely implemented" || v === "implemented completely") return { implemented: true, status: "Completely implemented", applicability: "applicable" };
+  if (v === "v" || v === "obsolete version implemented")
     return { implemented: true, status: "Obsolete version implemented", warning: "obsolete version implemented — disposition required, never pruned (NW019)" };
   if (v === "o" || v === "obsolete")
     return { implemented: false, status: "Obsolete", warning: "PRSTATUS O: correction already in support package level — not recorded as exact-version implemented" };
-  if (v === "u" || /incompletely implemented/.test(v))
+  if (v === "u" || v === "incompletely implemented" || v === "implemented incompletely")
     return { implemented: false, status: "Incompletely implemented", warning: "incompletely implemented — not counted as implemented" };
-  if (v === "n" || /can be implemented/.test(v)) return { implemented: false, status: "Can be implemented", applicability: "applicable" };
-  if (v === "-" || /cannot be implemented|not applicable/.test(v))
+  if (v === "n" || v === "can be implemented") return { implemented: false, status: "Can be implemented", applicability: "applicable" };
+  if (v === "-" || v === "cannot be implemented" || v === "not applicable")
     return { implemented: false, status: "Cannot be implemented", applicability: "not-applicable" };
   if (!v) return { implemented: false };
   return { implemented: false, status: raw.trim(), warning: `unrecognised implementation status "${raw.trim()}" — treated as not implemented` };
@@ -188,7 +192,10 @@ export function importExports(dir: string, opts: ImportOptions = {}): ImportResu
   const notesByKey = new Map<string, NoteMeta>();
   const systemsBySid = new Map<string, SystemInfo>();
   const implemented: Implemented[] = [];
-  const files: FileReport[] = []; const warnings: string[] = [];
+  const files: FileReport[] = []; const warnings: string[] = []; const blockingIssues: string[]=[];
+  // Join only exact, unambiguous note metadata from the SAME SID.
+  const implementedRows: {sid:string;note:string;version?:string;raw:string;title?:string;component?:string;source:string}[]=[];
+
   const system = (sid: string): SystemInfo => {
     const key = sid.toUpperCase();
     let s = systemsBySid.get(key);
@@ -199,22 +206,39 @@ export function importExports(dir: string, opts: ImportOptions = {}): ImportResu
     }
     return s;
   };
-  const note = (n: NoteMeta) => {
+  const note = (n: NoteMeta, sid?:string) => {
+    if(sid){n.systemEvidence={[sid]:{status:n.status,applicability:n.snoteApplicability,manualActivityStatus:n.manualActivityStatus}};delete n.status;delete n.snoteApplicability;delete n.manualActivityStatus;} else {delete n.status;delete n.snoteApplicability;delete n.manualActivityStatus;blockingIssues.push("Note status/manual evidence missing SID for "+n.note);}
     const key = `${n.note}@${n.version ?? ""}`;
     const cur = notesByKey.get(key);
     if (!cur) { notesByKey.set(key, n); return; }
-    for (const [k, v] of Object.entries(n))
-      if (v !== undefined && v !== "" && !(Array.isArray(v) && !v.length) && (cur as any)[k] === undefined)
-        (cur as any)[k] = v;
+    for (const [k, v] of Object.entries(n)) {
+      if(v===undefined||v===""||(Array.isArray(v)&&!v.length)) continue;
+      if(k==="systemEvidence"){
+        cur.systemEvidence??={};
+        for(const [system,e] of Object.entries(n.systemEvidence??{})){
+          const previous=cur.systemEvidence[system]??{};
+          for(const [field,val] of Object.entries(e)) {
+            if(val!==undefined && (previous as any)[field]!==undefined && (previous as any)[field]!==val) blockingIssues.push("Contradictory scoped evidence: "+key+" @"+system+" "+field);
+            else if(val!==undefined)(previous as any)[field]=val;
+          }
+          cur.systemEvidence[system]=previous;
+        }
+      } else {
+        const previous=(cur as any)[k];
+        if(previous===undefined || (Array.isArray(previous)&&!previous.length)) (cur as any)[k]=v;
+        else if(JSON.stringify(previous)!==JSON.stringify(v)) blockingIssues.push("Contradictory note metadata: "+key+" "+k);
+      }
+    }
   };
 
   const names = readdirSync(dir).filter(n => /\.(csv|tsv|txt|tab)$/i.test(n)).sort();
   if (!names.length) throw new Error(`no .csv/.tsv/.txt exports in ${dir}`);
   for (const name of names) {
-    const text = readFileSync(join(dir, name), "utf8");
+    const raw=readFileSync(join(dir,name));
+    let text:string;try{text=new TextDecoder("utf-8",{fatal:true}).decode(raw);}catch{blockingIssues.push("Non-UTF8 export: "+name);continue;}
     const report: FileReport = {
       file: name, kind: "unknown", rowsIn: 0, rowsOut: 0, rowsSkipped: 0,
-      mappedColumns: {}, unknownColumns: [], warnings: [], sha256: sha(text),
+      mappedColumns: {}, unknownColumns: [], warnings: [], sha256: sha(raw),
     };
     files.push(report);
     // disp+work -V / kernel banner text
@@ -233,10 +257,12 @@ export function importExports(dir: string, opts: ImportOptions = {}): ImportResu
     }
     let parsed: ParsedExport;
     try { parsed = parseExport(text); }
-    catch (e: any) { report.warnings.push(`skipped: ${e.message}`); continue; }
+    catch (e: any) { report.warnings.push(`skipped: ${e.message}`); blockingIssues.push("Unparsed export: "+name); continue; }
     report.delimiter = parsed.delimiter;
     report.rowsIn = parsed.rows.length;
     if (parsed.titleRowsSkipped) report.warnings.push(`skipped ${parsed.titleRowsSkipped} title row(s) above header`);
+    const known = parsed.fields.filter(Boolean);
+    if(new Set(known).size!==known.length){blockingIssues.push("Duplicate mapped header: "+name);report.warnings.push("duplicate header — skipped");continue;}
     parsed.headers.forEach((h, i) => {
       const f = parsed.fields[i];
       if (f) report.mappedColumns[h] = f;
@@ -245,38 +271,34 @@ export function importExports(dir: string, opts: ImportOptions = {}): ImportResu
     report.kind = classify(parsed.fields, name);
     const fileSid = sidFromFile(name) ?? opts.sid;
     if (report.kind === "unknown") {
-      report.warnings.push("unrecognised export shape — no rows imported; check headers against docs/fetching-data.md");
+      report.warnings.push("unrecognised export shape — no rows imported; check headers against docs/fetching-data.md");blockingIssues.push("Unrecognised export: "+name);
       continue;
     }
     for (const row of parsed.rows) {
       const sid = (row.sid || fileSid || "").toUpperCase() || undefined;
+      if(row.sid && fileSid && row.sid.toUpperCase()!==fileSid.toUpperCase()){blockingIssues.push("Conflicting SID filename and row: "+name);report.rowsSkipped++;continue;}
+      if(sid && !/^[A-Z][A-Z0-9]{2}$/.test(sid)){blockingIssues.push("Invalid SID in "+name);report.rowsSkipped++;continue;}
       if (report.kind === "cvers") {
         if (!row.component || !row.release) { report.rowsSkipped++; continue; }
         if (!sid) { report.rowsSkipped++; report.warnings.push("CVERS row without SID skipped — name file <SID>_cvers.tsv or pass --sid"); continue; }
-        const sp = row.extrelease ? stripZeros(row.extrelease.replace(/\D/g, "") || "0") : "0";
-        system(sid).components![row.component.trim().toUpperCase()] = `${row.release.trim()}/${sp}`;
+        if(!/^\d+[A-Z]?$/i.test(row.release)||!/^\d+$/.test(row.extrelease??"")){blockingIssues.push("Missing/invalid component or SP level: "+name+" "+row.component);report.rowsSkipped++;continue;}
+        const sp=stripZeros(row.extrelease);const key=row.component.trim().toUpperCase(),value=`${row.release.trim()}/${sp}`;
+        const components=system(sid).components!;
+        if(components[key]!==undefined&&components[key]!==value){blockingIssues.push("Contradictory component inventory: "+sid+"/"+key);report.rowsSkipped++;continue;}
+        components[key]=value;
         report.sid = sid; report.rowsOut++;
       } else if (report.kind === "system-info") {
         if (!sid) { report.rowsSkipped++; continue; }
         const s = system(sid);
-        if (row.role) s.role = row.role.trim().toUpperCase();
-        if (row.kernel) s.kernel = row.kernel.trim().replace(/^kernel\s*/i, "");
+        if (row.role) {const role=row.role.trim().toUpperCase();if(s.role&&s.role!==role)blockingIssues.push("Conflicting system role: "+sid);else s.role=role;}
+        if (row.kernel) {const value=row.kernel.trim().replace(/^kernel\s*/i, "");if(!/^\d+(?:\.\d+)*$/.test(value)||s.kernel&&s.kernel!==value) blockingIssues.push("Invalid/contradictory kernel: "+sid);else s.kernel=value;}
         if (row.kernelPatch) report.warnings.push(`${sid}: kernel patch ${row.kernelPatch} in report only; plan compares release`);
         report.sid = sid; report.rowsOut++;
       } else if (report.kind === "implemented") {
         if (!row.note || !/^\d+$/.test(row.note.trim())) { report.rowsSkipped++; continue; }
         if (!sid) { report.rowsSkipped++; report.warnings.push("implemented row without SID skipped — name file <SID>_cwbnthead.tsv or pass --sid"); continue; }
-        const mapped = mapPrstatus(row.prstatus ?? row.status ?? "");
-        if (mapped.warning) report.warnings.push(`note ${normNote(row.note)} @${sid}: ${mapped.warning}`);
-        if (mapped.implemented)
-          implemented.push({ note: normNote(row.note), sid, version: row.version ? normVersion(row.version) : undefined });
-        // Keep the note in the candidate set so obsolete/incomplete states stay visible.
-        note({
-          note: normNote(row.note), version: row.version ? normVersion(row.version) : undefined,
-          title: row.title || undefined, status: mapped.status,
-          component: row.component?.trim().toUpperCase() || undefined,
-          snoteApplicability: mapped.applicability,
-        });
+        implementedRows.push({sid,note:normNote(row.note),version:row.version?normVersion(row.version):undefined,raw:row.prstatus??row.status??"",title:row.title||undefined,component:row.component?.trim().toUpperCase()||undefined,source:name});
+        system(sid);
         report.sid = sid; report.rowsOut++;
       } else { // notes
         if (!row.note || !/^\d+$/.test(row.note.trim())) { report.rowsSkipped++; continue; }
@@ -306,35 +328,52 @@ export function importExports(dir: string, opts: ImportOptions = {}): ImportResu
           objects: listish(row.objects), lockedObjects: listish(row.lockedObjects),
           kernelMin: row.kernelMin || undefined, componentMin: row.componentMin || undefined,
           componentMax: row.componentMax || undefined, includedIn: row.includedIn || undefined,
-        });
-        if (sid && mapped?.implemented)
-          implemented.push({ note: normNote(row.note), sid, version: row.version ? normVersion(row.version) : undefined });
+        }, sid);
+        if (sid && mapped?.implemented && row.version) implemented.push({note:normNote(row.note),sid,version:normVersion(row.version),status:/obsolete/i.test(mapped.status??"")?"obsolete":"complete"});
+        if(sid)system(sid);
         report.rowsOut++;
       }
     }
     report.warnings = [...new Set(report.warnings)].slice(0, 50);
   }
 
+  for(const row of implementedRows.filter(x=>x.raw)){
+    const mapped=mapPrstatus(row.raw);
+    const versions=[...new Set(implementedRows.filter(x=>x.sid===row.sid&&x.note===row.note&&x.version).map(x=>x.version!))];
+    const version=row.version??(versions.length===1?versions[0]:undefined);
+    if(!version)blockingIssues.push("Exact version unproved for status row: "+row.note+"@"+row.sid);
+    if(mapped.warning&&/unrecognised/.test(mapped.warning))blockingIssues.push("Unrecognized status: "+row.note+"@"+row.sid);
+    if(mapped.implemented&&version) implemented.push({note:row.note,sid:row.sid,version,status:/obsolete/i.test(mapped.status??"")?"obsolete":"complete"});
+    const head=implementedRows.find(x=>x.sid===row.sid&&x.note===row.note&&x.version===version);
+    note({note:row.note,version,title:row.title??head?.title,component:row.component??head?.component,status:mapped.status,snoteApplicability:mapped.applicability},row.sid);
+  }
+  for(const row of implementedRows.filter(x=>!x.raw)) if(!implementedRows.some(x=>x.sid===row.sid&&x.note===row.note&&x.raw)) {
+    note({note:row.note,version:row.version,title:row.title,component:row.component},row.sid);
+    blockingIssues.push("No implementation status for "+row.note+"@"+row.sid);
+  }
+  for(const f of files) if(f.rowsSkipped>0) blockingIssues.push("Skipped "+f.rowsSkipped+" rows in "+f.file);
   const notes = [...notesByKey.values()].sort((a, b) => a.note.localeCompare(b.note, undefined, { numeric: true }));
   const systems = [...systemsBySid.values()].sort((a, b) => a.sid.localeCompare(b.sid));
   const implSeen = new Set<string>();
   const impl = implemented.filter(i => {
-    const k = `${i.note}|${i.sid}|${i.version ?? ""}`;
+    const k = `${i.note}|${i.sid}|${i.version ?? ""}|${i.status??""}`;
     if (implSeen.has(k)) return false; implSeen.add(k); return true;
   }).sort((a, b) => a.sid.localeCompare(b.sid) || a.note.localeCompare(b.note, undefined, { numeric: true }));
 
   for (const s of systems) if (!s.role) warnings.push(`system ${s.sid}: role unknown — pass --system ${s.sid}:DEV|QAS|PRD (roles are never guessed from a SID)`);
   const unknownFields: string[] = [];
   const any = (fn: (n: NoteMeta) => boolean) => notes.some(fn);
-  if (notes.length && !any(n => !!n.manualActivityStatus)) unknownFields.push("manualActivityStatus (no export proved manual activities — all notes stay non-automatic until confirmed in SNOTE)");
-  if (notes.length && !any(n => !!n.snoteApplicability)) unknownFields.push("snoteApplicability (download/check notes in SNOTE; applicability is per system)");
+  if (notes.length && notes.some(n => !Object.values(n.systemEvidence??{}).some(e=>!!e.manualActivityStatus))) unknownFields.push("manualActivityStatus (no export proved manual activities — all notes stay non-automatic until confirmed in SNOTE)");
+  if (notes.length && notes.some(n => !Object.values(n.systemEvidence??{}).some(e=>!!e.applicability))) unknownFields.push("snoteApplicability (download/check notes in SNOTE; applicability is per system)");
   if (notes.length && !any(n => (n.prerequisites?.length ?? 0) > 0)) unknownFields.push("prerequisites (SNOTE identifies prerequisites at download/implementation; SysRec detail view lists them)");
   if (notes.length && !any(n => n.correctionInstructions !== undefined)) unknownFields.push("correctionInstructions count");
   if (systems.some(s => !s.kernel)) unknownFields.push("kernel release for: " + systems.filter(s => !s.kernel).map(s => s.sid).join(", "));
   if (!systems.length) unknownFields.push("systems (no CVERS/system-info export found)");
   if (!impl.length) unknownFields.push("implemented notes (no CWBNTCUST/CWBNTHEAD export with PRSTATUS E/V found)");
 
-  return { notes, systems, implemented: impl, files, warnings: [...new Set(warnings)], unknownFields };
+  if(!notes.length)blockingIssues.push("No usable candidate notes");
+  if(!["DEV","QAS","PRD"].every(r=>systems.some(s=>s.role===r)))blockingIssues.push("Landscape scope missing DEV/QAS/PRD");
+  return { notes, systems, implemented: impl, files, warnings: [...new Set(warnings)], unknownFields, blockingIssues:[...new Set(blockingIssues)] };
 }
 
 export function renderImportReport(r: ImportResult): string {
@@ -353,6 +392,7 @@ export function renderImportReport(r: ImportResult): string {
     L.push(``);
   }
   if (r.warnings.length) L.push(`## Warnings`, ``, ...r.warnings.map(w => `- ${w}`), ``);
+  if(r.blockingIssues.length)L.push("## Blocking import issues","",...r.blockingIssues.map(x=>"- "+x),"");
   L.push(`## Still unknown (needs S-user / SNOTE / manual confirmation)`, ``,
     ...(r.unknownFields.length ? r.unknownFields.map(u => `- ${u}`) : ["- none"]), ``);
   return L.join("\n");
@@ -365,8 +405,8 @@ export function writeImported(r: ImportResult, outDir: string): string[] {
   const put = (name: string, content: string) => { writeFileSync(join(outDir, name), content); written.push(join(outDir, name)); };
   put("notes.json", JSON.stringify(r.notes, null, 2) + "\n");
   put("systems.json", JSON.stringify(r.systems, null, 2) + "\n");
-  put("implemented.csv", "note,sid,version\n" + r.implemented.map(i => `${i.note},${i.sid},${i.version ?? ""}`).join("\n") + (r.implemented.length ? "\n" : ""));
+  put("implemented.csv", "note,sid,version,status\n" + r.implemented.map(i => `${i.note},${i.sid},${i.version ?? ""},${i.status??""}`).join("\n") + (r.implemented.length ? "\n" : ""));
   put("import-report.md", renderImportReport(r));
-  put("import-report.json", JSON.stringify({ files: r.files, warnings: r.warnings, unknownFields: r.unknownFields }, null, 2) + "\n");
+  put("import-report.json", JSON.stringify({ files: r.files, warnings: r.warnings, unknownFields: r.unknownFields, blockingIssues:r.blockingIssues }, null, 2) + "\n");
   return written;
 }

@@ -56,8 +56,8 @@ test("import: CVERS + CWBNTCUST + SysRec + system-info merge into plan input", (
   assert.deepEqual(r.implemented.map(i => `${i.note}@${i.sid}v${i.version}`).sort(),
     ["3001001@DEVv3", "3001005@DEVv1"]); // O not exact-implemented
   const n2 = r.notes.find(n => n.note === "3001002");
-  assert.equal(n2.manualActivityStatus, "required");
-  assert.equal(n2.snoteApplicability, "applicable");
+  assert.equal(n2.systemEvidence.DEV.manualActivityStatus, "required");
+  assert.equal(n2.systemEvidence.DEV.applicability, "applicable");
   assert.equal(n2.component, "SAP_BASIS");
   const sysrec = r.files.find(f => f.file === "sysrec.csv");
   assert.deepEqual(sysrec.unknownColumns, ["Mystery"]);
