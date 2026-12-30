@@ -1,0 +1,936 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>SAP Note implementation plan — NO-GO</title><style>body{font-family:system-ui,sans-serif;max-width:900px;margin:2rem auto;padding:0 1rem;line-height:1.5}h1{font-size:1.6rem}li{margin:.25rem 0}</style></head><body><h1>SAP Note implementation plan</h1>
+
+<p>**Verdict: NO-GO** · as of 2026-12-30 · offline metadata only, no SAP Note text, no SAP connection</p>
+
+<h2>Executive summary (bulk funnel)</h2>
+
+<li>Notes: 120 unique (121 imported, 1 duplicates removed) · ready: 91 · blocked: 4 · unknown compatibility: 0 · manual-heavy: 3 · pruned: 25 · waves: 4</li>
+<li>Estimated effort: 88h one-by-one vs 21.1h funnel (saved ~66.9h). Estimate only: 30 min human review/note one-by-one vs exception-only review + 5 min/note batch handling + wave overhead; manual effort 30 min/consolidated activity. Tune via config.effort. Not a measured saving.</li>
+
+<h2>Funnel</h2>
+
+<li>imported: 121 remaining (0 removed)</li>
+<li>deduplicated: 120 remaining (1 removed)</li>
+<li>relevance + superseded/SP + implemented pruning: 95 remaining (25 removed)</li>
+
+<p>### Pruned (no human review needed)</p>
+
+<li>3100000: status: Obsolete</li>
+<li>3100002: already implemented in all systems</li>
+<li>3100011: status: Obsolete</li>
+<li>3100015: included in target SAP_BASIS 758/9 — defer to support package, do not implement note</li>
+<li>3100019: superseded by 3100018</li>
+<li>3100022: status: Obsolete</li>
+<li>3100030: included in target SAP_BASIS 758/9 — defer to support package, do not implement note</li>
+<li>3100033: status: Obsolete</li>
+<li>3100038: superseded by 3100037</li>
+<li>3100044: status: Obsolete</li>
+<li>3100045: included in target SAP_BASIS 758/9 — defer to support package, do not implement note</li>
+<li>3100055: status: Obsolete</li>
+<li>3100057: superseded by 3100056</li>
+<li>3100060: included in target SAP_BASIS 758/9 — defer to support package, do not implement note</li>
+<li>3100066: status: Obsolete</li>
+<li>3100075: included in target SAP_BASIS 758/9 — defer to support package, do not implement note</li>
+<li>3100076: superseded by 3100075</li>
+<li>3100077: status: Obsolete</li>
+<li>3100088: status: Obsolete</li>
+<li>3100090: included in target SAP_BASIS 758/9 — defer to support package, do not implement note</li>
+<li>3100095: superseded by 3100094</li>
+<li>3100099: status: Obsolete</li>
+<li>3100105: included in target SAP_BASIS 758/9 — defer to support package, do not implement note</li>
+<li>3100110: status: Obsolete</li>
+<li>3100114: superseded by 3100113</li>
+
+<h2>Compatibility matrix summary (note x system, pre-DEV check)</h2>
+
+<li>blocked: 12 cells</li>
+<li>compatible: 273 cells</li>
+<li>pruned: 75 cells</li>
+
+<h2>Waves (bundle compatible notes; TCI candidates flagged)</h2>
+
+<li>**WAVE-1** risk=high components=S4CORE,SAP_BASIS notes=25 manual=4 tci=1 est=5.1h: 3100069, 3100093, 3100023, 3100031, 3100046, 3100062, 3100092, 3100115, 3100012, 3100024, 3100036, 3100039, 3100048, 3100072, 3100078, 3100084, 3100096, 3100108, 3100117, 3100004, 3100005, 3100008, 3100010, 3100013, 3100016</li>
+<li>**WAVE-2** risk=medium components=S4CORE,SAP_BASIS notes=25 manual=4 tci=6 est=5.1h: 3100020, 3100025, 3100026, 3100028, 3100032, 3100035, 3100040, 3100050, 3100052, 3100056, 3100064, 3100065, 3100068, 3100070, 3100080, 3100085, 3100091, 3100100, 3100104, 3100112, 3100003, 3100006, 3100009, 3100018, 3100021</li>
+<li>**WAVE-3** risk=low components=S4CORE,SAP_BASIS notes=25 manual=0 tci=0 est=3.1h: 3100027, 3100042, 3100051, 3100054, 3100063, 3100081, 3100102, 3100111, 3100001, 3100007, 3100014, 3100017, 3100034, 3100037, 3100041, 3100043, 3100047, 3100049, 3100053, 3100059, 3100061, 3100067, 3100071, 3100073, 3100074</li>
+<li>**WAVE-4** risk=low components=SAP_BASIS notes=16 manual=0 tci=0 est=2.3h: 3100079, 3100082, 3100083, 3100086, 3100089, 3100094, 3100097, 3100098, 3100101, 3100103, 3100106, 3100107, 3100109, 3100113, 3100118, 3100119</li>
+
+<h2>Manual activities register (consolidated across notes)</h2>
+
+<li>owner developer: 1 activities (0 blocking), 25 note-links, ~0.5h</li>
+<li>owner functional: 1 activities (0 blocking), 9 note-links, ~0.5h</li>
+<li>owner functional-team: 2 activities (1 blocking), 22 note-links, ~1h</li>
+
+<li>[ ] MA-1 (post) Run report ZSETUP · owner: developer · type: report-run · notes: 3100004, 3100008, 3100012, 3100016, 3100020, 3100024, 3100028, 3100032, 3100036, 3100040, 3100048, 3100052, 3100056, 3100064, 3100068, 3100072, 3100080, 3100084, 3100092, 3100096, 3100100, 3100104, 3100108, 3100112, 3100116</li>
+<li>[ ] MA-4 (post) Check result with functional team · owner: functional · type: verification · notes: 3100013, 3100026, 3100039, 3100052, 3100065, 3100078, 3100091, 3100104, 3100117</li>
+<li>[ ] MA-3 (post) Verify customizing table content · owner: functional-team · type: customizing · notes: 3100013, 3100026, 3100039, 3100052, 3100065, 3100078, 3100091, 3100104, 3100117</li>
+<li>[ ] MA-2 (pre, blocking) Create customizing entry in ZCUST · owner: functional-team · type: customizing · notes: 3100005, 3100010, 3100020, 3100025, 3100035, 3100040, 3100050, 3100065, 3100070, 3100080, 3100085, 3100100, 3100115</li>
+
+<h2>Exceptions — human review only for these</h2>
+
+<li>3100023: irreversible</li>
+<li>3100029: kernel 7.93 &lt; 7.99</li>
+<li>3100031: downtime required</li>
+<li>3100046: irreversible</li>
+<li>3100052: manual-heavy (3 steps)</li>
+<li>3100058: kernel 7.93 &lt; 7.99</li>
+<li>3100062: downtime required</li>
+<li>3100065: manual-heavy (3 steps)</li>
+<li>3100069: irreversible</li>
+<li>3100087: kernel 7.93 &lt; 7.99</li>
+<li>3100092: irreversible</li>
+<li>3100093: downtime required</li>
+<li>3100104: manual-heavy (3 steps)</li>
+<li>3100115: irreversible</li>
+<li>3100116: kernel 7.93 &lt; 7.99</li>
+
+<h2>Implementation order (prerequisites first)</h2>
+
+<p>1. Note 3100000</p>
+<p>2. Note 3100001</p>
+<p>3. Note 3100001</p>
+<p>4. Note 3100002</p>
+<p>5. Note 3100003</p>
+<p>6. Note 3100004</p>
+<p>7. Note 3100005</p>
+<p>8. Note 3100006</p>
+<p>9. Note 3100007</p>
+<p>10. Note 3100008</p>
+<p>11. Note 3100009</p>
+<p>12. Note 3100010</p>
+<p>13. Note 3100011</p>
+<p>14. Note 3100012</p>
+<p>15. Note 3100013</p>
+<p>16. Note 3100014</p>
+<p>17. Note 3100015</p>
+<p>18. Note 3100016</p>
+<p>19. Note 3100017</p>
+<p>20. Note 3100018</p>
+<p>21. Note 3100019</p>
+<p>22. Note 3100020</p>
+<p>23. Note 3100021</p>
+<p>24. Note 3100022</p>
+<p>25. Note 3100023</p>
+<p>26. Note 3100024</p>
+<p>27. Note 3100025</p>
+<p>28. Note 3100026</p>
+<p>29. Note 3100027</p>
+<p>30. Note 3100028</p>
+<p>31. Note 3100029</p>
+<p>32. Note 3100030</p>
+<p>33. Note 3100031</p>
+<p>34. Note 3100032</p>
+<p>35. Note 3100033</p>
+<p>36. Note 3100034</p>
+<p>37. Note 3100035</p>
+<p>38. Note 3100036</p>
+<p>39. Note 3100037</p>
+<p>40. Note 3100038</p>
+<p>41. Note 3100039</p>
+<p>42. Note 3100040</p>
+<p>43. Note 3100041</p>
+<p>44. Note 3100042</p>
+<p>45. Note 3100043</p>
+<p>46. Note 3100044</p>
+<p>47. Note 3100045</p>
+<p>48. Note 3100046</p>
+<p>49. Note 3100047</p>
+<p>50. Note 3100048</p>
+<p>51. Note 3100049</p>
+<p>52. Note 3100050</p>
+<p>53. Note 3100051</p>
+<p>54. Note 3100052</p>
+<p>55. Note 3100053</p>
+<p>56. Note 3100054</p>
+<p>57. Note 3100055</p>
+<p>58. Note 3100056</p>
+<p>59. Note 3100057</p>
+<p>60. Note 3100058</p>
+<p>61. Note 3100059</p>
+<p>62. Note 3100060</p>
+<p>63. Note 3100061</p>
+<p>64. Note 3100062</p>
+<p>65. Note 3100063</p>
+<p>66. Note 3100064</p>
+<p>67. Note 3100065</p>
+<p>68. Note 3100066</p>
+<p>69. Note 3100067</p>
+<p>70. Note 3100068</p>
+<p>71. Note 3100069</p>
+<p>72. Note 3100070</p>
+<p>73. Note 3100071</p>
+<p>74. Note 3100072</p>
+<p>75. Note 3100073</p>
+<p>76. Note 3100074</p>
+<p>77. Note 3100075</p>
+<p>78. Note 3100076</p>
+<p>79. Note 3100077</p>
+<p>80. Note 3100078</p>
+<p>81. Note 3100079</p>
+<p>82. Note 3100080</p>
+<p>83. Note 3100081</p>
+<p>84. Note 3100082</p>
+<p>85. Note 3100083</p>
+<p>86. Note 3100084</p>
+<p>87. Note 3100085</p>
+<p>88. Note 3100086</p>
+<p>89. Note 3100087</p>
+<p>90. Note 3100088</p>
+<p>91. Note 3100089</p>
+<p>92. Note 3100090</p>
+<p>93. Note 3100091</p>
+<p>94. Note 3100092</p>
+<p>95. Note 3100093</p>
+<p>96. Note 3100094</p>
+<p>97. Note 3100095</p>
+<p>98. Note 3100096</p>
+<p>99. Note 3100097</p>
+<p>100. Note 3100098</p>
+<p>101. Note 3100099</p>
+<p>102. Note 3100100</p>
+<p>103. Note 3100101</p>
+<p>104. Note 3100102</p>
+<p>105. Note 3100103</p>
+<p>106. Note 3100104</p>
+<p>107. Note 3100105</p>
+<p>108. Note 3100106</p>
+<p>109. Note 3100107</p>
+<p>110. Note 3100108</p>
+<p>111. Note 3100109</p>
+<p>112. Note 3100110</p>
+<p>113. Note 3100111</p>
+<p>114. Note 3100112</p>
+<p>115. Note 3100113</p>
+<p>116. Note 3100114</p>
+<p>117. Note 3100115</p>
+<p>118. Note 3100116</p>
+<p>119. Note 3100117</p>
+<p>120. Note 3100118</p>
+<p>121. Note 3100119</p>
+
+<h2>Findings</h2>
+
+<li>**HIGH NW001** note 3100001: Duplicate note metadata for 3100001</li>
+<li>**HIGH NW007** note 3100000: Marked irreversible — rollback is restore/forward-fix only</li>
+<li>**HIGH NW008** note 3100000: Requires downtime — schedule a maintenance window</li>
+<li>**MEDIUM NW010** note 3100000: TCI note — SPAM import of the TCI package precedes SNOTE implementation</li>
+<li>**MEDIUM NW010** note 3100010: TCI note — SPAM import of the TCI package precedes SNOTE implementation</li>
+<li>**MEDIUM NW010** note 3100020: TCI note — SPAM import of the TCI package precedes SNOTE implementation</li>
+<li>**HIGH NW007** note 3100023: Marked irreversible — rollback is restore/forward-fix only</li>
+<li>**MEDIUM NW010** note 3100030: TCI note — SPAM import of the TCI package precedes SNOTE implementation</li>
+<li>**HIGH NW008** note 3100031: Requires downtime — schedule a maintenance window</li>
+<li>**MEDIUM NW010** note 3100040: TCI note — SPAM import of the TCI package precedes SNOTE implementation</li>
+<li>**HIGH NW007** note 3100046: Marked irreversible — rollback is restore/forward-fix only</li>
+<li>**MEDIUM NW010** note 3100050: TCI note — SPAM import of the TCI package precedes SNOTE implementation</li>
+<li>**MEDIUM NW010** note 3100060: TCI note — SPAM import of the TCI package precedes SNOTE implementation</li>
+<li>**HIGH NW008** note 3100062: Requires downtime — schedule a maintenance window</li>
+<li>**HIGH NW007** note 3100069: Marked irreversible — rollback is restore/forward-fix only</li>
+<li>**MEDIUM NW010** note 3100070: TCI note — SPAM import of the TCI package precedes SNOTE implementation</li>
+<li>**MEDIUM NW010** note 3100080: TCI note — SPAM import of the TCI package precedes SNOTE implementation</li>
+<li>**MEDIUM NW010** note 3100090: TCI note — SPAM import of the TCI package precedes SNOTE implementation</li>
+<li>**HIGH NW007** note 3100092: Marked irreversible — rollback is restore/forward-fix only</li>
+<li>**HIGH NW008** note 3100093: Requires downtime — schedule a maintenance window</li>
+<li>**MEDIUM NW010** note 3100100: TCI note — SPAM import of the TCI package precedes SNOTE implementation</li>
+<li>**MEDIUM NW010** note 3100110: TCI note — SPAM import of the TCI package precedes SNOTE implementation</li>
+<li>**HIGH NW007** note 3100115: Marked irreversible — rollback is restore/forward-fix only</li>
+<li>**CRITICAL NW013** note 3100000 @DEV: Kernel 7.93 below minimum 7.99</li>
+<li>**CRITICAL NW013** note 3100029 @DEV: Kernel 7.93 below minimum 7.99</li>
+<li>**CRITICAL NW013** note 3100058 @DEV: Kernel 7.93 below minimum 7.99</li>
+<li>**CRITICAL NW013** note 3100087 @DEV: Kernel 7.93 below minimum 7.99</li>
+<li>**CRITICAL NW013** note 3100116 @DEV: Kernel 7.93 below minimum 7.99</li>
+<li>**CRITICAL NW013** note 3100000 @QAS: Kernel 7.93 below minimum 7.99</li>
+<li>**CRITICAL NW013** note 3100029 @QAS: Kernel 7.93 below minimum 7.99</li>
+<li>**CRITICAL NW013** note 3100058 @QAS: Kernel 7.93 below minimum 7.99</li>
+<li>**CRITICAL NW013** note 3100087 @QAS: Kernel 7.93 below minimum 7.99</li>
+<li>**CRITICAL NW013** note 3100116 @QAS: Kernel 7.93 below minimum 7.99</li>
+<li>**CRITICAL NW013** note 3100000 @PRD: Kernel 7.93 below minimum 7.99</li>
+<li>**CRITICAL NW013** note 3100029 @PRD: Kernel 7.93 below minimum 7.99</li>
+<li>**CRITICAL NW013** note 3100058 @PRD: Kernel 7.93 below minimum 7.99</li>
+<li>**CRITICAL NW013** note 3100087 @PRD: Kernel 7.93 below minimum 7.99</li>
+<li>**CRITICAL NW013** note 3100116 @PRD: Kernel 7.93 below minimum 7.99</li>
+<li>**MEDIUM NW017** note 3100040: Object PROG:ZBULK_0 also touched by 3100000 — implement in plan order, retest both</li>
+<li>**MEDIUM NW017** note 3100041: Object PROG:ZBULK_1 also touched by 3100001 — implement in plan order, retest both</li>
+<li>**MEDIUM NW017** note 3100042: Object PROG:ZBULK_2 also touched by 3100002 — implement in plan order, retest both</li>
+<li>**MEDIUM NW017** note 3100043: Object PROG:ZBULK_3 also touched by 3100003 — implement in plan order, retest both</li>
+<li>**MEDIUM NW017** note 3100044: Object PROG:ZBULK_4 also touched by 3100004 — implement in plan order, retest both</li>
+<li>**MEDIUM NW017** note 3100045: Object PROG:ZBULK_5 also touched by 3100005 — implement in plan order, retest both</li>
+<li>**MEDIUM NW017** note 3100046: Object PROG:ZBULK_6 also touched by 3100006 — implement in plan order, retest both</li>
+<li>**MEDIUM NW017** note 3100047: Object PROG:ZBULK_7 also touched by 3100007 — implement in plan order, retest both</li>
+<li>**MEDIUM NW017** note 3100048: Object PROG:ZBULK_8 also touched by 3100008 — implement in plan order, retest both</li>
+<li>**MEDIUM NW017** note 3100049: Object PROG:ZBULK_9 also touched by 3100009 — implement in plan order, retest both</li>
+<li>**MEDIUM NW017** note 3100050: Object PROG:ZBULK_10 also touched by 3100010 — implement in plan order, retest both</li>
+<li>**MEDIUM NW017** note 3100051: Object PROG:ZBULK_11 also touched by 3100011 — implement in plan order, retest both</li>
+<li>**MEDIUM NW017** note 3100052: Object PROG:ZBULK_12 also touched by 3100012 — implement in plan order, retest both</li>
+<li>**MEDIUM NW017** note 3100053: Object PROG:ZBULK_13 also touched by 3100013 — implement in plan order, retest both</li>
+<li>**MEDIUM NW017** note 3100054: Object PROG:ZBULK_14 also touched by 3100014 — implement in plan order, retest both</li>
+<li>**MEDIUM NW017** note 3100055: Object PROG:ZBULK_15 also touched by 3100015 — implement in plan order, retest both</li>
+<li>**MEDIUM NW017** note 3100056: Object PROG:ZBULK_16 also touched by 3100016 — implement in plan order, retest both</li>
+<li>**MEDIUM NW017** note 3100057: Object PROG:ZBULK_17 also touched by 3100017 — implement in plan order, retest both</li>
+<li>**MEDIUM NW017** note 3100058: Object PROG:ZBULK_18 also touched by 3100018 — implement in plan order, retest both</li>
+<li>**MEDIUM NW017** note 3100059: Object PROG:ZBULK_19 also touched by 3100019 — implement in plan order, retest both</li>
+<li>**MEDIUM NW017** note 3100060: Object PROG:ZBULK_20 also touched by 3100020 — implement in plan order, retest both</li>
+<li>**MEDIUM NW017** note 3100061: Object PROG:ZBULK_21 also touched by 3100021 — implement in plan order, retest both</li>
+<li>**MEDIUM NW017** note 3100062: Object PROG:ZBULK_22 also touched by 3100022 — implement in plan order, retest both</li>
+<li>**MEDIUM NW017** note 3100063: Object PROG:ZBULK_23 also touched by 3100023 — implement in plan order, retest both</li>
+<li>**MEDIUM NW017** note 3100064: Object PROG:ZBULK_24 also touched by 3100024 — implement in plan order, retest both</li>
+<li>**MEDIUM NW017** note 3100065: Object PROG:ZBULK_25 also touched by 3100025 — implement in plan order, retest both</li>
+<li>**MEDIUM NW017** note 3100066: Object PROG:ZBULK_26 also touched by 3100026 — implement in plan order, retest both</li>
+<li>**MEDIUM NW017** note 3100067: Object PROG:ZBULK_27 also touched by 3100027 — implement in plan order, retest both</li>
+<li>**MEDIUM NW017** note 3100068: Object PROG:ZBULK_28 also touched by 3100028 — implement in plan order, retest both</li>
+<li>**MEDIUM NW017** note 3100069: Object PROG:ZBULK_29 also touched by 3100029 — implement in plan order, retest both</li>
+<li>**MEDIUM NW017** note 3100070: Object PROG:ZBULK_30 also touched by 3100030 — implement in plan order, retest both</li>
+<li>**MEDIUM NW017** note 3100071: Object PROG:ZBULK_31 also touched by 3100031 — implement in plan order, retest both</li>
+<li>**MEDIUM NW017** note 3100072: Object PROG:ZBULK_32 also touched by 3100032 — implement in plan order, retest both</li>
+<li>**MEDIUM NW017** note 3100073: Object PROG:ZBULK_33 also touched by 3100033 — implement in plan order, retest both</li>
+<li>**MEDIUM NW017** note 3100074: Object PROG:ZBULK_34 also touched by 3100034 — implement in plan order, retest both</li>
+<li>**MEDIUM NW017** note 3100075: Object PROG:ZBULK_35 also touched by 3100035 — implement in plan order, retest both</li>
+<li>**MEDIUM NW017** note 3100076: Object PROG:ZBULK_36 also touched by 3100036 — implement in plan order, retest both</li>
+<li>**MEDIUM NW017** note 3100077: Object PROG:ZBULK_37 also touched by 3100037 — implement in plan order, retest both</li>
+<li>**MEDIUM NW017** note 3100078: Object PROG:ZBULK_38 also touched by 3100038 — implement in plan order, retest both</li>
+<li>**MEDIUM NW017** note 3100079: Object PROG:ZBULK_39 also touched by 3100039 — implement in plan order, retest both</li>
+<li>**MEDIUM NW017** note 3100080: Object PROG:ZBULK_0 also touched by 3100040 — implement in plan order, retest both</li>
+<li>**MEDIUM NW017** note 3100081: Object PROG:ZBULK_1 also touched by 3100041 — implement in plan order, retest both</li>
+<li>**MEDIUM NW017** note 3100082: Object PROG:ZBULK_2 also touched by 3100042 — implement in plan order, retest both</li>
+<li>**MEDIUM NW017** note 3100083: Object PROG:ZBULK_3 also touched by 3100043 — implement in plan order, retest both</li>
+<li>**MEDIUM NW017** note 3100084: Object PROG:ZBULK_4 also touched by 3100044 — implement in plan order, retest both</li>
+<li>**MEDIUM NW017** note 3100085: Object PROG:ZBULK_5 also touched by 3100045 — implement in plan order, retest both</li>
+<li>**MEDIUM NW017** note 3100086: Object PROG:ZBULK_6 also touched by 3100046 — implement in plan order, retest both</li>
+<li>**MEDIUM NW017** note 3100087: Object PROG:ZBULK_7 also touched by 3100047 — implement in plan order, retest both</li>
+<li>**MEDIUM NW017** note 3100088: Object PROG:ZBULK_8 also touched by 3100048 — implement in plan order, retest both</li>
+<li>**MEDIUM NW017** note 3100089: Object PROG:ZBULK_9 also touched by 3100049 — implement in plan order, retest both</li>
+<li>**MEDIUM NW017** note 3100090: Object PROG:ZBULK_10 also touched by 3100050 — implement in plan order, retest both</li>
+<li>**MEDIUM NW017** note 3100091: Object PROG:ZBULK_11 also touched by 3100051 — implement in plan order, retest both</li>
+<li>**MEDIUM NW017** note 3100092: Object PROG:ZBULK_12 also touched by 3100052 — implement in plan order, retest both</li>
+<li>**MEDIUM NW017** note 3100093: Object PROG:ZBULK_13 also touched by 3100053 — implement in plan order, retest both</li>
+<li>**MEDIUM NW017** note 3100094: Object PROG:ZBULK_14 also touched by 3100054 — implement in plan order, retest both</li>
+<li>**MEDIUM NW017** note 3100095: Object PROG:ZBULK_15 also touched by 3100055 — implement in plan order, retest both</li>
+<li>**MEDIUM NW017** note 3100096: Object PROG:ZBULK_16 also touched by 3100056 — implement in plan order, retest both</li>
+<li>**MEDIUM NW017** note 3100097: Object PROG:ZBULK_17 also touched by 3100057 — implement in plan order, retest both</li>
+<li>**MEDIUM NW017** note 3100098: Object PROG:ZBULK_18 also touched by 3100058 — implement in plan order, retest both</li>
+<li>**MEDIUM NW017** note 3100099: Object PROG:ZBULK_19 also touched by 3100059 — implement in plan order, retest both</li>
+<li>**MEDIUM NW017** note 3100100: Object PROG:ZBULK_20 also touched by 3100060 — implement in plan order, retest both</li>
+<li>**MEDIUM NW017** note 3100101: Object PROG:ZBULK_21 also touched by 3100061 — implement in plan order, retest both</li>
+<li>**MEDIUM NW017** note 3100102: Object PROG:ZBULK_22 also touched by 3100062 — implement in plan order, retest both</li>
+<li>**MEDIUM NW017** note 3100103: Object PROG:ZBULK_23 also touched by 3100063 — implement in plan order, retest both</li>
+<li>**MEDIUM NW017** note 3100104: Object PROG:ZBULK_24 also touched by 3100064 — implement in plan order, retest both</li>
+<li>**MEDIUM NW017** note 3100105: Object PROG:ZBULK_25 also touched by 3100065 — implement in plan order, retest both</li>
+<li>**MEDIUM NW017** note 3100106: Object PROG:ZBULK_26 also touched by 3100066 — implement in plan order, retest both</li>
+<li>**MEDIUM NW017** note 3100107: Object PROG:ZBULK_27 also touched by 3100067 — implement in plan order, retest both</li>
+<li>**MEDIUM NW017** note 3100108: Object PROG:ZBULK_28 also touched by 3100068 — implement in plan order, retest both</li>
+<li>**MEDIUM NW017** note 3100109: Object PROG:ZBULK_29 also touched by 3100069 — implement in plan order, retest both</li>
+<li>**MEDIUM NW017** note 3100110: Object PROG:ZBULK_30 also touched by 3100070 — implement in plan order, retest both</li>
+<li>**MEDIUM NW017** note 3100111: Object PROG:ZBULK_31 also touched by 3100071 — implement in plan order, retest both</li>
+<li>**MEDIUM NW017** note 3100112: Object PROG:ZBULK_32 also touched by 3100072 — implement in plan order, retest both</li>
+<li>**MEDIUM NW017** note 3100113: Object PROG:ZBULK_33 also touched by 3100073 — implement in plan order, retest both</li>
+<li>**MEDIUM NW017** note 3100114: Object PROG:ZBULK_34 also touched by 3100074 — implement in plan order, retest both</li>
+<li>**MEDIUM NW017** note 3100115: Object PROG:ZBULK_35 also touched by 3100075 — implement in plan order, retest both</li>
+<li>**MEDIUM NW017** note 3100116: Object PROG:ZBULK_36 also touched by 3100076 — implement in plan order, retest both</li>
+<li>**MEDIUM NW017** note 3100117: Object PROG:ZBULK_37 also touched by 3100077 — implement in plan order, retest both</li>
+<li>**MEDIUM NW017** note 3100118: Object PROG:ZBULK_38 also touched by 3100078 — implement in plan order, retest both</li>
+<li>**MEDIUM NW017** note 3100119: Object PROG:ZBULK_39 also touched by 3100079 — implement in plan order, retest both</li>
+
+<h2>Sequence by system</h2>
+
+<li>**DEV (DEV)**: 3100000, 3100001, 3100001, 3100003, 3100004, 3100005, 3100006, 3100007, 3100008, 3100009, 3100010, 3100011, 3100012, 3100013, 3100014, 3100015, 3100016, 3100017, 3100018, 3100019, 3100020, 3100021, 3100022, 3100023, 3100024, 3100025, 3100026, 3100027, 3100028, 3100029, 3100030, 3100031, 3100032, 3100033, 3100034, 3100035, 3100036, 3100037, 3100038, 3100039, 3100040, 3100041, 3100042, 3100043, 3100044, 3100045, 3100046, 3100047, 3100048, 3100049, 3100050, 3100051, 3100052, 3100053, 3100054, 3100055, 3100056, 3100057, 3100058, 3100059, 3100060, 3100061, 3100062, 3100063, 3100064, 3100065, 3100066, 3100067, 3100068, 3100069, 3100070, 3100071, 3100072, 3100073, 3100074, 3100075, 3100076, 3100077, 3100078, 3100079, 3100080, 3100081, 3100082, 3100083, 3100084, 3100085, 3100086, 3100087, 3100088, 3100089, 3100090, 3100091, 3100092, 3100093, 3100094, 3100095, 3100096, 3100097, 3100098, 3100099, 3100100, 3100101, 3100102, 3100103, 3100104, 3100105, 3100106, 3100107, 3100108, 3100109, 3100110, 3100111, 3100112, 3100113, 3100114, 3100115, 3100116, 3100117, 3100118, 3100119</li>
+<li>**QAS (QAS)**: 3100000, 3100001, 3100001, 3100003, 3100004, 3100005, 3100006, 3100007, 3100008, 3100009, 3100010, 3100011, 3100012, 3100013, 3100014, 3100015, 3100016, 3100017, 3100018, 3100019, 3100020, 3100021, 3100022, 3100023, 3100024, 3100025, 3100026, 3100027, 3100028, 3100029, 3100030, 3100031, 3100032, 3100033, 3100034, 3100035, 3100036, 3100037, 3100038, 3100039, 3100040, 3100041, 3100042, 3100043, 3100044, 3100045, 3100046, 3100047, 3100048, 3100049, 3100050, 3100051, 3100052, 3100053, 3100054, 3100055, 3100056, 3100057, 3100058, 3100059, 3100060, 3100061, 3100062, 3100063, 3100064, 3100065, 3100066, 3100067, 3100068, 3100069, 3100070, 3100071, 3100072, 3100073, 3100074, 3100075, 3100076, 3100077, 3100078, 3100079, 3100080, 3100081, 3100082, 3100083, 3100084, 3100085, 3100086, 3100087, 3100088, 3100089, 3100090, 3100091, 3100092, 3100093, 3100094, 3100095, 3100096, 3100097, 3100098, 3100099, 3100100, 3100101, 3100102, 3100103, 3100104, 3100105, 3100106, 3100107, 3100108, 3100109, 3100110, 3100111, 3100112, 3100113, 3100114, 3100115, 3100116, 3100117, 3100118, 3100119</li>
+<li>**PRD (PRD)**: 3100000, 3100001, 3100001, 3100003, 3100004, 3100005, 3100006, 3100007, 3100008, 3100009, 3100010, 3100011, 3100012, 3100013, 3100014, 3100015, 3100016, 3100017, 3100018, 3100019, 3100020, 3100021, 3100022, 3100023, 3100024, 3100025, 3100026, 3100027, 3100028, 3100029, 3100030, 3100031, 3100032, 3100033, 3100034, 3100035, 3100036, 3100037, 3100038, 3100039, 3100040, 3100041, 3100042, 3100043, 3100044, 3100045, 3100046, 3100047, 3100048, 3100049, 3100050, 3100051, 3100052, 3100053, 3100054, 3100055, 3100056, 3100057, 3100058, 3100059, 3100060, 3100061, 3100062, 3100063, 3100064, 3100065, 3100066, 3100067, 3100068, 3100069, 3100070, 3100071, 3100072, 3100073, 3100074, 3100075, 3100076, 3100077, 3100078, 3100079, 3100080, 3100081, 3100082, 3100083, 3100084, 3100085, 3100086, 3100087, 3100088, 3100089, 3100090, 3100091, 3100092, 3100093, 3100094, 3100095, 3100096, 3100097, 3100098, 3100099, 3100100, 3100101, 3100102, 3100103, 3100104, 3100105, 3100106, 3100107, 3100108, 3100109, 3100110, 3100111, 3100112, 3100113, 3100114, 3100115, 3100116, 3100117, 3100118, 3100119</li>
+
+<h2>Transport plan</h2>
+
+<li>DEVK90000 [S4CORE] workbench + TCI (SPAM first): notes 3100000, 3100003, 3100006, 3100009, 3100012, 3100015, 3100018, 3100021, 3100024, 3100027, 3100030, 3100033, 3100036, 3100039, 3100042, 3100045, 3100048, 3100051, 3100054, 3100057, 3100060, 3100063, 3100066, 3100069, 3100072, 3100075, 3100078, 3100081, 3100084, 3100087, 3100090, 3100093, 3100096, 3100099, 3100102, 3100105, 3100108, 3100111, 3100114, 3100117</li>
+<li>DEVK90010 [SAP_BASIS] workbench + TCI (SPAM first): notes 3100001, 3100001, 3100002, 3100004, 3100005, 3100007, 3100008, 3100010, 3100011, 3100013, 3100014, 3100016, 3100017, 3100019, 3100020, 3100022, 3100023, 3100025, 3100026, 3100028, 3100029, 3100031, 3100032, 3100034, 3100035, 3100037, 3100038, 3100040, 3100041, 3100043, 3100044, 3100046, 3100047, 3100049, 3100050, 3100052, 3100053, 3100055, 3100056, 3100058, 3100059, 3100061, 3100062, 3100064, 3100065, 3100067, 3100068, 3100070, 3100071, 3100073, 3100074, 3100076, 3100077, 3100079, 3100080, 3100082, 3100083, 3100085, 3100086, 3100088, 3100089, 3100091, 3100092, 3100094, 3100095, 3100097, 3100098, 3100100, 3100101, 3100103, 3100104, 3100106, 3100107, 3100109, 3100110, 3100112, 3100113, 3100115, 3100116, 3100118, 3100119</li>
+
+<h2>Manual-step checklist</h2>
+
+<li>[ ] (pre-implementation (DEV)) note 3100000 — Create customizing entry in ZCUST · owner: functional-team · evidence: screenshot/log + transport entry</li>
+<li>[ ] (pre-implementation (DEV)) note 3100000 — Import TCI package via SPAM, then implement in SNOTE · owner: basis-team · evidence: SPAM log</li>
+<li>[ ] (implementation (DEV)) note 3100000 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (post-implementation (DEV)) note 3100000 — Run report ZSETUP · owner: developer · evidence: screenshot/log + transport entry</li>
+<li>[ ] (post-implementation (DEV)) note 3100000 — Verify customizing table content · owner: functional-team · evidence: screenshot/log + transport entry</li>
+<li>[ ] (post-implementation (DEV)) note 3100000 — Check result with functional team · owner: functional · evidence: screenshot/log + transport entry</li>
+<li>[ ] (transport) note 3100000 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3100001 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (transport) note 3100001 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3100001 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (transport) note 3100001 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3100002 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (transport) note 3100002 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3100003 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (transport) note 3100003 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3100004 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (post-implementation (DEV)) note 3100004 — Run report ZSETUP · owner: developer · evidence: screenshot/log + transport entry</li>
+<li>[ ] (transport) note 3100004 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (pre-implementation (DEV)) note 3100005 — Create customizing entry in ZCUST · owner: functional-team · evidence: screenshot/log + transport entry</li>
+<li>[ ] (implementation (DEV)) note 3100005 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (transport) note 3100005 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3100006 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (transport) note 3100006 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3100007 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (transport) note 3100007 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3100008 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (post-implementation (DEV)) note 3100008 — Run report ZSETUP · owner: developer · evidence: screenshot/log + transport entry</li>
+<li>[ ] (transport) note 3100008 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3100009 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (transport) note 3100009 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (pre-implementation (DEV)) note 3100010 — Create customizing entry in ZCUST · owner: functional-team · evidence: screenshot/log + transport entry</li>
+<li>[ ] (pre-implementation (DEV)) note 3100010 — Import TCI package via SPAM, then implement in SNOTE · owner: basis-team · evidence: SPAM log</li>
+<li>[ ] (implementation (DEV)) note 3100010 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (transport) note 3100010 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3100011 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (transport) note 3100011 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3100012 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (post-implementation (DEV)) note 3100012 — Run report ZSETUP · owner: developer · evidence: screenshot/log + transport entry</li>
+<li>[ ] (transport) note 3100012 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3100013 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (post-implementation (DEV)) note 3100013 — Verify customizing table content · owner: functional-team · evidence: screenshot/log + transport entry</li>
+<li>[ ] (post-implementation (DEV)) note 3100013 — Check result with functional team · owner: functional · evidence: screenshot/log + transport entry</li>
+<li>[ ] (transport) note 3100013 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3100014 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (transport) note 3100014 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (pre-implementation (DEV)) note 3100015 — Create customizing entry in ZCUST · owner: functional-team · evidence: screenshot/log + transport entry</li>
+<li>[ ] (implementation (DEV)) note 3100015 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (transport) note 3100015 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3100016 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (post-implementation (DEV)) note 3100016 — Run report ZSETUP · owner: developer · evidence: screenshot/log + transport entry</li>
+<li>[ ] (transport) note 3100016 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3100017 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (transport) note 3100017 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3100018 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (transport) note 3100018 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3100019 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (transport) note 3100019 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (pre-implementation (DEV)) note 3100020 — Create customizing entry in ZCUST · owner: functional-team · evidence: screenshot/log + transport entry</li>
+<li>[ ] (pre-implementation (DEV)) note 3100020 — Import TCI package via SPAM, then implement in SNOTE · owner: basis-team · evidence: SPAM log</li>
+<li>[ ] (implementation (DEV)) note 3100020 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (post-implementation (DEV)) note 3100020 — Run report ZSETUP · owner: developer · evidence: screenshot/log + transport entry</li>
+<li>[ ] (transport) note 3100020 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3100021 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (transport) note 3100021 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3100022 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (transport) note 3100022 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3100023 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (transport) note 3100023 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3100024 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (post-implementation (DEV)) note 3100024 — Run report ZSETUP · owner: developer · evidence: screenshot/log + transport entry</li>
+<li>[ ] (transport) note 3100024 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (pre-implementation (DEV)) note 3100025 — Create customizing entry in ZCUST · owner: functional-team · evidence: screenshot/log + transport entry</li>
+<li>[ ] (implementation (DEV)) note 3100025 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (transport) note 3100025 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3100026 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (post-implementation (DEV)) note 3100026 — Verify customizing table content · owner: functional-team · evidence: screenshot/log + transport entry</li>
+<li>[ ] (post-implementation (DEV)) note 3100026 — Check result with functional team · owner: functional · evidence: screenshot/log + transport entry</li>
+<li>[ ] (transport) note 3100026 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3100027 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (transport) note 3100027 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3100028 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (post-implementation (DEV)) note 3100028 — Run report ZSETUP · owner: developer · evidence: screenshot/log + transport entry</li>
+<li>[ ] (transport) note 3100028 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3100029 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (transport) note 3100029 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (pre-implementation (DEV)) note 3100030 — Create customizing entry in ZCUST · owner: functional-team · evidence: screenshot/log + transport entry</li>
+<li>[ ] (pre-implementation (DEV)) note 3100030 — Import TCI package via SPAM, then implement in SNOTE · owner: basis-team · evidence: SPAM log</li>
+<li>[ ] (implementation (DEV)) note 3100030 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (transport) note 3100030 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3100031 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (transport) note 3100031 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3100032 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (post-implementation (DEV)) note 3100032 — Run report ZSETUP · owner: developer · evidence: screenshot/log + transport entry</li>
+<li>[ ] (transport) note 3100032 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3100033 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (transport) note 3100033 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3100034 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (transport) note 3100034 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (pre-implementation (DEV)) note 3100035 — Create customizing entry in ZCUST · owner: functional-team · evidence: screenshot/log + transport entry</li>
+<li>[ ] (implementation (DEV)) note 3100035 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (transport) note 3100035 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3100036 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (post-implementation (DEV)) note 3100036 — Run report ZSETUP · owner: developer · evidence: screenshot/log + transport entry</li>
+<li>[ ] (transport) note 3100036 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3100037 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (transport) note 3100037 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3100038 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (transport) note 3100038 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3100039 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (post-implementation (DEV)) note 3100039 — Verify customizing table content · owner: functional-team · evidence: screenshot/log + transport entry</li>
+<li>[ ] (post-implementation (DEV)) note 3100039 — Check result with functional team · owner: functional · evidence: screenshot/log + transport entry</li>
+<li>[ ] (transport) note 3100039 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (pre-implementation (DEV)) note 3100040 — Create customizing entry in ZCUST · owner: functional-team · evidence: screenshot/log + transport entry</li>
+<li>[ ] (pre-implementation (DEV)) note 3100040 — Import TCI package via SPAM, then implement in SNOTE · owner: basis-team · evidence: SPAM log</li>
+<li>[ ] (implementation (DEV)) note 3100040 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (post-implementation (DEV)) note 3100040 — Run report ZSETUP · owner: developer · evidence: screenshot/log + transport entry</li>
+<li>[ ] (transport) note 3100040 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3100041 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (transport) note 3100041 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3100042 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (transport) note 3100042 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3100043 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (transport) note 3100043 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3100044 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (post-implementation (DEV)) note 3100044 — Run report ZSETUP · owner: developer · evidence: screenshot/log + transport entry</li>
+<li>[ ] (transport) note 3100044 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (pre-implementation (DEV)) note 3100045 — Create customizing entry in ZCUST · owner: functional-team · evidence: screenshot/log + transport entry</li>
+<li>[ ] (implementation (DEV)) note 3100045 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (transport) note 3100045 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3100046 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (transport) note 3100046 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3100047 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (transport) note 3100047 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3100048 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (post-implementation (DEV)) note 3100048 — Run report ZSETUP · owner: developer · evidence: screenshot/log + transport entry</li>
+<li>[ ] (transport) note 3100048 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3100049 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (transport) note 3100049 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (pre-implementation (DEV)) note 3100050 — Create customizing entry in ZCUST · owner: functional-team · evidence: screenshot/log + transport entry</li>
+<li>[ ] (pre-implementation (DEV)) note 3100050 — Import TCI package via SPAM, then implement in SNOTE · owner: basis-team · evidence: SPAM log</li>
+<li>[ ] (implementation (DEV)) note 3100050 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (transport) note 3100050 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3100051 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (transport) note 3100051 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3100052 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (post-implementation (DEV)) note 3100052 — Run report ZSETUP · owner: developer · evidence: screenshot/log + transport entry</li>
+<li>[ ] (post-implementation (DEV)) note 3100052 — Verify customizing table content · owner: functional-team · evidence: screenshot/log + transport entry</li>
+<li>[ ] (post-implementation (DEV)) note 3100052 — Check result with functional team · owner: functional · evidence: screenshot/log + transport entry</li>
+<li>[ ] (transport) note 3100052 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3100053 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (transport) note 3100053 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3100054 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (transport) note 3100054 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (pre-implementation (DEV)) note 3100055 — Create customizing entry in ZCUST · owner: functional-team · evidence: screenshot/log + transport entry</li>
+<li>[ ] (implementation (DEV)) note 3100055 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (transport) note 3100055 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3100056 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (post-implementation (DEV)) note 3100056 — Run report ZSETUP · owner: developer · evidence: screenshot/log + transport entry</li>
+<li>[ ] (transport) note 3100056 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3100057 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (transport) note 3100057 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3100058 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (transport) note 3100058 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3100059 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (transport) note 3100059 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (pre-implementation (DEV)) note 3100060 — Create customizing entry in ZCUST · owner: functional-team · evidence: screenshot/log + transport entry</li>
+<li>[ ] (pre-implementation (DEV)) note 3100060 — Import TCI package via SPAM, then implement in SNOTE · owner: basis-team · evidence: SPAM log</li>
+<li>[ ] (implementation (DEV)) note 3100060 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (post-implementation (DEV)) note 3100060 — Run report ZSETUP · owner: developer · evidence: screenshot/log + transport entry</li>
+<li>[ ] (transport) note 3100060 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3100061 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (transport) note 3100061 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3100062 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (transport) note 3100062 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3100063 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (transport) note 3100063 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3100064 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (post-implementation (DEV)) note 3100064 — Run report ZSETUP · owner: developer · evidence: screenshot/log + transport entry</li>
+<li>[ ] (transport) note 3100064 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (pre-implementation (DEV)) note 3100065 — Create customizing entry in ZCUST · owner: functional-team · evidence: screenshot/log + transport entry</li>
+<li>[ ] (implementation (DEV)) note 3100065 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (post-implementation (DEV)) note 3100065 — Verify customizing table content · owner: functional-team · evidence: screenshot/log + transport entry</li>
+<li>[ ] (post-implementation (DEV)) note 3100065 — Check result with functional team · owner: functional · evidence: screenshot/log + transport entry</li>
+<li>[ ] (transport) note 3100065 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3100066 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (transport) note 3100066 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3100067 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (transport) note 3100067 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3100068 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (post-implementation (DEV)) note 3100068 — Run report ZSETUP · owner: developer · evidence: screenshot/log + transport entry</li>
+<li>[ ] (transport) note 3100068 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3100069 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (transport) note 3100069 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (pre-implementation (DEV)) note 3100070 — Create customizing entry in ZCUST · owner: functional-team · evidence: screenshot/log + transport entry</li>
+<li>[ ] (pre-implementation (DEV)) note 3100070 — Import TCI package via SPAM, then implement in SNOTE · owner: basis-team · evidence: SPAM log</li>
+<li>[ ] (implementation (DEV)) note 3100070 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (transport) note 3100070 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3100071 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (transport) note 3100071 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3100072 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (post-implementation (DEV)) note 3100072 — Run report ZSETUP · owner: developer · evidence: screenshot/log + transport entry</li>
+<li>[ ] (transport) note 3100072 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3100073 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (transport) note 3100073 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3100074 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (transport) note 3100074 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (pre-implementation (DEV)) note 3100075 — Create customizing entry in ZCUST · owner: functional-team · evidence: screenshot/log + transport entry</li>
+<li>[ ] (implementation (DEV)) note 3100075 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (transport) note 3100075 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3100076 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (post-implementation (DEV)) note 3100076 — Run report ZSETUP · owner: developer · evidence: screenshot/log + transport entry</li>
+<li>[ ] (transport) note 3100076 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3100077 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (transport) note 3100077 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3100078 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (post-implementation (DEV)) note 3100078 — Verify customizing table content · owner: functional-team · evidence: screenshot/log + transport entry</li>
+<li>[ ] (post-implementation (DEV)) note 3100078 — Check result with functional team · owner: functional · evidence: screenshot/log + transport entry</li>
+<li>[ ] (transport) note 3100078 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3100079 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (transport) note 3100079 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (pre-implementation (DEV)) note 3100080 — Create customizing entry in ZCUST · owner: functional-team · evidence: screenshot/log + transport entry</li>
+<li>[ ] (pre-implementation (DEV)) note 3100080 — Import TCI package via SPAM, then implement in SNOTE · owner: basis-team · evidence: SPAM log</li>
+<li>[ ] (implementation (DEV)) note 3100080 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (post-implementation (DEV)) note 3100080 — Run report ZSETUP · owner: developer · evidence: screenshot/log + transport entry</li>
+<li>[ ] (transport) note 3100080 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3100081 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (transport) note 3100081 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3100082 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (transport) note 3100082 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3100083 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (transport) note 3100083 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3100084 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (post-implementation (DEV)) note 3100084 — Run report ZSETUP · owner: developer · evidence: screenshot/log + transport entry</li>
+<li>[ ] (transport) note 3100084 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (pre-implementation (DEV)) note 3100085 — Create customizing entry in ZCUST · owner: functional-team · evidence: screenshot/log + transport entry</li>
+<li>[ ] (implementation (DEV)) note 3100085 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (transport) note 3100085 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3100086 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (transport) note 3100086 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3100087 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (transport) note 3100087 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3100088 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (post-implementation (DEV)) note 3100088 — Run report ZSETUP · owner: developer · evidence: screenshot/log + transport entry</li>
+<li>[ ] (transport) note 3100088 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3100089 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (transport) note 3100089 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (pre-implementation (DEV)) note 3100090 — Create customizing entry in ZCUST · owner: functional-team · evidence: screenshot/log + transport entry</li>
+<li>[ ] (pre-implementation (DEV)) note 3100090 — Import TCI package via SPAM, then implement in SNOTE · owner: basis-team · evidence: SPAM log</li>
+<li>[ ] (implementation (DEV)) note 3100090 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (transport) note 3100090 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3100091 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (post-implementation (DEV)) note 3100091 — Verify customizing table content · owner: functional-team · evidence: screenshot/log + transport entry</li>
+<li>[ ] (post-implementation (DEV)) note 3100091 — Check result with functional team · owner: functional · evidence: screenshot/log + transport entry</li>
+<li>[ ] (transport) note 3100091 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3100092 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (post-implementation (DEV)) note 3100092 — Run report ZSETUP · owner: developer · evidence: screenshot/log + transport entry</li>
+<li>[ ] (transport) note 3100092 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3100093 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (transport) note 3100093 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3100094 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (transport) note 3100094 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (pre-implementation (DEV)) note 3100095 — Create customizing entry in ZCUST · owner: functional-team · evidence: screenshot/log + transport entry</li>
+<li>[ ] (implementation (DEV)) note 3100095 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (transport) note 3100095 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3100096 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (post-implementation (DEV)) note 3100096 — Run report ZSETUP · owner: developer · evidence: screenshot/log + transport entry</li>
+<li>[ ] (transport) note 3100096 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3100097 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (transport) note 3100097 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3100098 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (transport) note 3100098 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3100099 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (transport) note 3100099 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (pre-implementation (DEV)) note 3100100 — Create customizing entry in ZCUST · owner: functional-team · evidence: screenshot/log + transport entry</li>
+<li>[ ] (pre-implementation (DEV)) note 3100100 — Import TCI package via SPAM, then implement in SNOTE · owner: basis-team · evidence: SPAM log</li>
+<li>[ ] (implementation (DEV)) note 3100100 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (post-implementation (DEV)) note 3100100 — Run report ZSETUP · owner: developer · evidence: screenshot/log + transport entry</li>
+<li>[ ] (transport) note 3100100 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3100101 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (transport) note 3100101 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3100102 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (transport) note 3100102 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3100103 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (transport) note 3100103 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3100104 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (post-implementation (DEV)) note 3100104 — Run report ZSETUP · owner: developer · evidence: screenshot/log + transport entry</li>
+<li>[ ] (post-implementation (DEV)) note 3100104 — Verify customizing table content · owner: functional-team · evidence: screenshot/log + transport entry</li>
+<li>[ ] (post-implementation (DEV)) note 3100104 — Check result with functional team · owner: functional · evidence: screenshot/log + transport entry</li>
+<li>[ ] (transport) note 3100104 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (pre-implementation (DEV)) note 3100105 — Create customizing entry in ZCUST · owner: functional-team · evidence: screenshot/log + transport entry</li>
+<li>[ ] (implementation (DEV)) note 3100105 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (transport) note 3100105 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3100106 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (transport) note 3100106 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3100107 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (transport) note 3100107 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3100108 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (post-implementation (DEV)) note 3100108 — Run report ZSETUP · owner: developer · evidence: screenshot/log + transport entry</li>
+<li>[ ] (transport) note 3100108 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3100109 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (transport) note 3100109 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (pre-implementation (DEV)) note 3100110 — Create customizing entry in ZCUST · owner: functional-team · evidence: screenshot/log + transport entry</li>
+<li>[ ] (pre-implementation (DEV)) note 3100110 — Import TCI package via SPAM, then implement in SNOTE · owner: basis-team · evidence: SPAM log</li>
+<li>[ ] (implementation (DEV)) note 3100110 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (transport) note 3100110 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3100111 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (transport) note 3100111 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3100112 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (post-implementation (DEV)) note 3100112 — Run report ZSETUP · owner: developer · evidence: screenshot/log + transport entry</li>
+<li>[ ] (transport) note 3100112 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3100113 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (transport) note 3100113 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3100114 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (transport) note 3100114 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (pre-implementation (DEV)) note 3100115 — Create customizing entry in ZCUST · owner: functional-team · evidence: screenshot/log + transport entry</li>
+<li>[ ] (implementation (DEV)) note 3100115 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (transport) note 3100115 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3100116 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (post-implementation (DEV)) note 3100116 — Run report ZSETUP · owner: developer · evidence: screenshot/log + transport entry</li>
+<li>[ ] (transport) note 3100116 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3100117 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (post-implementation (DEV)) note 3100117 — Verify customizing table content · owner: functional-team · evidence: screenshot/log + transport entry</li>
+<li>[ ] (post-implementation (DEV)) note 3100117 — Check result with functional team · owner: functional · evidence: screenshot/log + transport entry</li>
+<li>[ ] (transport) note 3100117 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3100118 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (transport) note 3100118 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3100119 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (transport) note 3100119 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+
+<h2>Test plan</h2>
+
+<li>note 3100000 · PROG:ZBULK_0: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100001 · PROG:ZBULK_1: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100001 · PROG:ZBULK_1: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100002 · PROG:ZBULK_2: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100003 · PROG:ZBULK_3: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100004 · PROG:ZBULK_4: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100005 · PROG:ZBULK_5: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100006 · PROG:ZBULK_6: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100007 · PROG:ZBULK_7: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100008 · PROG:ZBULK_8: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100009 · PROG:ZBULK_9: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100010 · PROG:ZBULK_10: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100011 · PROG:ZBULK_11: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100012 · PROG:ZBULK_12: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100013 · PROG:ZBULK_13: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100014 · PROG:ZBULK_14: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100015 · PROG:ZBULK_15: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100016 · PROG:ZBULK_16: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100017 · PROG:ZBULK_17: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100018 · PROG:ZBULK_18: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100019 · PROG:ZBULK_19: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100020 · PROG:ZBULK_20: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100021 · PROG:ZBULK_21: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100022 · PROG:ZBULK_22: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100023 · PROG:ZBULK_23: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100024 · PROG:ZBULK_24: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100025 · PROG:ZBULK_25: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100026 · PROG:ZBULK_26: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100027 · PROG:ZBULK_27: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100028 · PROG:ZBULK_28: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100029 · PROG:ZBULK_29: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100030 · PROG:ZBULK_30: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100031 · PROG:ZBULK_31: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100032 · PROG:ZBULK_32: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100033 · PROG:ZBULK_33: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100034 · PROG:ZBULK_34: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100035 · PROG:ZBULK_35: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100036 · PROG:ZBULK_36: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100037 · PROG:ZBULK_37: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100038 · PROG:ZBULK_38: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100039 · PROG:ZBULK_39: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100040 · PROG:ZBULK_0: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100041 · PROG:ZBULK_1: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100042 · PROG:ZBULK_2: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100043 · PROG:ZBULK_3: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100044 · PROG:ZBULK_4: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100045 · PROG:ZBULK_5: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100046 · PROG:ZBULK_6: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100047 · PROG:ZBULK_7: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100048 · PROG:ZBULK_8: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100049 · PROG:ZBULK_9: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100050 · PROG:ZBULK_10: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100051 · PROG:ZBULK_11: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100052 · PROG:ZBULK_12: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100053 · PROG:ZBULK_13: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100054 · PROG:ZBULK_14: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100055 · PROG:ZBULK_15: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100056 · PROG:ZBULK_16: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100057 · PROG:ZBULK_17: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100058 · PROG:ZBULK_18: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100059 · PROG:ZBULK_19: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100060 · PROG:ZBULK_20: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100061 · PROG:ZBULK_21: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100062 · PROG:ZBULK_22: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100063 · PROG:ZBULK_23: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100064 · PROG:ZBULK_24: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100065 · PROG:ZBULK_25: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100066 · PROG:ZBULK_26: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100067 · PROG:ZBULK_27: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100068 · PROG:ZBULK_28: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100069 · PROG:ZBULK_29: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100070 · PROG:ZBULK_30: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100071 · PROG:ZBULK_31: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100072 · PROG:ZBULK_32: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100073 · PROG:ZBULK_33: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100074 · PROG:ZBULK_34: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100075 · PROG:ZBULK_35: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100076 · PROG:ZBULK_36: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100077 · PROG:ZBULK_37: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100078 · PROG:ZBULK_38: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100079 · PROG:ZBULK_39: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100080 · PROG:ZBULK_0: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100081 · PROG:ZBULK_1: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100082 · PROG:ZBULK_2: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100083 · PROG:ZBULK_3: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100084 · PROG:ZBULK_4: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100085 · PROG:ZBULK_5: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100086 · PROG:ZBULK_6: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100087 · PROG:ZBULK_7: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100088 · PROG:ZBULK_8: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100089 · PROG:ZBULK_9: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100090 · PROG:ZBULK_10: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100091 · PROG:ZBULK_11: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100092 · PROG:ZBULK_12: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100093 · PROG:ZBULK_13: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100094 · PROG:ZBULK_14: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100095 · PROG:ZBULK_15: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100096 · PROG:ZBULK_16: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100097 · PROG:ZBULK_17: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100098 · PROG:ZBULK_18: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100099 · PROG:ZBULK_19: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100100 · PROG:ZBULK_20: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100101 · PROG:ZBULK_21: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100102 · PROG:ZBULK_22: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100103 · PROG:ZBULK_23: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100104 · PROG:ZBULK_24: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100105 · PROG:ZBULK_25: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100106 · PROG:ZBULK_26: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100107 · PROG:ZBULK_27: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100108 · PROG:ZBULK_28: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100109 · PROG:ZBULK_29: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100110 · PROG:ZBULK_30: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100111 · PROG:ZBULK_31: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100112 · PROG:ZBULK_32: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100113 · PROG:ZBULK_33: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100114 · PROG:ZBULK_34: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100115 · PROG:ZBULK_35: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100116 · PROG:ZBULK_36: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100117 · PROG:ZBULK_37: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100118 · PROG:ZBULK_38: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3100119 · PROG:ZBULK_39: Unit/regression test of changed code path + symptom reproduction</li>
+
+<h2>Flags</h2>
+
+<li>Downtime: 3100000, 3100031, 3100062, 3100093</li>
+<li>Restart: none</li>
+<li>TCI: 3100000, 3100010, 3100020, 3100030, 3100040, 3100050, 3100060, 3100070, 3100080, 3100090, 3100100, 3100110</li>
+<li>Irreversible: 3100000, 3100023, 3100046, 3100069, 3100092, 3100115</li>
+
+<h2>Rollback plan</h2>
+
+<li>Before DEV implementation: record note versions and object versions; ensure transports are not yet released.</li>
+<li>Note 3100001: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100001: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100002: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100003: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100004: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100005: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100006: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100007: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100008: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100009: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100010: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100011: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100012: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100013: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100014: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100015: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100016: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100017: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100018: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100019: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100020: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100021: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100022: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100024: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100025: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100026: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100027: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100028: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100029: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100030: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100031: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100032: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100033: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100034: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100035: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100036: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100037: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100038: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100039: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100040: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100041: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100042: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100043: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100044: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100045: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100047: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100048: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100049: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100050: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100051: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100052: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100053: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100054: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100055: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100056: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100057: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100058: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100059: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100060: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100061: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100062: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100063: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100064: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100065: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100066: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100067: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100068: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100070: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100071: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100072: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100073: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100074: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100075: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100076: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100077: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100078: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100079: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100080: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100081: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100082: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100083: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100084: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100085: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100086: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100087: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100088: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100089: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100090: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100091: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100093: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100094: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100095: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100096: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100097: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100098: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100099: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100100: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100101: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100102: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100103: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100104: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100105: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100106: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100107: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100108: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100109: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100110: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100111: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100112: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100113: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100114: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100116: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100117: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100118: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100119: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3100000: IRREVERSIBLE — rollback is system restore or forward-fix note only; get explicit approval.</li>
+<li>Note 3100023: IRREVERSIBLE — rollback is system restore or forward-fix note only; get explicit approval.</li>
+<li>Note 3100046: IRREVERSIBLE — rollback is system restore or forward-fix note only; get explicit approval.</li>
+<li>Note 3100069: IRREVERSIBLE — rollback is system restore or forward-fix note only; get explicit approval.</li>
+<li>Note 3100092: IRREVERSIBLE — rollback is system restore or forward-fix note only; get explicit approval.</li>
+<li>Note 3100115: IRREVERSIBLE — rollback is system restore or forward-fix note only; get explicit approval.</li>
+<li>Manual steps: reverse customizing/table-content changes from recorded before-values in the checklist evidence.</li>
+<li>If PRD import fails mid-sequence: stop, do not import later transports, assess with sap-import-guard before retrying.</li>
+
+<h2>Input hashes (SHA-256)</h2>
+
+<li>notes.json: `c406ffa309198ce4725d259e0f5c115c6ae464c3b9230f67c1ed3fefb18c5132`</li>
+<li>systems.json: `271b824c5c83c636fc91a03b6a8b7834ffb117f0e4cb9173363f3c6f839acc57`</li>
+<li>implemented.csv: `f4fbb3b1d57e7874debc8556c247e4110bd0a808f634fb462270649057e33f43`</li>
+</body></html>
