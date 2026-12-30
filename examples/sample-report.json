@@ -51,176 +51,258 @@
       "severity": "medium",
       "note": "3001002",
       "message": "Object PROG:ZEXAMPLE_A also touched by 3001001 — implement in plan order, retest both"
+    },
+    {
+      "rule": "NW027",
+      "severity": "high",
+      "note": "3001001",
+      "system": "QAS",
+      "message": "No reviewed applicability evidence for QAS; Prerequisites not explicitly reviewed; Object lock status unknown; SNOTE applicability missing/unknown"
+    },
+    {
+      "rule": "NW027",
+      "severity": "high",
+      "note": "3001001",
+      "system": "PRD",
+      "message": "No reviewed applicability evidence for PRD; Prerequisites not explicitly reviewed; Object lock status unknown; SNOTE applicability missing/unknown"
+    },
+    {
+      "rule": "NW026",
+      "severity": "critical",
+      "note": "3001002",
+      "system": "DEV",
+      "message": "No reviewed applicability evidence for DEV; Prerequisites not explicitly reviewed; Object lock status unknown; SNOTE applicability missing/unknown; kernel 7.89 < 7.93; conflicts with 3001004 in set"
+    },
+    {
+      "rule": "NW026",
+      "severity": "critical",
+      "note": "3001002",
+      "system": "QAS",
+      "message": "No reviewed applicability evidence for QAS; Prerequisites not explicitly reviewed; Object lock status unknown; SNOTE applicability missing/unknown; conflicts with 3001004 in set"
+    },
+    {
+      "rule": "NW026",
+      "severity": "critical",
+      "note": "3001002",
+      "system": "PRD",
+      "message": "No reviewed applicability evidence for PRD; Prerequisites not explicitly reviewed; Object lock status unknown; SNOTE applicability missing/unknown; conflicts with 3001004 in set"
+    },
+    {
+      "rule": "NW026",
+      "severity": "critical",
+      "note": "3001003",
+      "system": "DEV",
+      "message": "No reviewed applicability evidence for DEV; Prerequisites not explicitly reviewed; Object lock status unknown; SNOTE applicability missing/unknown; S4CORE 107/2 < 107/4"
+    },
+    {
+      "rule": "NW026",
+      "severity": "critical",
+      "note": "3001003",
+      "system": "QAS",
+      "message": "No reviewed applicability evidence for QAS; Prerequisites not explicitly reviewed; Object lock status unknown; SNOTE applicability missing/unknown; Prerequisite 3001002 v1 blocked in QAS"
+    },
+    {
+      "rule": "NW026",
+      "severity": "critical",
+      "note": "3001003",
+      "system": "PRD",
+      "message": "No reviewed applicability evidence for PRD; Prerequisites not explicitly reviewed; Object lock status unknown; SNOTE applicability missing/unknown; Prerequisite 3001002 v1 blocked in PRD"
+    },
+    {
+      "rule": "NW026",
+      "severity": "critical",
+      "note": "3001004",
+      "system": "DEV",
+      "message": "No reviewed applicability evidence for DEV; Prerequisites not explicitly reviewed; Object lock status unknown; Manual activity status unknown; SNOTE applicability missing/unknown; conflicts with 3001002 in set"
+    },
+    {
+      "rule": "NW026",
+      "severity": "critical",
+      "note": "3001004",
+      "system": "QAS",
+      "message": "No reviewed applicability evidence for QAS; Prerequisites not explicitly reviewed; Object lock status unknown; Manual activity status unknown; SNOTE applicability missing/unknown; conflicts with 3001002 in set"
+    },
+    {
+      "rule": "NW026",
+      "severity": "critical",
+      "note": "3001004",
+      "system": "PRD",
+      "message": "No reviewed applicability evidence for PRD; Prerequisites not explicitly reviewed; Object lock status unknown; Manual activity status unknown; SNOTE applicability missing/unknown; conflicts with 3001002 in set"
+    },
+    {
+      "rule": "NW028",
+      "severity": "high",
+      "note": "3001001",
+      "message": "manual activity required — process/confirm manually in SNOTE, not an automatic candidate; SNOTE applicability missing/unknown — not an automatic candidate; Prerequisites not explicitly reviewed; object lock status unknown/unconfirmed: missing; Shared object with 3001002 — independent sequencing review required; QAS compatibility unknown: No reviewed applicability evidence for QAS; Prerequisites not explicitly reviewed; Object lock status unknown; SNOTE applicability missing/unknown; PRD compatibility unknown: No reviewed applicability evidence for PRD; Prerequisites not explicitly reviewed; Object lock status unknown; SNOTE applicability missing/unknown; already implemented in DEV (DEV) — no SNOTE batch entry needed; transport/verify onward systems separately"
+    },
+    {
+      "rule": "NW028",
+      "severity": "high",
+      "note": "3001002",
+      "message": "manual activity required — process/confirm manually in SNOTE, not an automatic candidate; SNOTE applicability missing/unknown — not an automatic candidate; Prerequisites not explicitly reviewed; object lock status unknown/unconfirmed: missing; Shared object with 3001001 — independent sequencing review required; QAS compatibility blocked: No reviewed applicability evidence for QAS; Prerequisites not explicitly reviewed; Object lock status unknown; SNOTE applicability missing/unknown; conflicts with 3001004 in set; PRD compatibility blocked: No reviewed applicability evidence for PRD; Prerequisites not explicitly reviewed; Object lock status unknown; SNOTE applicability missing/unknown; conflicts with 3001004 in set; Risk/downtime/restart requires human review; No reviewed applicability evidence for DEV; Object lock status unknown; SNOTE applicability missing/unknown; kernel 7.89 < 7.93; conflicts with 3001004 in set"
+    },
+    {
+      "rule": "NW028",
+      "severity": "high",
+      "note": "3001003",
+      "message": "manual activity required — process/confirm manually in SNOTE, not an automatic candidate; SNOTE applicability missing/unknown — not an automatic candidate; Prerequisites not explicitly reviewed; object lock status unknown/unconfirmed: missing; QAS compatibility blocked: No reviewed applicability evidence for QAS; Prerequisites not explicitly reviewed; Object lock status unknown; SNOTE applicability missing/unknown; Prerequisite 3001002 v1 blocked in QAS; PRD compatibility blocked: No reviewed applicability evidence for PRD; Prerequisites not explicitly reviewed; Object lock status unknown; SNOTE applicability missing/unknown; Prerequisite 3001002 v1 blocked in PRD; Risk/downtime/restart requires human review; No reviewed applicability evidence for DEV; Object lock status unknown; SNOTE applicability missing/unknown; S4CORE 107/2 < 107/4; prerequisite 3001002 is not an automatic candidate and exact-version completion in DEV is not proved"
+    },
+    {
+      "rule": "NW028",
+      "severity": "high",
+      "note": "3001004",
+      "message": "manual activity status unknown — not an automatic candidate; SNOTE applicability missing/unknown — not an automatic candidate; Prerequisites not explicitly reviewed; object lock status unknown/unconfirmed: missing; QAS compatibility blocked: No reviewed applicability evidence for QAS; Prerequisites not explicitly reviewed; Object lock status unknown; Manual activity status unknown; SNOTE applicability missing/unknown; conflicts with 3001002 in set; PRD compatibility blocked: No reviewed applicability evidence for PRD; Prerequisites not explicitly reviewed; Object lock status unknown; Manual activity status unknown; SNOTE applicability missing/unknown; conflicts with 3001002 in set; Risk/downtime/restart/TCI or reversibility status unknown; No reviewed applicability evidence for DEV; Object lock status unknown; Manual activity status unknown; SNOTE applicability missing/unknown; conflicts with 3001002 in set"
     }
   ],
   "sequence": [
     {
       "system": "DEV",
       "role": "DEV",
-      "notes": [
-        "3001002",
-        "3001003",
-        "3001004"
-      ]
+      "notes": []
     },
     {
       "system": "QAS",
       "role": "QAS",
-      "notes": [
-        "3001001",
-        "3001002",
-        "3001003",
-        "3001004"
-      ]
+      "notes": []
     },
     {
       "system": "PRD",
       "role": "PRD",
-      "notes": [
-        "3001001",
-        "3001002",
-        "3001003",
-        "3001004"
-      ]
+      "notes": []
     }
   ],
-  "transports": [
-    {
-      "id": "DEVK90000",
-      "component": "S4CORE",
-      "notes": [
-        "3001003"
-      ],
-      "type": "workbench + TCI (SPAM first)"
-    },
-    {
-      "id": "DEVK90010",
-      "component": "SAP_BASIS",
-      "notes": [
-        "3001001",
-        "3001002",
-        "3001004"
-      ],
-      "type": "workbench"
-    }
-  ],
+  "transports": [],
   "checklist": [
     {
       "phase": "implementation (DEV)",
       "note": "3001001",
-      "step": "Implement individually in SNOTE in DEV (not an automatic candidate — see exceptions), assign transport, review object changes",
+      "step": "HOLD — unapproved draft: Do not re-implement in DEV; review onward transport and exact version evidence",
       "owner": "basis-team",
       "evidence": "SNOTE status + transport"
     },
     {
       "phase": "post-implementation (DEV)",
       "note": "3001001",
-      "step": "Run report ZEXAMPLE_SETUP in DEV",
+      "step": "HOLD — unapproved draft: Run report ZEXAMPLE_SETUP in DEV",
       "owner": "developer",
       "evidence": "screenshot/log per system (nontransportable)"
     },
     {
       "phase": "post-implementation (QAS)",
       "note": "3001001",
-      "step": "Run report ZEXAMPLE_SETUP in DEV [repeat in QAS: nontransportable, never consolidated across systems]",
+      "step": "HOLD — unapproved draft: Run report ZEXAMPLE_SETUP in DEV [repeat in QAS: nontransportable, never consolidated across systems]",
       "owner": "developer",
       "evidence": "screenshot/log in QAS"
     },
     {
       "phase": "post-implementation (PRD)",
       "note": "3001001",
-      "step": "Run report ZEXAMPLE_SETUP in DEV [repeat in PRD: nontransportable, never consolidated across systems]",
+      "step": "HOLD — unapproved draft: Run report ZEXAMPLE_SETUP in DEV [repeat in PRD: nontransportable, never consolidated across systems]",
       "owner": "developer",
       "evidence": "screenshot/log in PRD"
     },
     {
       "phase": "transport",
       "note": "3001001",
-      "step": "Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD",
+      "step": "HOLD — unapproved draft: Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD",
       "owner": "basis-team",
       "evidence": "STMS import log RC=0/4"
     },
     {
       "phase": "pre-implementation (DEV)",
       "note": "3001002",
-      "step": "Create customizing entry in ZEXAMPLE_CUST",
+      "step": "HOLD — unapproved draft: Create customizing entry in ZEXAMPLE_CUST",
       "owner": "functional-team",
-      "evidence": "screenshot/log + transport entry (transportable)"
+      "evidence": "screenshot/log per system (nontransportable)"
+    },
+    {
+      "phase": "pre-implementation (QAS)",
+      "note": "3001002",
+      "step": "HOLD — unapproved draft: Create customizing entry in ZEXAMPLE_CUST [repeat in QAS: nontransportable, never consolidated across systems]",
+      "owner": "functional-team",
+      "evidence": "screenshot/log in QAS"
+    },
+    {
+      "phase": "pre-implementation (PRD)",
+      "note": "3001002",
+      "step": "HOLD — unapproved draft: Create customizing entry in ZEXAMPLE_CUST [repeat in PRD: nontransportable, never consolidated across systems]",
+      "owner": "functional-team",
+      "evidence": "screenshot/log in PRD"
     },
     {
       "phase": "implementation (DEV)",
       "note": "3001002",
-      "step": "Implement individually in SNOTE in DEV (not an automatic candidate — see exceptions), assign transport, review object changes",
+      "step": "HOLD — unapproved draft: Implement individually in SNOTE in DEV (not an automatic candidate — see exceptions), assign transport, review object changes",
       "owner": "basis-team",
       "evidence": "SNOTE status + transport"
     },
     {
       "phase": "transport",
       "note": "3001002",
-      "step": "Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD",
+      "step": "HOLD — unapproved draft: Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD",
       "owner": "basis-team",
       "evidence": "STMS import log RC=0/4"
     },
     {
       "phase": "post-import",
       "note": "3001002",
-      "step": "Restart system in agreed window, verify work processes and jobs",
+      "step": "HOLD — unapproved draft: Restart system in agreed window, verify work processes and jobs",
       "owner": "basis-team",
       "evidence": "SM50/SM37 check"
     },
     {
       "phase": "pre-implementation (DEV)",
       "note": "3001003",
-      "step": "Import ready TCI package via SPAM, then implement in SNOTE",
+      "step": "HOLD — unapproved draft: Import ready TCI package via SPAM, then implement in SNOTE",
       "owner": "basis-team",
       "evidence": "SPAM log"
     },
     {
       "phase": "implementation (DEV)",
       "note": "3001003",
-      "step": "Implement individually in SNOTE in DEV (not an automatic candidate — see exceptions), assign transport, review object changes",
+      "step": "HOLD — unapproved draft: Implement individually in SNOTE in DEV (not an automatic candidate — see exceptions), assign transport, review object changes",
       "owner": "basis-team",
       "evidence": "SNOTE status + transport"
     },
     {
       "phase": "post-implementation (DEV)",
       "note": "3001003",
-      "step": "Verify customizing table content ZEXAMPLE_CUST",
+      "step": "HOLD — unapproved draft: Verify customizing table content ZEXAMPLE_CUST",
       "owner": "functional-team",
       "evidence": "screenshot/log per system (nontransportable)"
     },
     {
       "phase": "post-implementation (QAS)",
       "note": "3001003",
-      "step": "Verify customizing table content ZEXAMPLE_CUST [repeat in QAS: nontransportable, never consolidated across systems]",
+      "step": "HOLD — unapproved draft: Verify customizing table content ZEXAMPLE_CUST [repeat in QAS: nontransportable, never consolidated across systems]",
       "owner": "functional-team",
       "evidence": "screenshot/log in QAS"
     },
     {
       "phase": "post-implementation (PRD)",
       "note": "3001003",
-      "step": "Verify customizing table content ZEXAMPLE_CUST [repeat in PRD: nontransportable, never consolidated across systems]",
+      "step": "HOLD — unapproved draft: Verify customizing table content ZEXAMPLE_CUST [repeat in PRD: nontransportable, never consolidated across systems]",
       "owner": "functional-team",
       "evidence": "screenshot/log in PRD"
     },
     {
       "phase": "transport",
       "note": "3001003",
-      "step": "Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD",
+      "step": "HOLD — unapproved draft: Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD",
       "owner": "basis-team",
       "evidence": "STMS import log RC=0/4"
     },
     {
       "phase": "implementation (DEV)",
       "note": "3001004",
-      "step": "Implement individually in SNOTE in DEV (not an automatic candidate — see exceptions), assign transport, review object changes",
+      "step": "HOLD — unapproved draft: Implement individually in SNOTE in DEV (not an automatic candidate — see exceptions), assign transport, review object changes",
       "owner": "basis-team",
       "evidence": "SNOTE status + transport"
     },
     {
       "phase": "transport",
       "note": "3001004",
-      "step": "Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD",
+      "step": "HOLD — unapproved draft: Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD",
       "owner": "basis-team",
       "evidence": "STMS import log RC=0/4"
     }
@@ -261,7 +343,7 @@
     "Before DEV implementation: record note versions and object versions; ensure transports are not yet released.",
     "Note 3001001: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.",
     "Note 3001002: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.",
-    "Note 3001004: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.",
+    "Note 3001004: HOLD — reversibility unknown; verify rollback with SAP and change owner.",
     "Note 3001003: IRREVERSIBLE — rollback is system restore or forward-fix note only; get explicit approval.",
     "Manual steps: reverse customizing/table-content changes from recorded before-values in the checklist evidence; nontransportable steps must be reversed per system.",
     "If PRD import fails mid-sequence: stop, do not import later transports, assess with sap-import-guard before retrying."
@@ -281,7 +363,8 @@
   "hashes": {
     "notes.json": "8e5f7a3703bc25c7df587cbcc46eb2895b88cc2acfae118aba3372531af43227",
     "systems.json": "f38e581da14f016289c624be431bb5e99a6b68af265c1b98d1f44678661ce68b",
-    "implemented.csv": "ceb26ecd15b944bf30fe7a8fbf2e77636e37d6d16cb984d85e05a9d100a456da"
+    "implemented.csv": "ceb26ecd15b944bf30fe7a8fbf2e77636e37d6d16cb984d85e05a9d100a456da",
+    "config.json": "65be18bfe88acb13eaaf6c9e1cd28735287e11e25ce8786285ab4a0347da7390"
   },
   "suppressed": [],
   "bulk": {
@@ -290,12 +373,20 @@
     "uniqueNotes": 4,
     "pruned": [],
     "automaticCandidates": [],
+    "reviewCandidates": [],
+    "reviewWaves": [],
     "automaticExclusions": [
       {
         "note": "3001001",
         "version": "3",
         "reasons": [
           "manual activity required — process/confirm manually in SNOTE, not an automatic candidate",
+          "SNOTE applicability missing/unknown — not an automatic candidate",
+          "Prerequisites not explicitly reviewed",
+          "object lock status unknown/unconfirmed: missing",
+          "Shared object with 3001002 — independent sequencing review required",
+          "QAS compatibility unknown: No reviewed applicability evidence for QAS; Prerequisites not explicitly reviewed; Object lock status unknown; SNOTE applicability missing/unknown",
+          "PRD compatibility unknown: No reviewed applicability evidence for PRD; Prerequisites not explicitly reviewed; Object lock status unknown; SNOTE applicability missing/unknown",
           "already implemented in DEV (DEV) — no SNOTE batch entry needed; transport/verify onward systems separately"
         ]
       },
@@ -304,7 +395,18 @@
         "version": "1",
         "reasons": [
           "manual activity required — process/confirm manually in SNOTE, not an automatic candidate",
-          "kernel 7.89 < 7.93"
+          "SNOTE applicability missing/unknown — not an automatic candidate",
+          "Prerequisites not explicitly reviewed",
+          "object lock status unknown/unconfirmed: missing",
+          "Shared object with 3001001 — independent sequencing review required",
+          "QAS compatibility blocked: No reviewed applicability evidence for QAS; Prerequisites not explicitly reviewed; Object lock status unknown; SNOTE applicability missing/unknown; conflicts with 3001004 in set",
+          "PRD compatibility blocked: No reviewed applicability evidence for PRD; Prerequisites not explicitly reviewed; Object lock status unknown; SNOTE applicability missing/unknown; conflicts with 3001004 in set",
+          "Risk/downtime/restart requires human review",
+          "No reviewed applicability evidence for DEV",
+          "Object lock status unknown",
+          "SNOTE applicability missing/unknown",
+          "kernel 7.89 < 7.93",
+          "conflicts with 3001004 in set"
         ]
       },
       {
@@ -312,6 +414,15 @@
         "version": "2",
         "reasons": [
           "manual activity required — process/confirm manually in SNOTE, not an automatic candidate",
+          "SNOTE applicability missing/unknown — not an automatic candidate",
+          "Prerequisites not explicitly reviewed",
+          "object lock status unknown/unconfirmed: missing",
+          "QAS compatibility blocked: No reviewed applicability evidence for QAS; Prerequisites not explicitly reviewed; Object lock status unknown; SNOTE applicability missing/unknown; Prerequisite 3001002 v1 blocked in QAS",
+          "PRD compatibility blocked: No reviewed applicability evidence for PRD; Prerequisites not explicitly reviewed; Object lock status unknown; SNOTE applicability missing/unknown; Prerequisite 3001002 v1 blocked in PRD",
+          "Risk/downtime/restart requires human review",
+          "No reviewed applicability evidence for DEV",
+          "Object lock status unknown",
+          "SNOTE applicability missing/unknown",
           "S4CORE 107/2 < 107/4",
           "prerequisite 3001002 is not an automatic candidate and exact-version completion in DEV is not proved"
         ]
@@ -320,6 +431,17 @@
         "note": "3001004",
         "version": "1",
         "reasons": [
+          "manual activity status unknown — not an automatic candidate",
+          "SNOTE applicability missing/unknown — not an automatic candidate",
+          "Prerequisites not explicitly reviewed",
+          "object lock status unknown/unconfirmed: missing",
+          "QAS compatibility blocked: No reviewed applicability evidence for QAS; Prerequisites not explicitly reviewed; Object lock status unknown; Manual activity status unknown; SNOTE applicability missing/unknown; conflicts with 3001002 in set",
+          "PRD compatibility blocked: No reviewed applicability evidence for PRD; Prerequisites not explicitly reviewed; Object lock status unknown; Manual activity status unknown; SNOTE applicability missing/unknown; conflicts with 3001002 in set",
+          "Risk/downtime/restart/TCI or reversibility status unknown",
+          "No reviewed applicability evidence for DEV",
+          "Object lock status unknown",
+          "Manual activity status unknown",
+          "SNOTE applicability missing/unknown",
           "conflicts with 3001002 in set"
         ]
       }
@@ -355,15 +477,25 @@
         "note": "3001001",
         "version": "3",
         "system": "QAS",
-        "status": "compatible",
-        "reasons": []
+        "status": "unknown",
+        "reasons": [
+          "No reviewed applicability evidence for QAS",
+          "Prerequisites not explicitly reviewed",
+          "Object lock status unknown",
+          "SNOTE applicability missing/unknown"
+        ]
       },
       {
         "note": "3001001",
         "version": "3",
         "system": "PRD",
-        "status": "compatible",
-        "reasons": []
+        "status": "unknown",
+        "reasons": [
+          "No reviewed applicability evidence for PRD",
+          "Prerequisites not explicitly reviewed",
+          "Object lock status unknown",
+          "SNOTE applicability missing/unknown"
+        ]
       },
       {
         "note": "3001002",
@@ -371,22 +503,39 @@
         "system": "DEV",
         "status": "blocked",
         "reasons": [
-          "kernel 7.89 < 7.93"
+          "No reviewed applicability evidence for DEV",
+          "Prerequisites not explicitly reviewed",
+          "Object lock status unknown",
+          "SNOTE applicability missing/unknown",
+          "kernel 7.89 < 7.93",
+          "conflicts with 3001004 in set"
         ]
       },
       {
         "note": "3001002",
         "version": "1",
         "system": "QAS",
-        "status": "compatible",
-        "reasons": []
+        "status": "blocked",
+        "reasons": [
+          "No reviewed applicability evidence for QAS",
+          "Prerequisites not explicitly reviewed",
+          "Object lock status unknown",
+          "SNOTE applicability missing/unknown",
+          "conflicts with 3001004 in set"
+        ]
       },
       {
         "note": "3001002",
         "version": "1",
         "system": "PRD",
-        "status": "compatible",
-        "reasons": []
+        "status": "blocked",
+        "reasons": [
+          "No reviewed applicability evidence for PRD",
+          "Prerequisites not explicitly reviewed",
+          "Object lock status unknown",
+          "SNOTE applicability missing/unknown",
+          "conflicts with 3001004 in set"
+        ]
       },
       {
         "note": "3001003",
@@ -394,6 +543,10 @@
         "system": "DEV",
         "status": "blocked",
         "reasons": [
+          "No reviewed applicability evidence for DEV",
+          "Prerequisites not explicitly reviewed",
+          "Object lock status unknown",
+          "SNOTE applicability missing/unknown",
           "S4CORE 107/2 < 107/4"
         ]
       },
@@ -401,15 +554,27 @@
         "note": "3001003",
         "version": "2",
         "system": "QAS",
-        "status": "compatible",
-        "reasons": []
+        "status": "blocked",
+        "reasons": [
+          "No reviewed applicability evidence for QAS",
+          "Prerequisites not explicitly reviewed",
+          "Object lock status unknown",
+          "SNOTE applicability missing/unknown",
+          "Prerequisite 3001002 v1 blocked in QAS"
+        ]
       },
       {
         "note": "3001003",
         "version": "2",
         "system": "PRD",
-        "status": "compatible",
-        "reasons": []
+        "status": "blocked",
+        "reasons": [
+          "No reviewed applicability evidence for PRD",
+          "Prerequisites not explicitly reviewed",
+          "Object lock status unknown",
+          "SNOTE applicability missing/unknown",
+          "Prerequisite 3001002 v1 blocked in PRD"
+        ]
       },
       {
         "note": "3001004",
@@ -417,6 +582,11 @@
         "system": "DEV",
         "status": "blocked",
         "reasons": [
+          "No reviewed applicability evidence for DEV",
+          "Prerequisites not explicitly reviewed",
+          "Object lock status unknown",
+          "Manual activity status unknown",
+          "SNOTE applicability missing/unknown",
           "conflicts with 3001002 in set"
         ]
       },
@@ -426,6 +596,11 @@
         "system": "QAS",
         "status": "blocked",
         "reasons": [
+          "No reviewed applicability evidence for QAS",
+          "Prerequisites not explicitly reviewed",
+          "Object lock status unknown",
+          "Manual activity status unknown",
+          "SNOTE applicability missing/unknown",
           "conflicts with 3001002 in set"
         ]
       },
@@ -435,14 +610,19 @@
         "system": "PRD",
         "status": "blocked",
         "reasons": [
+          "No reviewed applicability evidence for PRD",
+          "Prerequisites not explicitly reviewed",
+          "Object lock status unknown",
+          "Manual activity status unknown",
+          "SNOTE applicability missing/unknown",
           "conflicts with 3001002 in set"
         ]
       }
     ],
     "compatibilitySummary": {
       "implemented": 1,
-      "compatible": 6,
-      "blocked": 5
+      "unknown": 2,
+      "blocked": 9
     },
     "manualRegister": [
       {
@@ -541,7 +721,35 @@
         "blocking": true,
         "effortMinutes": 30,
         "system": "DEV",
-        "transportable": true
+        "transportable": false
+      },
+      {
+        "id": "MA-8",
+        "phase": "pre",
+        "step": "Create customizing entry in ZEXAMPLE_CUST",
+        "type": "customizing",
+        "owner": "functional-team",
+        "notes": [
+          "3001002"
+        ],
+        "blocking": true,
+        "effortMinutes": 30,
+        "system": "PRD",
+        "transportable": false
+      },
+      {
+        "id": "MA-9",
+        "phase": "pre",
+        "step": "Create customizing entry in ZEXAMPLE_CUST",
+        "type": "customizing",
+        "owner": "functional-team",
+        "notes": [
+          "3001002"
+        ],
+        "blocking": true,
+        "effortMinutes": 30,
+        "system": "QAS",
+        "transportable": false
       }
     ],
     "manualByOwner": {
@@ -552,15 +760,15 @@
         "blocking": 0
       },
       "functional-team": {
-        "activities": 4,
-        "notes": 4,
-        "effortHours": 2,
-        "blocking": 1
+        "activities": 6,
+        "notes": 6,
+        "effortHours": 3,
+        "blocking": 3
       }
     },
     "manualByType": {
       "report-run": 3,
-      "customizing": 4
+      "customizing": 6
     },
     "waves": [],
     "exceptions": [
@@ -568,7 +776,13 @@
         "note": "3001001",
         "version": "3",
         "reasons": [
-          "manual activity required — process/confirm manually in SNOTE, not an automatic candidate"
+          "manual activity required — process/confirm manually in SNOTE, not an automatic candidate",
+          "SNOTE applicability missing/unknown — not an automatic candidate",
+          "Prerequisites not explicitly reviewed",
+          "object lock status unknown/unconfirmed: missing",
+          "Shared object with 3001002 — independent sequencing review required",
+          "QAS compatibility unknown: No reviewed applicability evidence for QAS; Prerequisites not explicitly reviewed; Object lock status unknown; SNOTE applicability missing/unknown",
+          "PRD compatibility unknown: No reviewed applicability evidence for PRD; Prerequisites not explicitly reviewed; Object lock status unknown; SNOTE applicability missing/unknown"
         ]
       },
       {
@@ -576,7 +790,18 @@
         "version": "1",
         "reasons": [
           "manual activity required — process/confirm manually in SNOTE, not an automatic candidate",
-          "kernel 7.89 < 7.93"
+          "SNOTE applicability missing/unknown — not an automatic candidate",
+          "Prerequisites not explicitly reviewed",
+          "object lock status unknown/unconfirmed: missing",
+          "Shared object with 3001001 — independent sequencing review required",
+          "QAS compatibility blocked: No reviewed applicability evidence for QAS; Prerequisites not explicitly reviewed; Object lock status unknown; SNOTE applicability missing/unknown; conflicts with 3001004 in set",
+          "PRD compatibility blocked: No reviewed applicability evidence for PRD; Prerequisites not explicitly reviewed; Object lock status unknown; SNOTE applicability missing/unknown; conflicts with 3001004 in set",
+          "Risk/downtime/restart requires human review",
+          "No reviewed applicability evidence for DEV",
+          "Object lock status unknown",
+          "SNOTE applicability missing/unknown",
+          "kernel 7.89 < 7.93",
+          "conflicts with 3001004 in set"
         ]
       },
       {
@@ -584,6 +809,15 @@
         "version": "2",
         "reasons": [
           "manual activity required — process/confirm manually in SNOTE, not an automatic candidate",
+          "SNOTE applicability missing/unknown — not an automatic candidate",
+          "Prerequisites not explicitly reviewed",
+          "object lock status unknown/unconfirmed: missing",
+          "QAS compatibility blocked: No reviewed applicability evidence for QAS; Prerequisites not explicitly reviewed; Object lock status unknown; SNOTE applicability missing/unknown; Prerequisite 3001002 v1 blocked in QAS",
+          "PRD compatibility blocked: No reviewed applicability evidence for PRD; Prerequisites not explicitly reviewed; Object lock status unknown; SNOTE applicability missing/unknown; Prerequisite 3001002 v1 blocked in PRD",
+          "Risk/downtime/restart requires human review",
+          "No reviewed applicability evidence for DEV",
+          "Object lock status unknown",
+          "SNOTE applicability missing/unknown",
           "S4CORE 107/2 < 107/4",
           "prerequisite 3001002 is not an automatic candidate and exact-version completion in DEV is not proved",
           "irreversible"
@@ -593,6 +827,17 @@
         "note": "3001004",
         "version": "1",
         "reasons": [
+          "manual activity status unknown — not an automatic candidate",
+          "SNOTE applicability missing/unknown — not an automatic candidate",
+          "Prerequisites not explicitly reviewed",
+          "object lock status unknown/unconfirmed: missing",
+          "QAS compatibility blocked: No reviewed applicability evidence for QAS; Prerequisites not explicitly reviewed; Object lock status unknown; Manual activity status unknown; SNOTE applicability missing/unknown; conflicts with 3001002 in set",
+          "PRD compatibility blocked: No reviewed applicability evidence for PRD; Prerequisites not explicitly reviewed; Object lock status unknown; Manual activity status unknown; SNOTE applicability missing/unknown; conflicts with 3001002 in set",
+          "Risk/downtime/restart/TCI or reversibility status unknown",
+          "No reviewed applicability evidence for DEV",
+          "Object lock status unknown",
+          "Manual activity status unknown",
+          "SNOTE applicability missing/unknown",
           "conflicts with 3001002 in set"
         ]
       }
@@ -605,10 +850,10 @@
       "manualHeavy": 0,
       "pruned": 0,
       "waves": 0,
-      "estimatedHoursOneByOne": 3.5,
-      "estimatedHoursFunnel": 5.5,
+      "estimatedHoursOneByOne": null,
+      "estimatedHoursFunnel": null,
       "estimatedHoursSaved": 0,
-      "estimateNote": "Estimate only: 30 min human review/note one-by-one vs exception-only review + 5 min/note native SNOTE Batch Processing handling + wave overhead; manual effort 30 min/consolidated activity (nontransportable steps counted per system). Tune via config.effort. Not a measured saving."
+      "estimateNote": "Estimate only: 30 min human review/note one-by-one vs exception-only review + 5 min/note native SNOTE Batch Processing handling + wave overhead; manual effort 30 min/scoped activity (nontransportable steps counted per system). Tune via config.effort. Not a measured saving."
     }
   }
 }

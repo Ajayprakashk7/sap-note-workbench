@@ -7,11 +7,11 @@ import { join } from "node:path";
 import { plan, topoOrder, cmpVersion, parseCsv, loadInput, renderMarkdown, renderHtml, diffPlans, anonymise } from "../dist/index.js";
 
 const sys = [
-  { sid: "DEV", role: "DEV", kernel: "7.93", components: { SAP_BASIS: "758/2", S4CORE: "107/2" } },
-  { sid: "QAS", role: "QAS", kernel: "7.93", components: { SAP_BASIS: "758/2", S4CORE: "107/2" } },
-  { sid: "PRD", role: "PRD", kernel: "7.93", components: { SAP_BASIS: "758/2", S4CORE: "107/2" } },
+  { sid: "DEV", role: "DEV", kernel: "7.93", inventoryComplete:true, components: { SAP_BASIS: "758/2", S4CORE: "107/2" } },
+  { sid: "QAS", role: "QAS", kernel: "7.93", inventoryComplete:true, components: { SAP_BASIS: "758/2", S4CORE: "107/2" } },
+  { sid: "PRD", role: "PRD", kernel: "7.93", inventoryComplete:true, components: { SAP_BASIS: "758/2", S4CORE: "107/2" } },
 ];
-const note = (id, extra = {}) => ({ note: id, version: "1", component: "SAP_BASIS", correctionInstructions: 1, objects: ["PROG:ZX"], snoteApplicability: "applicable", manualActivityStatus: "none", ...extra });
+const note = (id, extra = {}) => ({ note: id, version: "1", component: "SAP_BASIS", correctionInstructions: 1, objects: ["PROG:ZX"], snoteApplicability: "applicable", manualActivityStatus: "none", reviewedSystems:["DEV","QAS","PRD"], prerequisitesReviewed:true, objectLockStatus:"clear", reversible:true, downtime:false, restart:false, tci:false, ...extra });
 const inp = (notes, extra = {}) => ({ notes, systems: sys, implemented: [], hashes: {}, missing: [], ...extra });
 const rules = p => p.findings.map(f => f.rule);
 
@@ -131,7 +131,7 @@ test("sample fixture NO-GO with expected rules", () => {
 test("clean fixture GO or CAUTION only", () => {
   const i = loadInput(new URL("../examples/clean", import.meta.url).pathname);
   const p = plan(i);
-  assert.notEqual(p.verdict, "NO-GO"); assert.ok(!p.findings.some(f => f.severity === "critical"));
+  assert.equal(p.verdict, "INCOMPLETE"); assert.equal(p.bulk.automaticCandidates.length,0);
 });
 test("CLI exit codes", () => {
   const run = a => { try { execFileSync("node", ["dist/cli.js", ...a], { encoding: "utf8" }); return 0; } catch (e) { return e.status; } };
@@ -142,7 +142,7 @@ test("CLI exit codes", () => {
 });
 test("CLI writes evidence pack", () => {
   const d = mkdtempSync(join(tmpdir(), "snw-out-"));
-  execFileSync("node", ["dist/cli.js", "plan", "examples/clean", "--out", d, "--name", "r", "--fail-on", "never"]);
+  assert.throws(()=>execFileSync("node", ["dist/cli.js", "plan", "examples/clean", "--out", d, "--name", "r", "--fail-on", "never"]),e=>e.status===2);
   assert.match(readFileSync(join(d, "r.md"), "utf8"), /Verdict/);
   assert.ok(JSON.parse(readFileSync(join(d, "r.json"), "utf8")).order.length >= 1);
 });

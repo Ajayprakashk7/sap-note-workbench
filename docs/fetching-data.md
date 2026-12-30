@@ -1,3 +1,5 @@
+> **Review candidate:** [the evidence-gate contract](review-gate.md) supersedes permissive import assumptions. Exported statuses are SID-specific; missing SP levels, conflicting evidence and unproved fields cannot authorize automatic candidates.
+
 # Fetching the data: what is real, what needs an S-user (checked 2026-12-30)
 
 Short answer: **there is no supported public SAP Notes API, and this tool does

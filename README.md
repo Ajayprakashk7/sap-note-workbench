@@ -2,6 +2,8 @@
 
 ![sap-note-workbench](assets/readme-banner.png)
 
+**Experimental review candidate — do not rely on automated outcomes for real SAP decisions.** [New evidence-gate contract](docs/review-gate.md).
+
 **Make SAP Note implementation easy — before you touch SNOTE.** Offline planning workbench: prerequisite/conflict graph, DEV→QAS→PRD sequence, transport plan, manual-step checklist with owners, test plan, rollback plan and a go/no-go gate, from user-supplied note metadata. Never connects to SAP. Contains no SAP Note text.
 
 [![CI](https://github.com/Ajayprakashk7/sap-note-workbench/actions/workflows/ci.yml/badge.svg)](https://github.com/Ajayprakashk7/sap-note-workbench/actions/workflows/ci.yml) [![MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -15,23 +17,25 @@ SNOTE implements corrections inside one system. It does not plan the whole chang
 
 Native SNOTE Batch Processing batches execution; the bottleneck is deciding which notes may enter a batch. This tool prepares waves for native SNOTE Batch Processing — it is not a replacement implementation engine and never implements anything itself. The bulk funnel: relevance filter -> superseded/SP pruning (per system; DEV inclusion never prunes QAS/PRD; an obsolete version that is implemented is never pruned) -> compatibility matrix (every note x system, prerequisite completion requires exact version + exact system, unknown never compatible) -> automatic-candidate gate (manual/unknown activity, missing SNOTE applicability, locked objects and unready TCI are excluded) -> waves in topological order (never re-sorted by risk/component) -> manual activities register (transportable consolidated across notes; nontransportable repeated per system, never consolidated across systems) -> exception-only human review.
 
-120-note fictional sample (`examples/bulk`): 25 pruned with reasons, 49 automatic candidates in 2 waves, 52 exceptions, 10 manual activities (nontransportable counted per system). Time model is an estimate, printed in every report: 88h one-by-one vs 37.1h funnel.
+The original 120-note fictional input is retained and its output regenerated under v1.3.1: 120 unique, 1 pruned, 0 automatic candidates, 0 waves, 119 exceptions and 222 scoped manual review activities. Effort estimate is withheld; see [review gate](docs/review-gate.md).
 
 ## Quickstart (<60s, clone-and-run; npm not yet published)
 
 ```bash
 git clone https://github.com/Ajayprakashk7/sap-note-workbench
-cd sap-note-workbench && npm install && npm run build
+cd sap-note-workbench && npm ci --ignore-scripts && npm run build
 node dist/cli.js plan examples/sample --as-of 2026-12-30 --out examples --name sample-report
 ```
 
-To start your own input directory, run `node dist/cli.js init input`. Replace the fictional rows in `notes.csv` (including prerequisites and manual steps), `systems.csv` and `implemented.csv`, then run `node dist/cli.js plan input`. Omitting the directory writes to the current directory. Existing templates are protected unless you pass `--force`. Use a fresh directory because JSON notes and systems take precedence over CSV.
+To start your own input directory, run `node dist/cli.js init input`. Replace the fictional rows in `notes.csv` (including prerequisites and manual steps), `systems.csv` and `implemented.csv`, then run `node dist/cli.js plan input`. Omitting the directory writes to the current directory. Existing templates are protected unless you pass `--force`. The single DEV example is intentionally incomplete and cannot establish readiness. Use a fresh directory because JSON notes and systems take precedence over CSV.
 
 Real output on the fictional sample:
 
 ```
-Verdict: NO-GO  notes: 4  findings: 7 (critical 3)
+Verdict: NO-GO  notes: 4  findings: 22 (critical 12)
 Order: 3001001 -> 3001002 -> 3001003 -> 3001004
+Bulk: 4 unique, 0 pruned, 0 ready in 0 wave(s), 3 blocked, 4 exceptions for human review
+Manual review activities: 9 scoped; effort estimate withheld
   CRITICAL NW003 note 3001004: Conflicts with 3001002, which is also in the plan
   CRITICAL NW013 note 3001002: Kernel 7.89 below minimum 7.93
   CRITICAL NW016 note 3001003: S4CORE 107/2 below minimum 107/4

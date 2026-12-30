@@ -39,7 +39,7 @@ if (cmd === "init") {
     "notes.csv": "note,version,component,prerequisites,manualActivityStatus,manualPre,manualPost\n" +
       "3001002,1,SAP_BASIS,3001001:3,required,Check example settings,Verify example output\n",
     "systems.csv": "sid,role,kernel,components\nDEV,DEV,7.93,SAP_BASIS:758/2\n",
-    "implemented.csv": "note,sid,version\n3001001,DEV,3\n",
+    "implemented.csv": "note,sid,version,status\n3001001,DEV,3,complete\n",
   };
   try {
     mkdirSync(out, { recursive: true });
@@ -72,17 +72,21 @@ if (cmd === "import") {
     for (const f of r.files) console.log(`  ${f.file}: ${f.kind} ${f.rowsOut}/${f.rowsIn} rows${f.unknownColumns.length ? " unknown columns: " + f.unknownColumns.join(", ") : ""}`);
     for (const w of r.warnings) console.log(`  warning: ${w}`);
     for (const u of r.unknownFields) console.log(`  still unknown: ${u}`);
+    for(const issue of r.blockingIssues) console.error("  BLOCKED: "+issue);
     console.log(`Input dir + mapping report written to ${out} (${written.length} files). Next: sap-note-workbench plan ${out}`);
+    if(r.blockingIssues.length)process.exit(2);
   } catch (e: any) { console.error(`import error: ${e.message}`); process.exit(2); }
   process.exit(0);
 }
 if (cmd !== "plan" || !args[1]) { console.error("unknown command; try --help"); process.exit(2); }
 const dir = args[1];
 const asOf = flag("--as-of") ?? new Date().toISOString().slice(0, 10);
+if(!/^\d{4}-\d{2}-\d{2}$/.test(asOf)||Number.isNaN(Date.parse(asOf))||new Date(asOf).toISOString().slice(0,10)!==asOf){console.error("Invalid --as-of date");process.exit(2);}
 let p: Plan;
 try { p = plan(loadInput(dir), asOf, loadConfig(dir)); }
 catch (e: any) { console.error(`input error: ${e.message}`); process.exit(2); }
 const anon = has("--anonymise");
+if(anon)console.error("Privacy warning: --anonymise masks transport identifiers in Markdown/HTML only. JSON/CSV and other fields remain private; do not share without review.");
 const out = flag("--out");
 if (out) {
   mkdirSync(out, { recursive: true });
@@ -99,7 +103,7 @@ else {
   console.log(`Order: ${p.order.length > 20 ? p.order.slice(0, 20).join(" -> ") + ` -> … (${p.order.length} notes, full order in report)` : p.order.join(" -> ") || "none"}`);
   if (p.bulk) { const e = p.bulk.executive;
     console.log(`Bulk: ${e.total} unique, ${e.pruned} pruned, ${e.ready} ready in ${e.waves} wave(s), ${e.blocked} blocked, ${p.bulk.exceptions.length} exceptions for human review`);
-    console.log(`Manual activities: ${p.bulk.manualRegister.length} consolidated; estimated ${e.estimatedHoursOneByOne}h one-by-one vs ${e.estimatedHoursFunnel}h funnel (estimate)`);
+    console.log(`Manual review activities: ${p.bulk.manualRegister.length} scoped; ${e.estimatedHoursOneByOne===null?"effort estimate withheld (whole-plan review held)":`estimated ${e.estimatedHoursOneByOne}h one-by-one vs ${e.estimatedHoursFunnel}h funnel (estimate)`}`);
   }
   for (const f of p.findings.slice(0, 30)) console.log(`  ${f.severity.toUpperCase()} ${f.rule}${f.note ? " note " + f.note : ""}: ${f.message}`);
   if (p.findings.length > 30) console.log(`  …and ${p.findings.length - 30} more findings (see report)`);

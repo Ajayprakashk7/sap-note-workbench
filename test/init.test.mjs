@@ -22,8 +22,8 @@ test("init writes fictional CSVs that round-trip through loadInput", t => {
   assert.deepEqual(input.notes[0].prerequisites, ["3001001:3"]);
   assert.deepEqual(input.notes[0].manualPre, ["Check example settings"]);
   assert.deepEqual(input.notes[0].manualPost, ["Verify example output"]);
-  assert.deepEqual(input.systems, [{ sid: "DEV", role: "DEV", kernel: "7.93", components: { SAP_BASIS: "758/2" } }]);
-  assert.deepEqual(input.implemented, [{ note: "3001001", sid: "DEV", version: "3" }]);
+  assert.deepEqual(input.systems, [{ sid: "DEV", role: "DEV", kernel: "7.93", inventoryComplete: false, components: { SAP_BASIS: "758/2" } }]);
+  assert.deepEqual(input.implemented, [{ note: "3001001", sid: "DEV", version: "3", status: "complete" }]);
 });
 
 test("init checks all destinations before writing and requires --force to replace files", t => {

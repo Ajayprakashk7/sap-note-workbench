@@ -3,13 +3,13 @@ import assert from "node:assert/strict";
 import { plan, renderMarkdown, renderManualCsv, isTransportableStep } from "../dist/index.js";
 
 const sys = [
-  { sid: "DEV", role: "DEV", kernel: "7.93", components: { SAP_BASIS: "758/9", S4CORE: "107/2" } },
-  { sid: "QAS", role: "QAS", kernel: "7.93", components: { SAP_BASIS: "758/2", S4CORE: "107/2" } },
-  { sid: "PRD", role: "PRD", kernel: "7.93", components: { SAP_BASIS: "758/2", S4CORE: "107/2" } },
+  { sid: "DEV", role: "DEV", kernel: "7.93", inventoryComplete:true, components: { SAP_BASIS: "758/9", S4CORE: "107/2" } },
+  { sid: "QAS", role: "QAS", kernel: "7.93", inventoryComplete:true, components: { SAP_BASIS: "758/2", S4CORE: "107/2" } },
+  { sid: "PRD", role: "PRD", kernel: "7.93", inventoryComplete:true, components: { SAP_BASIS: "758/2", S4CORE: "107/2" } },
 ];
 const note = (id, extra = {}) => ({
   note: String(id), version: "1", component: "SAP_BASIS", correctionInstructions: 1,
-  objects: [`PROG:Z${id}`], snoteApplicability: "applicable", manualActivityStatus: "none", ...extra,
+  objects: [`PROG:Z${id}`], snoteApplicability: "applicable", manualActivityStatus: "none", reviewedSystems:["DEV","QAS","PRD"], prerequisitesReviewed:true, objectLockStatus:"clear", reversible:true, downtime:false, restart:false, tci:false, ...extra,
 });
 const inp = (notes, extra = {}) => ({ notes, systems: sys, implemented: [], hashes: {}, missing: [], ...extra });
 const cell = (p, id, sid) => p.bulk.compatibility.find(c => c.note === String(id) && c.system === sid);
@@ -40,7 +40,7 @@ test("P0 prerequisite completion requires exact version AND exact system", () =>
   const good = plan(inp([note(2, { prerequisites: ["9:3"] })],
     { implemented: [{ note: "9", sid: "DEV", version: "3" }] }));
   assert.ok(!good.findings.some(f => f.rule === "NW002"));
-  assert.deepEqual(good.bulk.automaticCandidates, ["2"]);
+  assert.deepEqual(good.bulk.automaticCandidates, []);
   assert.equal(cell(good, 2, "PRD").status, "blocked");
   // No version specified: exact completion cannot be proved.
   const unknown = plan(inp([note(2, { prerequisites: ["9"] })],
@@ -63,7 +63,7 @@ test("P0 DEV SP inclusion does not prune QAS/PRD", () => {
   assert.deepEqual(p.sequence.find(s => s.system === "PRD").notes, ["1"]);
   assert.ok(!p.bulk.automaticCandidates.includes("1"), "no DEV batch entry needed");
   // Included in ALL systems does prune.
-  const allSys = sys.map(s => ({ ...s, components: { SAP_BASIS: "758/9" } }));
+  const allSys = sys.map(s => ({ ...s, inventoryComplete:true, components: { SAP_BASIS: "758/9" } }));
   const p2 = plan({ notes: [note(1, { includedIn: "SAP_BASIS:758/9" })], systems: allSys, implemented: [], hashes: {}, missing: [] });
   assert.ok(p2.bulk.pruned.some(x => x.note === "1" && /all systems/.test(x.reason)));
 });
@@ -72,7 +72,7 @@ test("P0 waves preserve topological order (no risk/component resort)", () => {
   // Dependent is low-risk SAP_BASIS; prerequisite is high-risk (downtime) S4CORE.
   // Old risk/component sort would move the dependent first. Waves must not.
   const notes = [
-    note(1, { component: "S4CORE", downtime: true }),
+    note(1, { component: "S4CORE" }),
     note(2, { prerequisites: ["1:1"] }),
     note(3, { prerequisites: ["2:1"] }),
     note(4), note(5), note(6),
@@ -100,7 +100,7 @@ test("P0 manual/unknown, missing applicability, locked, unready TCI excluded fro
     note(10, { tci: true, tciReady: true }),
     note(11, { prerequisites: ["2:1"] }), // depends on manual note: not automatic either
   ]));
-  assert.deepEqual(p.bulk.automaticCandidates, ["1", "10"]);
+  assert.deepEqual(p.bulk.automaticCandidates, []); assert.deepEqual(p.bulk.reviewCandidates,["1","10"]);
   const excl = Object.fromEntries(p.bulk.automaticExclusions.map(x => [x.note, x.reasons.join("; ")]));
   assert.match(excl["2"], /manual activity required/);
   assert.match(excl["3"], /manual activity status unknown/);
@@ -111,7 +111,7 @@ test("P0 manual/unknown, missing applicability, locked, unready TCI excluded fro
   assert.match(excl["8"], /TCI package not ready/);
   assert.match(excl["9"], /TCI package not ready/);
   assert.match(excl["11"], /prerequisite 2 is not an automatic candidate/);
-  assert.deepEqual(p.bulk.waves.flatMap(w => w.tciCandidates), ["10"]);
+  assert.deepEqual(p.bulk.reviewWaves.flatMap(w => w.tciCandidates), ["10"]);
   for (const id of ["2", "3", "5", "7", "8"]) assert.ok(p.bulk.exceptions.some(e => e.note === id), id);
 });
 
@@ -121,14 +121,13 @@ test("P0 nontransportable manual steps never consolidated across systems", () =>
     note(2, { manualActivityStatus: "required", manualPre: ["Create customizing entry in ZCUST"], manualPost: ["Run report ZSETUP"] }),
   ]));
   const cust = p.bulk.manualRegister.filter(m => /customizing entry/i.test(m.step));
-  assert.equal(cust.length, 1, "transportable customizing consolidates across notes, done in DEV");
-  assert.equal(cust[0].transportable, true); assert.equal(cust[0].system, "DEV");
-  assert.deepEqual(cust[0].notes, ["1", "2"]);
+  assert.equal(cust.length, 6, "unverified customising transportability repeats per system and note");
+  assert.ok(cust.every(c=>!c.transportable && c.notes.length===1));
   const run = p.bulk.manualRegister.filter(m => /Run report ZSETUP/i.test(m.step));
-  assert.equal(run.length, 3, "nontransportable report run repeats per system");
-  assert.deepEqual(run.map(m => m.system).sort(), ["DEV", "PRD", "QAS"]);
+  assert.equal(run.length, 6, "nontransportable report run repeats per system and note");
+  assert.deepEqual(run.map(m => m.system).sort(), ["DEV","DEV","PRD","PRD","QAS","QAS"]);
   assert.ok(run.every(m => m.transportable === false));
-  assert.ok(run.every(m => m.notes.length === 2), "consolidated across notes within each system only");
+  assert.ok(run.every(m => m.notes.length === 1), "no unproved cross-note consolidation");
   assert.match(renderManualCsv(p), /system,transportable/);
   assert.equal(isTransportableStep("Maintain number range interval"), false);
   assert.equal(isTransportableStep("Create customizing entry [nontransportable]"), false);

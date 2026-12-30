@@ -1,3 +1,5 @@
+> **Review candidate:** [the new evidence gate](review-gate.md) supersedes permissive legacy assumptions below. No approval is implied; use fictional data during review.
+
 # Input contract
 
 Metadata only. Never include SAP Note body text (copyright) or credentials.
