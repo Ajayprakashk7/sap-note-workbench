@@ -31,24 +31,29 @@
 (() => {
   const buttons = [...document.querySelectorAll('[data-note]')];
   const findings = [...document.querySelectorAll('[data-finding]')];
-  const reset = document.querySelector('#reset');
+  const mapNodes = [...document.querySelectorAll('[data-map]')];
   const empty = document.querySelector('#empty');
+  const data = {
+    all: ['OVERVIEW / CRITICAL FINDINGS','Three critical blockers.','The report has additional non-critical findings and manual requirements. No automatic candidate passed.'],
+    3001001: ['NOTE 3001001 / VERSION 3','Manual review required.','Fixture says manual post activity required; exact-version prerequisite for 3001002. Note implementation is not automatic.'],
+    3001002: ['NOTE 3001002 / VERSION 1','Kernel minimum not met.','Requires restart and manual pre activity. The documented conflict is with 3001004.'],
+    3001003: ['NOTE 3001003 / VERSION 2','Component minimum not met.','Requires 3001002 v1 and TCI readiness; marked irreversible. Confirm actual rollback arrangements.'],
+    3001004: ['NOTE 3001004 / VERSION 1','Conflicts with 3001002.','The fictional report identifies conflict with 3001002 in the same plan.']
+  };
   function filter(note) {
     buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.note === note)));
-    reset.setAttribute('aria-pressed', String(!note));
-    findings.forEach(f => {f.hidden = !!note && f.dataset.finding !== note;});
+    mapNodes.forEach(n=>n.classList.toggle('selected',n.dataset.map===note));
+    findings.forEach(f => {f.hidden = note!=='all' && f.dataset.finding !== note;});
     empty.hidden = findings.some(f => !f.hidden);
+    const [label,heading,detail]=data[note];
+    document.querySelector('#inspect-label').textContent=label;
+    document.querySelector('#inspect-heading').textContent=heading;
+    document.querySelector('#inspect-detail').textContent=detail;
     if (window.gsap && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      const visible = findings.filter(f => !f.hidden);
-      window.gsap.killTweensOf([...findings, empty]);
-      window.gsap.fromTo(visible.length ? visible : [empty], {x: -8, opacity: .65}, {x: 0, opacity: 1, duration: .32, stagger: .045, ease: 'power2.out', clearProps: 'transform,opacity'});
+      const panel=document.querySelector('.plan-inspector');
+      window.gsap.killTweensOf(panel);
+      window.gsap.fromTo(panel,{x:7,opacity:.78},{x:0,opacity:1,duration:.27,ease:'power2.out',clearProps:'transform,opacity'});
     }
   }
-  buttons.forEach(b => b.addEventListener('click', () => filter(b.getAttribute('aria-pressed') === 'true' ? null : b.dataset.note)));
-  reset.addEventListener('click', () => filter(null));
-})();
-
-(() => {
-  if (!window.gsap || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  window.gsap.fromTo('.note .dot', {scale: .8}, {scale: 1, duration: .5, stagger: .1, ease: 'power2.out', clearProps: 'transform'});
+  buttons.forEach(b=>b.addEventListener('click',()=>filter(b.dataset.note)));
 })();
