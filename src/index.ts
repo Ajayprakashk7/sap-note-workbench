@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { join, basename } from "node:path";
 
-export const VERSION = "1.2.0";
+export const VERSION = "1.3.0";
 export type Severity = "critical" | "high" | "medium" | "low";
 export interface NoteMeta {
   note: string; version?: string; title?: string; component?: string; priority?: string;
