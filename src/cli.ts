@@ -2,6 +2,7 @@
 import { writeFileSync, mkdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { loadInput, loadConfig, plan, renderMarkdown, renderHtml, renderManualCsv, diffPlans, VERSION, type Plan } from "./index.js";
+import { importExports, writeImported } from "./importer.js";
 
 const args = process.argv.slice(2);
 const cmd = args[0];
@@ -16,6 +17,10 @@ Usage:
   sap-note-workbench plan <input-dir> [--as-of YYYY-MM-DD] [--out DIR] [--name NAME]
                                       [--anonymise] [--fail-on no-go|caution|never] [--json]
   sap-note-workbench diff <old-plan.json> <new-plan.json>
+  sap-note-workbench import <export-dir> --out <input-dir> [--sid DEV] [--system DEV:DEV]...
+      Convert ALV exports (SE16N CWBNTCUST/CWBNTHEAD, CVERS, SNOTE/System
+      Recommendations note list, System > Status, disp+work -V) into an input
+      dir + mapping report. Never connects to SAP, never handles credentials.
 
 Input dir: notes.json|notes.csv, systems.json|systems.csv,
            implemented.csv|implemented.json (optional), config.json (optional)
@@ -27,6 +32,22 @@ if (cmd === "diff") {
   const a = JSON.parse(readFileSync(args[1], "utf8")) as Plan;
   const b = JSON.parse(readFileSync(args[2], "utf8")) as Plan;
   console.log(JSON.stringify(diffPlans(a, b), null, 2));
+  process.exit(0);
+}
+if (cmd === "import") {
+  const out = flag("--out");
+  if (!args[1] || !out) { console.error("import needs <export-dir> --out <input-dir>"); process.exit(2); }
+  const roles: Record<string, string> = {};
+  args.forEach((a, i) => { if (a === "--system" && args[i + 1]) { const [sid, role] = args[i + 1].split(":"); if (sid && role) roles[sid.toUpperCase()] = role.toUpperCase(); } });
+  try {
+    const r = importExports(args[1], { sid: flag("--sid"), roles });
+    const written = writeImported(r, out);
+    console.log(`Imported ${r.notes.length} notes, ${r.systems.length} systems (${r.systems.map(s => s.sid + "/" + (s.role || "?")).join(", ") || "none"}), ${r.implemented.length} implemented rows`);
+    for (const f of r.files) console.log(`  ${f.file}: ${f.kind} ${f.rowsOut}/${f.rowsIn} rows${f.unknownColumns.length ? " unknown columns: " + f.unknownColumns.join(", ") : ""}`);
+    for (const w of r.warnings) console.log(`  warning: ${w}`);
+    for (const u of r.unknownFields) console.log(`  still unknown: ${u}`);
+    console.log(`Input dir + mapping report written to ${out} (${written.length} files). Next: sap-note-workbench plan ${out}`);
+  } catch (e: any) { console.error(`import error: ${e.message}`); process.exit(2); }
   process.exit(0);
 }
 if (cmd !== "plan" || !args[1]) { console.error("unknown command; try --help"); process.exit(2); }
