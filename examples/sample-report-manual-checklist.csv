@@ -5,4 +5,6 @@ MA-3,post,report-run,developer,QAS,false,false,30,"3001001","Run report ZEXAMPLE
 MA-4,post,customizing,functional-team,DEV,false,false,30,"3001003","Verify customizing table content ZEXAMPLE_CUST",,
 MA-5,post,customizing,functional-team,PRD,false,false,30,"3001003","Verify customizing table content ZEXAMPLE_CUST",,
 MA-6,post,customizing,functional-team,QAS,false,false,30,"3001003","Verify customizing table content ZEXAMPLE_CUST",,
-MA-7,pre,customizing,functional-team,DEV,true,true,30,"3001002","Create customizing entry in ZEXAMPLE_CUST",,
+MA-7,pre,customizing,functional-team,DEV,false,true,30,"3001002","Create customizing entry in ZEXAMPLE_CUST",,
+MA-8,pre,customizing,functional-team,PRD,false,true,30,"3001002","Create customizing entry in ZEXAMPLE_CUST",,
+MA-9,pre,customizing,functional-team,QAS,false,true,30,"3001002","Create customizing entry in ZEXAMPLE_CUST",,
