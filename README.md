@@ -39,6 +39,8 @@ Manual review activities: 9 scoped; effort estimate withheld
   CRITICAL NW016 note 3001003: S4CORE 107/2 below minimum 107/4
 ```
 
+With `--out`, the pack includes `<name>-graph.dot`. For the sample, render it with `dot -Tsvg examples/sample-report-graph.dot -o graph.svg` (Graphviz optional). Arrows run from prerequisite to dependent and show any required version. Each note number appears once. Red nodes indicate a block in at least one system or a declared conflict between input notes. Octagons mark both sides of a conflict. Review-only waves are advisory. “No wave” also covers prerequisites outside the input list.
+
 Full evidence pack: [examples/sample-report.md](examples/sample-report.md) (MD/HTML/JSON with input SHA-256 hashes).
 
 ## Getting the data (no manual metadata typing)

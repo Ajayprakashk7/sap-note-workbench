@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { writeFileSync, mkdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { loadInput, loadConfig, plan, renderMarkdown, renderHtml, renderManualCsv, diffPlans, VERSION, type Plan } from "./index.js";
+import { loadInput, loadConfig, plan, renderMarkdown, renderHtml, renderManualCsv, renderDot, diffPlans, VERSION, type Plan } from "./index.js";
 import { importExports, writeImported } from "./importer.js";
 
 const args = process.argv.slice(2);
@@ -56,8 +56,8 @@ if (cmd !== "plan" || !args[1]) { console.error("unknown command; try --help"); 
 const dir = args[1];
 const asOf = flag("--as-of") ?? new Date().toISOString().slice(0, 10);
 if(!/^\d{4}-\d{2}-\d{2}$/.test(asOf)||Number.isNaN(Date.parse(asOf))||new Date(asOf).toISOString().slice(0,10)!==asOf){console.error("Invalid --as-of date");process.exit(2);}
-let p: Plan;
-try { p = plan(loadInput(dir), asOf, loadConfig(dir)); }
+let p: Plan, input: ReturnType<typeof loadInput>;
+try { input = loadInput(dir); p = plan(input, asOf, loadConfig(dir)); }
 catch (e: any) { console.error(`input error: ${e.message}`); process.exit(2); }
 const anon = has("--anonymise");
 if(anon)console.error("Privacy warning: --anonymise masks transport identifiers in Markdown/HTML only. JSON/CSV and other fields remain private; do not share without review.");
@@ -68,6 +68,7 @@ if (out) {
   writeFileSync(join(out, `${name}.md`), renderMarkdown(p, anon));
   writeFileSync(join(out, `${name}.html`), renderHtml(p, anon));
   writeFileSync(join(out, `${name}.json`), JSON.stringify(p, null, 2) + "\n");
+  writeFileSync(join(out, `${name}-graph.dot`), renderDot(input, p));
   writeFileSync(join(out, `${name}-manual-checklist.csv`), renderManualCsv(p));
 }
 if (has("--json")) console.log(JSON.stringify(p, null, 2));
