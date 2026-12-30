@@ -37,6 +37,17 @@ Order: 3001001 -> 3001002 -> 3001003 -> 3001004
 
 Full evidence pack: [examples/sample-report.md](examples/sample-report.md) (MD/HTML/JSON with input SHA-256 hashes).
 
+## Getting the data (no manual metadata typing)
+
+There is no supported public SAP Notes API, and this tool never connects to SAP or handles credentials. Export the lists SAP already gives you — SE16N `CWBNTCUST`/`CWBNTHEAD` (implemented + PRSTATUS), `CVERS` (component/SP), System Recommendations Excel (candidate notes), System > Status / `disp+work -V` (kernel) — then convert:
+
+```bash
+node dist/cli.js import examples/imports --out input --system DEV:DEV --system QAS:QAS --system PRD:PRD
+node dist/cli.js plan input --out evidence --name note-plan
+```
+
+The importer handles ALV title rows, `sep=`, tab/semicolon/comma/pipe, leading zeros and SAP header variants (NUMM/VERSNO/PRSTATUS, COMPONENT/RELEASE/EXTRELEASE), writes `notes.json`/`systems.json`/`implemented.csv` plus a mapping report flagging unknown columns and fields no export could prove (manual activities, prerequisites, applicability stay unknown — never invented). Full source-by-source research, S-user limits and RFC risks: [docs/fetching-data.md](docs/fetching-data.md).
+
 ## Inputs (metadata only — never paste SAP Note body text)
 
 `notes.json|csv`: note, version, component, priority, prerequisites (exact-version form `3001001:3`), conflicts, supersedes, correctionInstructions, manualPre/manualPost (`;`-separated; mark `[transportable]`/`[nontransportable]` to override classification), manualActivityStatus (`none|required|unknown`; missing = unknown), snoteApplicability (`applicable|not-applicable|unknown`; missing = unknown), lockedObjects, objects (`PROG:ZX;TABL:ZT`), kernelMin, componentMin (`S4CORE:107/4`), downtime, restart, tci, tciReady, reversible, status, supersededBy, includedIn, componentMax.

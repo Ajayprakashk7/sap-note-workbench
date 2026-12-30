@@ -25,3 +25,9 @@ duplicate note+version rows are deduplicated and reported.
 - Manual steps: `[transportable]` / `[nontransportable]` markers override classification.
   Nontransportable steps are registered per system, never consolidated across systems.
 - An obsolete version that appears in `implemented` is never pruned (NW019).
+
+## Imported inputs (v1.3.0)
+
+`sap-note-workbench import <export-dir> --out <input-dir>` converts ALV exports
+(CWBNTCUST/CWBNTHEAD, CVERS, System Recommendations, system/kernel info) into
+the files above plus `import-report.md|json`. See docs/fetching-data.md.
