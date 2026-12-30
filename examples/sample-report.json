@@ -1,0 +1,476 @@
+{
+  "verdict": "NO-GO",
+  "asOf": "2026-12-30",
+  "order": [
+    "3001001",
+    "3001002",
+    "3001003",
+    "3001004"
+  ],
+  "findings": [
+    {
+      "rule": "NW009",
+      "severity": "medium",
+      "note": "3001002",
+      "message": "Requires system restart after implementation"
+    },
+    {
+      "rule": "NW007",
+      "severity": "high",
+      "note": "3001003",
+      "message": "Marked irreversible — rollback is restore/forward-fix only"
+    },
+    {
+      "rule": "NW010",
+      "severity": "medium",
+      "note": "3001003",
+      "message": "TCI note — SPAM import of the TCI package precedes SNOTE implementation"
+    },
+    {
+      "rule": "NW003",
+      "severity": "critical",
+      "note": "3001004",
+      "message": "Conflicts with 3001002, which is also in the plan"
+    },
+    {
+      "rule": "NW013",
+      "severity": "critical",
+      "note": "3001002",
+      "system": "DEV",
+      "message": "Kernel 7.89 below minimum 7.93"
+    },
+    {
+      "rule": "NW016",
+      "severity": "critical",
+      "note": "3001003",
+      "system": "DEV",
+      "message": "S4CORE 107/2 below minimum 107/4"
+    },
+    {
+      "rule": "NW017",
+      "severity": "medium",
+      "note": "3001002",
+      "message": "Object PROG:ZEXAMPLE_A also touched by 3001001 — implement in plan order, retest both"
+    }
+  ],
+  "sequence": [
+    {
+      "system": "DEV",
+      "role": "DEV",
+      "notes": [
+        "3001002",
+        "3001003",
+        "3001004"
+      ]
+    },
+    {
+      "system": "QAS",
+      "role": "QAS",
+      "notes": [
+        "3001001",
+        "3001002",
+        "3001003",
+        "3001004"
+      ]
+    },
+    {
+      "system": "PRD",
+      "role": "PRD",
+      "notes": [
+        "3001001",
+        "3001002",
+        "3001003",
+        "3001004"
+      ]
+    }
+  ],
+  "transports": [
+    {
+      "id": "DEVK90000",
+      "component": "S4CORE",
+      "notes": [
+        "3001003"
+      ],
+      "type": "workbench + TCI (SPAM first)"
+    },
+    {
+      "id": "DEVK90010",
+      "component": "SAP_BASIS",
+      "notes": [
+        "3001001",
+        "3001002",
+        "3001004"
+      ],
+      "type": "workbench"
+    }
+  ],
+  "checklist": [
+    {
+      "phase": "implementation (DEV)",
+      "note": "3001001",
+      "step": "Download signed note, implement in SNOTE in DEV, assign transport, review object changes",
+      "owner": "basis-team",
+      "evidence": "SNOTE status + transport"
+    },
+    {
+      "phase": "post-implementation (DEV)",
+      "note": "3001001",
+      "step": "Run report ZEXAMPLE_SETUP in DEV",
+      "owner": "developer",
+      "evidence": "screenshot/log + transport entry"
+    },
+    {
+      "phase": "transport",
+      "note": "3001001",
+      "step": "Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD",
+      "owner": "basis-team",
+      "evidence": "STMS import log RC=0/4"
+    },
+    {
+      "phase": "pre-implementation (DEV)",
+      "note": "3001002",
+      "step": "Create customizing entry in ZEXAMPLE_CUST",
+      "owner": "functional-team",
+      "evidence": "screenshot/log + transport entry"
+    },
+    {
+      "phase": "implementation (DEV)",
+      "note": "3001002",
+      "step": "Download signed note, implement in SNOTE in DEV, assign transport, review object changes",
+      "owner": "basis-team",
+      "evidence": "SNOTE status + transport"
+    },
+    {
+      "phase": "transport",
+      "note": "3001002",
+      "step": "Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD",
+      "owner": "basis-team",
+      "evidence": "STMS import log RC=0/4"
+    },
+    {
+      "phase": "post-import",
+      "note": "3001002",
+      "step": "Restart system in agreed window, verify work processes and jobs",
+      "owner": "basis-team",
+      "evidence": "SM50/SM37 check"
+    },
+    {
+      "phase": "pre-implementation (DEV)",
+      "note": "3001003",
+      "step": "Import TCI package via SPAM, then implement in SNOTE",
+      "owner": "basis-team",
+      "evidence": "SPAM log"
+    },
+    {
+      "phase": "implementation (DEV)",
+      "note": "3001003",
+      "step": "Download signed note, implement in SNOTE in DEV, assign transport, review object changes",
+      "owner": "basis-team",
+      "evidence": "SNOTE status + transport"
+    },
+    {
+      "phase": "post-implementation (DEV)",
+      "note": "3001003",
+      "step": "Verify customizing table content ZEXAMPLE_CUST",
+      "owner": "functional-team",
+      "evidence": "screenshot/log + transport entry"
+    },
+    {
+      "phase": "transport",
+      "note": "3001003",
+      "step": "Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD",
+      "owner": "basis-team",
+      "evidence": "STMS import log RC=0/4"
+    },
+    {
+      "phase": "implementation (DEV)",
+      "note": "3001004",
+      "step": "Download signed note, implement in SNOTE in DEV, assign transport, review object changes",
+      "owner": "basis-team",
+      "evidence": "SNOTE status + transport"
+    },
+    {
+      "phase": "transport",
+      "note": "3001004",
+      "step": "Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD",
+      "owner": "basis-team",
+      "evidence": "STMS import log RC=0/4"
+    }
+  ],
+  "testPlan": [
+    {
+      "note": "3001001",
+      "object": "PROG:ZEXAMPLE_A",
+      "test": "Unit/regression test of changed code path + symptom reproduction"
+    },
+    {
+      "note": "3001001",
+      "object": "TABL:ZEXAMPLE_T",
+      "test": "Dictionary activation check + dependent program smoke test"
+    },
+    {
+      "note": "3001002",
+      "object": "CLAS:ZCL_EXAMPLE",
+      "test": "Unit/regression test of changed code path + symptom reproduction"
+    },
+    {
+      "note": "3001002",
+      "object": "PROG:ZEXAMPLE_A",
+      "test": "Unit/regression test of changed code path + symptom reproduction"
+    },
+    {
+      "note": "3001003",
+      "object": "TABL:ZEXAMPLE_T2",
+      "test": "Dictionary activation check + dependent program smoke test"
+    },
+    {
+      "note": "3001004",
+      "object": "PROG:ZEXAMPLE_B",
+      "test": "Unit/regression test of changed code path + symptom reproduction"
+    }
+  ],
+  "rollback": [
+    "Before DEV implementation: record note versions and object versions; ensure transports are not yet released.",
+    "Note 3001001: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.",
+    "Note 3001002: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.",
+    "Note 3001004: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.",
+    "Note 3001003: IRREVERSIBLE — rollback is system restore or forward-fix note only; get explicit approval.",
+    "Manual steps: reverse customizing/table-content changes from recorded before-values in the checklist evidence.",
+    "If PRD import fails mid-sequence: stop, do not import later transports, assess with sap-import-guard before retrying."
+  ],
+  "flags": {
+    "downtime": [],
+    "restart": [
+      "3001002"
+    ],
+    "tci": [
+      "3001003"
+    ],
+    "irreversible": [
+      "3001003"
+    ]
+  },
+  "hashes": {
+    "notes.json": "79eccf2a89bd06c3dfb4c592fe05af48edaa2515f3b37313f0f1c1d3fa2d36ab",
+    "systems.json": "f38e581da14f016289c624be431bb5e99a6b68af265c1b98d1f44678661ce68b",
+    "implemented.csv": "ceb26ecd15b944bf30fe7a8fbf2e77636e37d6d16cb984d85e05a9d100a456da"
+  },
+  "suppressed": [],
+  "bulk": {
+    "totalImported": 4,
+    "duplicatesRemoved": 0,
+    "uniqueNotes": 4,
+    "pruned": [],
+    "funnel": [
+      {
+        "stage": "imported",
+        "remaining": 4,
+        "removed": 0
+      },
+      {
+        "stage": "deduplicated",
+        "remaining": 4,
+        "removed": 0
+      },
+      {
+        "stage": "relevance + superseded/SP + implemented pruning",
+        "remaining": 4,
+        "removed": 0
+      }
+    ],
+    "compatibility": [
+      {
+        "note": "3001001",
+        "system": "DEV",
+        "status": "implemented",
+        "reasons": []
+      },
+      {
+        "note": "3001001",
+        "system": "QAS",
+        "status": "compatible",
+        "reasons": []
+      },
+      {
+        "note": "3001001",
+        "system": "PRD",
+        "status": "compatible",
+        "reasons": []
+      },
+      {
+        "note": "3001002",
+        "system": "DEV",
+        "status": "blocked",
+        "reasons": [
+          "kernel 7.89 < 7.93"
+        ]
+      },
+      {
+        "note": "3001002",
+        "system": "QAS",
+        "status": "compatible",
+        "reasons": []
+      },
+      {
+        "note": "3001002",
+        "system": "PRD",
+        "status": "compatible",
+        "reasons": []
+      },
+      {
+        "note": "3001003",
+        "system": "DEV",
+        "status": "blocked",
+        "reasons": [
+          "S4CORE 107/2 < 107/4"
+        ]
+      },
+      {
+        "note": "3001003",
+        "system": "QAS",
+        "status": "compatible",
+        "reasons": []
+      },
+      {
+        "note": "3001003",
+        "system": "PRD",
+        "status": "compatible",
+        "reasons": []
+      },
+      {
+        "note": "3001004",
+        "system": "DEV",
+        "status": "blocked",
+        "reasons": [
+          "conflicts with 3001002 in set"
+        ]
+      },
+      {
+        "note": "3001004",
+        "system": "QAS",
+        "status": "blocked",
+        "reasons": [
+          "conflicts with 3001002 in set"
+        ]
+      },
+      {
+        "note": "3001004",
+        "system": "PRD",
+        "status": "blocked",
+        "reasons": [
+          "conflicts with 3001002 in set"
+        ]
+      }
+    ],
+    "compatibilitySummary": {
+      "implemented": 1,
+      "compatible": 6,
+      "blocked": 5
+    },
+    "manualRegister": [
+      {
+        "id": "MA-1",
+        "phase": "post",
+        "step": "Run report ZEXAMPLE_SETUP in DEV",
+        "type": "report-run",
+        "owner": "developer",
+        "notes": [
+          "3001001"
+        ],
+        "blocking": false,
+        "effortMinutes": 30
+      },
+      {
+        "id": "MA-3",
+        "phase": "post",
+        "step": "Verify customizing table content ZEXAMPLE_CUST",
+        "type": "customizing",
+        "owner": "functional-team",
+        "notes": [
+          "3001003"
+        ],
+        "blocking": false,
+        "effortMinutes": 30
+      },
+      {
+        "id": "MA-2",
+        "phase": "pre",
+        "step": "Create customizing entry in ZEXAMPLE_CUST",
+        "type": "customizing",
+        "owner": "functional-team",
+        "notes": [
+          "3001002"
+        ],
+        "blocking": true,
+        "effortMinutes": 30
+      }
+    ],
+    "manualByOwner": {
+      "developer": {
+        "activities": 1,
+        "notes": 1,
+        "effortHours": 0.5,
+        "blocking": 0
+      },
+      "functional-team": {
+        "activities": 2,
+        "notes": 2,
+        "effortHours": 1,
+        "blocking": 1
+      }
+    },
+    "manualByType": {
+      "report-run": 1,
+      "customizing": 2
+    },
+    "waves": [
+      {
+        "id": "WAVE-1",
+        "notes": [
+          "3001001"
+        ],
+        "components": [
+          "SAP_BASIS"
+        ],
+        "risk": "medium",
+        "manualActivities": 1,
+        "tciCandidates": [],
+        "effortHours": 1.6
+      }
+    ],
+    "exceptions": [
+      {
+        "note": "3001002",
+        "reasons": [
+          "kernel 7.89 < 7.93"
+        ]
+      },
+      {
+        "note": "3001003",
+        "reasons": [
+          "S4CORE 107/2 < 107/4",
+          "irreversible"
+        ]
+      },
+      {
+        "note": "3001004",
+        "reasons": [
+          "conflicts with 3001002 in set"
+        ]
+      }
+    ],
+    "executive": {
+      "total": 4,
+      "ready": 1,
+      "blocked": 3,
+      "unknown": 0,
+      "manualHeavy": 0,
+      "pruned": 0,
+      "waves": 1,
+      "estimatedHoursOneByOne": 3.5,
+      "estimatedHoursFunnel": 4.1,
+      "estimatedHoursSaved": 0,
+      "estimateNote": "Estimate only: 30 min human review/note one-by-one vs exception-only review + 5 min/note batch handling + wave overhead; manual effort 30 min/consolidated activity. Tune via config.effort. Not a measured saving."
+    }
+  }
+}

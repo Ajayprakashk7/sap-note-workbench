@@ -1,0 +1,71 @@
+[
+  {
+    "note": "3001001",
+    "version": "3",
+    "title": "Fictional prerequisite correction",
+    "component": "SAP_BASIS",
+    "priority": "high",
+    "correctionInstructions": 2,
+    "objects": [
+      "PROG:ZEXAMPLE_A",
+      "TABL:ZEXAMPLE_T"
+    ],
+    "manualPost": [
+      "Run report ZEXAMPLE_SETUP in DEV"
+    ],
+    "reversible": true
+  },
+  {
+    "note": "3001002",
+    "version": "1",
+    "title": "Fictional security correction",
+    "component": "SAP_BASIS",
+    "priority": "hotnews",
+    "prerequisites": [
+      "3001001"
+    ],
+    "correctionInstructions": 4,
+    "objects": [
+      "CLAS:ZCL_EXAMPLE",
+      "PROG:ZEXAMPLE_A"
+    ],
+    "manualPre": [
+      "Create customizing entry in ZEXAMPLE_CUST"
+    ],
+    "kernelMin": "7.93",
+    "downtime": false,
+    "restart": true,
+    "reversible": true
+  },
+  {
+    "note": "3001003",
+    "version": "2",
+    "title": "Fictional TCI correction",
+    "component": "S4CORE",
+    "prerequisites": [
+      "3001002"
+    ],
+    "tci": true,
+    "objects": [
+      "TABL:ZEXAMPLE_T2"
+    ],
+    "componentMin": "S4CORE:107/4",
+    "manualPost": [
+      "Verify customizing table content ZEXAMPLE_CUST"
+    ],
+    "reversible": false
+  },
+  {
+    "note": "3001004",
+    "version": "1",
+    "title": "Fictional conflicting correction",
+    "component": "SAP_BASIS",
+    "conflicts": [
+      "3001002"
+    ],
+    "correctionInstructions": 1,
+    "objects": [
+      "PROG:ZEXAMPLE_B"
+    ]
+  }
+]

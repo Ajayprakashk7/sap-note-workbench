@@ -1,0 +1,60 @@
+{
+  "author": "Ajay Prakash",
+  "bin": {
+    "sap-note-workbench": "./dist/cli.js"
+  },
+  "bugs": {
+    "url": "https://github.com/Ajayprakashk7/sap-note-workbench/issues"
+  },
+  "description": "Offline SAP Note implementation workbench for hundreds of notes: relevance/superseded pruning funnel, compatibility matrix, manual-activities register, wave planning, prerequisite graph, transport/test/rollback evidence. Never connects to SAP, contains no SAP Note text.",
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": [
+    "dist",
+    "skills",
+    "examples",
+    "docs",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "homepage": "https://github.com/Ajayprakashk7/sap-note-workbench",
+  "keywords": [
+    "sap",
+    "snote",
+    "sap-note",
+    "basis",
+    "implementation",
+    "transport",
+    "checklist",
+    "audit",
+    "offline"
+  ],
+  "license": "MIT",
+  "main": "./dist/index.js",
+  "name": "sap-note-workbench",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Ajayprakashk7/sap-note-workbench.git"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "example": "npm run build && node dist/cli.js plan examples/sample --as-of 2026-12-30 --out examples --name sample-report --anonymise --fail-on never",
+    "prepack": "npm run build",
+    "test": "npm run build && node --test test/*.test.mjs"
+  },
+  "type": "module",
+  "types": "./dist/index.d.ts",
+  "version": "1.1.0"
+}

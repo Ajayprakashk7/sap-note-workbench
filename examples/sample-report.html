@@ -1,0 +1,116 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>SAP Note implementation plan — NO-GO</title><style>body{font-family:system-ui,sans-serif;max-width:900px;margin:2rem auto;padding:0 1rem;line-height:1.5}h1{font-size:1.6rem}li{margin:.25rem 0}</style></head><body><h1>SAP Note implementation plan</h1>
+
+<p>**Verdict: NO-GO** · as of 2026-12-30 · offline metadata only, no SAP Note text, no SAP connection</p>
+
+<h2>Executive summary (bulk funnel)</h2>
+
+<li>Notes: 4 unique (4 imported, 0 duplicates removed) · ready: 1 · blocked: 3 · unknown compatibility: 0 · manual-heavy: 0 · pruned: 0 · waves: 1</li>
+<li>Estimated effort: 3.5h one-by-one vs 4.1h funnel (saved ~0h). Estimate only: 30 min human review/note one-by-one vs exception-only review + 5 min/note batch handling + wave overhead; manual effort 30 min/consolidated activity. Tune via config.effort. Not a measured saving.</li>
+
+<h2>Funnel</h2>
+
+<li>imported: 4 remaining (0 removed)</li>
+<li>deduplicated: 4 remaining (0 removed)</li>
+<li>relevance + superseded/SP + implemented pruning: 4 remaining (0 removed)</li>
+
+<h2>Compatibility matrix summary (note x system, pre-DEV check)</h2>
+
+<li>blocked: 5 cells</li>
+<li>compatible: 6 cells</li>
+<li>implemented: 1 cells</li>
+
+<h2>Waves (bundle compatible notes; TCI candidates flagged)</h2>
+
+<li>**WAVE-1** risk=medium components=SAP_BASIS notes=1 manual=1 tci=0 est=1.6h: 3001001</li>
+
+<h2>Manual activities register (consolidated across notes)</h2>
+
+<li>owner developer: 1 activities (0 blocking), 1 note-links, ~0.5h</li>
+<li>owner functional-team: 2 activities (1 blocking), 2 note-links, ~1h</li>
+
+<li>[ ] MA-1 (post) Run report ZEXAMPLE_SETUP in DEV · owner: developer · type: report-run · notes: 3001001</li>
+<li>[ ] MA-3 (post) Verify customizing table content ZEXAMPLE_CUST · owner: functional-team · type: customizing · notes: 3001003</li>
+<li>[ ] MA-2 (pre, blocking) Create customizing entry in ZEXAMPLE_CUST · owner: functional-team · type: customizing · notes: 3001002</li>
+
+<h2>Exceptions — human review only for these</h2>
+
+<li>3001002: kernel 7.89 &lt; 7.93</li>
+<li>3001003: S4CORE 107/2 &lt; 107/4; irreversible</li>
+<li>3001004: conflicts with 3001002 in set</li>
+
+<h2>Implementation order (prerequisites first)</h2>
+
+<p>1. Note 3001001</p>
+<p>2. Note 3001002</p>
+<p>3. Note 3001003</p>
+<p>4. Note 3001004</p>
+
+<h2>Findings</h2>
+
+<li>**MEDIUM NW009** note 3001002: Requires system restart after implementation</li>
+<li>**HIGH NW007** note 3001003: Marked irreversible — rollback is restore/forward-fix only</li>
+<li>**MEDIUM NW010** note 3001003: TCI note — SPAM import of the TCI package precedes SNOTE implementation</li>
+<li>**CRITICAL NW003** note 3001004: Conflicts with 3001002, which is also in the plan</li>
+<li>**CRITICAL NW013** note 3001002 @DEV: Kernel 7.89 below minimum 7.93</li>
+<li>**CRITICAL NW016** note 3001003 @DEV: S4CORE 107/2 below minimum 107/4</li>
+<li>**MEDIUM NW017** note 3001002: Object PROG:ZEXAMPLE_A also touched by 3001001 — implement in plan order, retest both</li>
+
+<h2>Sequence by system</h2>
+
+<li>**DEV (DEV)**: 3001002, 3001003, 3001004</li>
+<li>**QAS (QAS)**: 3001001, 3001002, 3001003, 3001004</li>
+<li>**PRD (PRD)**: 3001001, 3001002, 3001003, 3001004</li>
+
+<h2>Transport plan</h2>
+
+<li>anon-1671c4c930 [S4CORE] workbench + TCI (SPAM first): notes 3001003</li>
+<li>anon-11959fe00b [SAP_BASIS] workbench: notes 3001001, 3001002, 3001004</li>
+
+<h2>Manual-step checklist</h2>
+
+<li>[ ] (implementation (DEV)) note 3001001 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (post-implementation (DEV)) note 3001001 — Run report ZEXAMPLE_SETUP in DEV · owner: developer · evidence: screenshot/log + transport entry</li>
+<li>[ ] (transport) note 3001001 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (pre-implementation (DEV)) note 3001002 — Create customizing entry in ZEXAMPLE_CUST · owner: functional-team · evidence: screenshot/log + transport entry</li>
+<li>[ ] (implementation (DEV)) note 3001002 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (transport) note 3001002 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (post-import) note 3001002 — Restart system in agreed window, verify work processes and jobs · owner: basis-team · evidence: SM50/SM37 check</li>
+<li>[ ] (pre-implementation (DEV)) note 3001003 — Import TCI package via SPAM, then implement in SNOTE · owner: basis-team · evidence: SPAM log</li>
+<li>[ ] (implementation (DEV)) note 3001003 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (post-implementation (DEV)) note 3001003 — Verify customizing table content ZEXAMPLE_CUST · owner: functional-team · evidence: screenshot/log + transport entry</li>
+<li>[ ] (transport) note 3001003 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+<li>[ ] (implementation (DEV)) note 3001004 — Download signed note, implement in SNOTE in DEV, assign transport, review object changes · owner: basis-team · evidence: SNOTE status + transport</li>
+<li>[ ] (transport) note 3001004 — Release transport, import QAS, retest; import PRD only after QAS sign-off. Never run SNOTE in QAS/PRD · owner: basis-team · evidence: STMS import log RC=0/4</li>
+
+<h2>Test plan</h2>
+
+<li>note 3001001 · PROG:ZEXAMPLE_A: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3001001 · TABL:ZEXAMPLE_T: Dictionary activation check + dependent program smoke test</li>
+<li>note 3001002 · CLAS:ZCL_EXAMPLE: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3001002 · PROG:ZEXAMPLE_A: Unit/regression test of changed code path + symptom reproduction</li>
+<li>note 3001003 · TABL:ZEXAMPLE_T2: Dictionary activation check + dependent program smoke test</li>
+<li>note 3001004 · PROG:ZEXAMPLE_B: Unit/regression test of changed code path + symptom reproduction</li>
+
+<h2>Flags</h2>
+
+<li>Downtime: none</li>
+<li>Restart: 3001002</li>
+<li>TCI: 3001003</li>
+<li>Irreversible: 3001003</li>
+
+<h2>Rollback plan</h2>
+
+<li>Before DEV implementation: record note versions and object versions; ensure transports are not yet released.</li>
+<li>Note 3001001: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3001002: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3001004: de-implement via SNOTE reset in DEV, transport the reset through QAS/PRD in reverse order.</li>
+<li>Note 3001003: IRREVERSIBLE — rollback is system restore or forward-fix note only; get explicit approval.</li>
+<li>Manual steps: reverse customizing/table-content changes from recorded before-values in the checklist evidence.</li>
+<li>If PRD import fails mid-sequence: stop, do not import later transports, assess with sap-import-guard before retrying.</li>
+
+<h2>Input hashes (SHA-256)</h2>
+
+<li>notes.json: `79eccf2a89bd06c3dfb4c592fe05af48edaa2515f3b37313f0f1c1d3fa2d36ab`</li>
+<li>systems.json: `f38e581da14f016289c624be431bb5e99a6b68af265c1b98d1f44678661ce68b`</li>
+<li>implemented.csv: `ceb26ecd15b944bf30fe7a8fbf2e77636e37d6d16cb984d85e05a9d100a456da`</li>
+</body></html>
