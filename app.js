@@ -28,3 +28,27 @@
   });
   refresh();
 })();
+(() => {
+  const buttons = [...document.querySelectorAll('[data-note]')];
+  const findings = [...document.querySelectorAll('[data-finding]')];
+  const reset = document.querySelector('#reset');
+  const empty = document.querySelector('#empty');
+  function filter(note) {
+    buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.note === note)));
+    reset.setAttribute('aria-pressed', String(!note));
+    findings.forEach(f => {f.hidden = !!note && f.dataset.finding !== note;});
+    empty.hidden = findings.some(f => !f.hidden);
+    if (window.gsap && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const visible = findings.filter(f => !f.hidden);
+      window.gsap.killTweensOf([...findings, empty]);
+      window.gsap.fromTo(visible.length ? visible : [empty], {x: -8, opacity: .65}, {x: 0, opacity: 1, duration: .32, stagger: .045, ease: 'power2.out', clearProps: 'transform,opacity'});
+    }
+  }
+  buttons.forEach(b => b.addEventListener('click', () => filter(b.getAttribute('aria-pressed') === 'true' ? null : b.dataset.note)));
+  reset.addEventListener('click', () => filter(null));
+})();
+
+(() => {
+  if (!window.gsap || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  window.gsap.fromTo('.note .dot', {scale: .8}, {scale: 1, duration: .5, stagger: .1, ease: 'power2.out', clearProps: 'transform'});
+})();
