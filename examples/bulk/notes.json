@@ -10,6 +10,8 @@
       "PROG:ZBULK_0"
     ],
     "reversible": false,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "required",
     "manualPre": [
       "Create customizing entry in ZCUST"
     ],
@@ -21,6 +23,7 @@
     "status": "Obsolete",
     "includedIn": "SAP_BASIS:758/9",
     "tci": true,
+    "tciReady": true,
     "kernelMin": "7.99",
     "downtime": true
   },
@@ -34,7 +37,9 @@
     "objects": [
       "PROG:ZBULK_1"
     ],
-    "reversible": true
+    "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "none"
   },
   {
     "note": "3100002",
@@ -46,7 +51,9 @@
     "objects": [
       "PROG:ZBULK_2"
     ],
-    "reversible": true
+    "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "none"
   },
   {
     "note": "3100003",
@@ -58,7 +65,9 @@
     "objects": [
       "PROG:ZBULK_3"
     ],
-    "reversible": true
+    "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "none"
   },
   {
     "note": "3100004",
@@ -71,6 +80,8 @@
       "PROG:ZBULK_4"
     ],
     "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "required",
     "manualPost": [
       "Run report ZSETUP"
     ]
@@ -86,6 +97,8 @@
       "PROG:ZBULK_5"
     ],
     "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "required",
     "manualPre": [
       "Create customizing entry in ZCUST"
     ]
@@ -100,7 +113,9 @@
     "objects": [
       "PROG:ZBULK_6"
     ],
-    "reversible": true
+    "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "none"
   },
   {
     "note": "3100007",
@@ -112,7 +127,9 @@
     "objects": [
       "PROG:ZBULK_7"
     ],
-    "reversible": true
+    "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "none"
   },
   {
     "note": "3100008",
@@ -125,6 +142,8 @@
       "PROG:ZBULK_8"
     ],
     "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "required",
     "manualPost": [
       "Run report ZSETUP"
     ]
@@ -140,6 +159,8 @@
       "PROG:ZBULK_9"
     ],
     "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "none",
     "prerequisites": [
       "3100008"
     ]
@@ -155,10 +176,13 @@
       "PROG:ZBULK_10"
     ],
     "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "required",
     "manualPre": [
       "Create customizing entry in ZCUST"
     ],
-    "tci": true
+    "tci": true,
+    "tciReady": false
   },
   {
     "note": "3100011",
@@ -171,6 +195,8 @@
       "PROG:ZBULK_11"
     ],
     "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "none",
     "status": "Obsolete"
   },
   {
@@ -184,6 +210,8 @@
       "PROG:ZBULK_12"
     ],
     "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "required",
     "manualPost": [
       "Run report ZSETUP"
     ]
@@ -199,6 +227,8 @@
       "PROG:ZBULK_13"
     ],
     "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "required",
     "manualPost": [
       "Verify customizing table content",
       "Check result with functional team"
@@ -214,7 +244,9 @@
     "objects": [
       "PROG:ZBULK_14"
     ],
-    "reversible": true
+    "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "none"
   },
   {
     "note": "3100015",
@@ -227,6 +259,8 @@
       "PROG:ZBULK_15"
     ],
     "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "required",
     "manualPre": [
       "Create customizing entry in ZCUST"
     ],
@@ -243,6 +277,8 @@
       "PROG:ZBULK_16"
     ],
     "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "required",
     "manualPost": [
       "Run report ZSETUP"
     ]
@@ -257,7 +293,9 @@
     "objects": [
       "PROG:ZBULK_17"
     ],
-    "reversible": true
+    "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "none"
   },
   {
     "note": "3100018",
@@ -270,6 +308,8 @@
       "PROG:ZBULK_18"
     ],
     "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "none",
     "prerequisites": [
       "3100017"
     ]
@@ -285,6 +325,8 @@
       "PROG:ZBULK_19"
     ],
     "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "none",
     "supersededBy": "3100018"
   },
   {
@@ -298,13 +340,16 @@
       "PROG:ZBULK_20"
     ],
     "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "required",
     "manualPre": [
       "Create customizing entry in ZCUST"
     ],
     "manualPost": [
       "Run report ZSETUP"
     ],
-    "tci": true
+    "tci": true,
+    "tciReady": true
   },
   {
     "note": "3100021",
@@ -316,7 +361,9 @@
     "objects": [
       "PROG:ZBULK_21"
     ],
-    "reversible": true
+    "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "none"
   },
   {
     "note": "3100022",
@@ -329,6 +376,8 @@
       "PROG:ZBULK_22"
     ],
     "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "none",
     "status": "Obsolete"
   },
   {
@@ -341,7 +390,9 @@
     "objects": [
       "PROG:ZBULK_23"
     ],
-    "reversible": false
+    "reversible": false,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "none"
   },
   {
     "note": "3100024",
@@ -354,6 +405,8 @@
       "PROG:ZBULK_24"
     ],
     "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "required",
     "manualPost": [
       "Run report ZSETUP"
     ]
@@ -369,6 +422,8 @@
       "PROG:ZBULK_25"
     ],
     "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "required",
     "manualPre": [
       "Create customizing entry in ZCUST"
     ]
@@ -384,6 +439,8 @@
       "PROG:ZBULK_26"
     ],
     "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "required",
     "manualPost": [
       "Verify customizing table content",
       "Check result with functional team"
@@ -400,6 +457,8 @@
       "PROG:ZBULK_27"
     ],
     "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "none",
     "prerequisites": [
       "3100026"
     ]
@@ -415,6 +474,8 @@
       "PROG:ZBULK_28"
     ],
     "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "required",
     "manualPost": [
       "Run report ZSETUP"
     ]
@@ -430,6 +491,8 @@
       "PROG:ZBULK_29"
     ],
     "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "none",
     "kernelMin": "7.99"
   },
   {
@@ -443,11 +506,14 @@
       "PROG:ZBULK_30"
     ],
     "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "required",
     "manualPre": [
       "Create customizing entry in ZCUST"
     ],
     "includedIn": "SAP_BASIS:758/9",
-    "tci": true
+    "tci": true,
+    "tciReady": false
   },
   {
     "note": "3100031",
@@ -460,6 +526,8 @@
       "PROG:ZBULK_31"
     ],
     "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "none",
     "downtime": true
   },
   {
@@ -473,6 +541,8 @@
       "PROG:ZBULK_32"
     ],
     "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "required",
     "manualPost": [
       "Run report ZSETUP"
     ]
@@ -488,6 +558,8 @@
       "PROG:ZBULK_33"
     ],
     "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "none",
     "status": "Obsolete"
   },
   {
@@ -500,7 +572,9 @@
     "objects": [
       "PROG:ZBULK_34"
     ],
-    "reversible": true
+    "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "none"
   },
   {
     "note": "3100035",
@@ -513,6 +587,8 @@
       "PROG:ZBULK_35"
     ],
     "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "required",
     "manualPre": [
       "Create customizing entry in ZCUST"
     ]
@@ -528,6 +604,8 @@
       "PROG:ZBULK_36"
     ],
     "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "required",
     "prerequisites": [
       "3100035"
     ],
@@ -545,7 +623,9 @@
     "objects": [
       "PROG:ZBULK_37"
     ],
-    "reversible": true
+    "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "none"
   },
   {
     "note": "3100038",
@@ -558,6 +638,8 @@
       "PROG:ZBULK_38"
     ],
     "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "none",
     "supersededBy": "3100037"
   },
   {
@@ -571,6 +653,8 @@
       "PROG:ZBULK_39"
     ],
     "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "required",
     "manualPost": [
       "Verify customizing table content",
       "Check result with functional team"
@@ -587,13 +671,16 @@
       "PROG:ZBULK_0"
     ],
     "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "required",
     "manualPre": [
       "Create customizing entry in ZCUST"
     ],
     "manualPost": [
       "Run report ZSETUP"
     ],
-    "tci": true
+    "tci": true,
+    "tciReady": true
   },
   {
     "note": "3100041",
@@ -605,7 +692,9 @@
     "objects": [
       "PROG:ZBULK_1"
     ],
-    "reversible": true
+    "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "none"
   },
   {
     "note": "3100042",
@@ -617,7 +706,9 @@
     "objects": [
       "PROG:ZBULK_2"
     ],
-    "reversible": true
+    "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "none"
   },
   {
     "note": "3100043",
@@ -629,7 +720,9 @@
     "objects": [
       "PROG:ZBULK_3"
     ],
-    "reversible": true
+    "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "none"
   },
   {
     "note": "3100044",
@@ -642,6 +735,8 @@
       "PROG:ZBULK_4"
     ],
     "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "required",
     "manualPost": [
       "Run report ZSETUP"
     ],
@@ -658,6 +753,8 @@
       "PROG:ZBULK_5"
     ],
     "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "required",
     "prerequisites": [
       "3100044"
     ],
@@ -676,7 +773,9 @@
     "objects": [
       "PROG:ZBULK_6"
     ],
-    "reversible": false
+    "reversible": false,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "none"
   },
   {
     "note": "3100047",
@@ -688,7 +787,9 @@
     "objects": [
       "PROG:ZBULK_7"
     ],
-    "reversible": true
+    "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "none"
   },
   {
     "note": "3100048",
@@ -701,6 +802,8 @@
       "PROG:ZBULK_8"
     ],
     "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "required",
     "manualPost": [
       "Run report ZSETUP"
     ]
@@ -715,7 +818,9 @@
     "objects": [
       "PROG:ZBULK_9"
     ],
-    "reversible": true
+    "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "none"
   },
   {
     "note": "3100050",
@@ -728,10 +833,13 @@
       "PROG:ZBULK_10"
     ],
     "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "required",
     "manualPre": [
       "Create customizing entry in ZCUST"
     ],
-    "tci": true
+    "tci": true,
+    "tciReady": false
   },
   {
     "note": "3100051",
@@ -743,7 +851,9 @@
     "objects": [
       "PROG:ZBULK_11"
     ],
-    "reversible": true
+    "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "none"
   },
   {
     "note": "3100052",
@@ -756,6 +866,8 @@
       "PROG:ZBULK_12"
     ],
     "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "required",
     "manualPost": [
       "Run report ZSETUP",
       "Verify customizing table content",
@@ -772,7 +884,9 @@
     "objects": [
       "PROG:ZBULK_13"
     ],
-    "reversible": true
+    "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "none"
   },
   {
     "note": "3100054",
@@ -785,6 +899,8 @@
       "PROG:ZBULK_14"
     ],
     "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "none",
     "prerequisites": [
       "3100053"
     ]
@@ -800,6 +916,8 @@
       "PROG:ZBULK_15"
     ],
     "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "required",
     "manualPre": [
       "Create customizing entry in ZCUST"
     ],
@@ -816,6 +934,8 @@
       "PROG:ZBULK_16"
     ],
     "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "required",
     "manualPost": [
       "Run report ZSETUP"
     ]
@@ -831,6 +951,8 @@
       "PROG:ZBULK_17"
     ],
     "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "none",
     "supersededBy": "3100056"
   },
   {
@@ -844,6 +966,8 @@
       "PROG:ZBULK_18"
     ],
     "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "none",
     "kernelMin": "7.99"
   },
   {
@@ -856,7 +980,9 @@
     "objects": [
       "PROG:ZBULK_19"
     ],
-    "reversible": true
+    "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "none"
   },
   {
     "note": "3100060",
@@ -869,6 +995,8 @@
       "PROG:ZBULK_20"
     ],
     "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "required",
     "manualPre": [
       "Create customizing entry in ZCUST"
     ],
@@ -876,7 +1004,8 @@
       "Run report ZSETUP"
     ],
     "includedIn": "SAP_BASIS:758/9",
-    "tci": true
+    "tci": true,
+    "tciReady": true
   },
   {
     "note": "3100061",
@@ -888,7 +1017,9 @@
     "objects": [
       "PROG:ZBULK_21"
     ],
-    "reversible": true
+    "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "none"
   },
   {
     "note": "3100062",
@@ -901,6 +1032,8 @@
       "PROG:ZBULK_22"
     ],
     "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "none",
     "downtime": true
   },
   {
@@ -914,6 +1047,8 @@
       "PROG:ZBULK_23"
     ],
     "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "none",
     "prerequisites": [
       "3100062"
     ]
@@ -929,6 +1064,8 @@
       "PROG:ZBULK_24"
     ],
     "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "required",
     "manualPost": [
       "Run report ZSETUP"
     ]
@@ -944,6 +1081,8 @@
       "PROG:ZBULK_25"
     ],
     "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "required",
     "manualPre": [
       "Create customizing entry in ZCUST"
     ],
@@ -963,6 +1102,8 @@
       "PROG:ZBULK_26"
     ],
     "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "none",
     "status": "Obsolete"
   },
   {
@@ -975,7 +1116,9 @@
     "objects": [
       "PROG:ZBULK_27"
     ],
-    "reversible": true
+    "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "none"
   },
   {
     "note": "3100068",
@@ -988,6 +1131,8 @@
       "PROG:ZBULK_28"
     ],
     "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "required",
     "manualPost": [
       "Run report ZSETUP"
     ]
@@ -1002,7 +1147,9 @@
     "objects": [
       "PROG:ZBULK_29"
     ],
-    "reversible": false
+    "reversible": false,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "none"
   },
   {
     "note": "3100070",
@@ -1015,10 +1162,13 @@
       "PROG:ZBULK_30"
     ],
     "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "required",
     "manualPre": [
       "Create customizing entry in ZCUST"
     ],
-    "tci": true
+    "tci": true,
+    "tciReady": false
   },
   {
     "note": "3100071",
@@ -1030,7 +1180,9 @@
     "objects": [
       "PROG:ZBULK_31"
     ],
-    "reversible": true
+    "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "none"
   },
   {
     "note": "3100072",
@@ -1043,6 +1195,8 @@
       "PROG:ZBULK_32"
     ],
     "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "required",
     "prerequisites": [
       "3100071"
     ],
@@ -1060,7 +1214,9 @@
     "objects": [
       "PROG:ZBULK_33"
     ],
-    "reversible": true
+    "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "none"
   },
   {
     "note": "3100074",
@@ -1072,7 +1228,9 @@
     "objects": [
       "PROG:ZBULK_34"
     ],
-    "reversible": true
+    "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "none"
   },
   {
     "note": "3100075",
@@ -1085,6 +1243,8 @@
       "PROG:ZBULK_35"
     ],
     "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "required",
     "manualPre": [
       "Create customizing entry in ZCUST"
     ],
@@ -1101,6 +1261,8 @@
       "PROG:ZBULK_36"
     ],
     "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "required",
     "manualPost": [
       "Run report ZSETUP"
     ],
@@ -1117,6 +1279,8 @@
       "PROG:ZBULK_37"
     ],
     "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "none",
     "status": "Obsolete"
   },
   {
@@ -1130,6 +1294,8 @@
       "PROG:ZBULK_38"
     ],
     "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "required",
     "manualPost": [
       "Verify customizing table content",
       "Check result with functional team"
@@ -1145,7 +1311,9 @@
     "objects": [
       "PROG:ZBULK_39"
     ],
-    "reversible": true
+    "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "none"
   },
   {
     "note": "3100080",
@@ -1158,13 +1326,16 @@
       "PROG:ZBULK_0"
     ],
     "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "required",
     "manualPre": [
       "Create customizing entry in ZCUST"
     ],
     "manualPost": [
       "Run report ZSETUP"
     ],
-    "tci": true
+    "tci": true,
+    "tciReady": true
   },
   {
     "note": "3100081",
@@ -1177,6 +1348,8 @@
       "PROG:ZBULK_1"
     ],
     "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "none",
     "prerequisites": [
       "3100080"
     ]
@@ -1191,7 +1364,9 @@
     "objects": [
       "PROG:ZBULK_2"
     ],
-    "reversible": true
+    "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "none"
   },
   {
     "note": "3100083",
@@ -1203,7 +1378,9 @@
     "objects": [
       "PROG:ZBULK_3"
     ],
-    "reversible": true
+    "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "none"
   },
   {
     "note": "3100084",
@@ -1216,6 +1393,8 @@
       "PROG:ZBULK_4"
     ],
     "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "required",
     "manualPost": [
       "Run report ZSETUP"
     ]
@@ -1231,6 +1410,8 @@
       "PROG:ZBULK_5"
     ],
     "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "required",
     "manualPre": [
       "Create customizing entry in ZCUST"
     ]
@@ -1245,7 +1426,9 @@
     "objects": [
       "PROG:ZBULK_6"
     ],
-    "reversible": true
+    "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "none"
   },
   {
     "note": "3100087",
@@ -1258,6 +1441,8 @@
       "PROG:ZBULK_7"
     ],
     "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "none",
     "kernelMin": "7.99"
   },
   {
@@ -1271,6 +1456,8 @@
       "PROG:ZBULK_8"
     ],
     "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "required",
     "manualPost": [
       "Run report ZSETUP"
     ],
@@ -1286,7 +1473,9 @@
     "objects": [
       "PROG:ZBULK_9"
     ],
-    "reversible": true
+    "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "none"
   },
   {
     "note": "3100090",
@@ -1299,6 +1488,8 @@
       "PROG:ZBULK_10"
     ],
     "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "required",
     "prerequisites": [
       "3100089"
     ],
@@ -1306,7 +1497,8 @@
       "Create customizing entry in ZCUST"
     ],
     "includedIn": "SAP_BASIS:758/9",
-    "tci": true
+    "tci": true,
+    "tciReady": false
   },
   {
     "note": "3100091",
@@ -1319,6 +1511,8 @@
       "PROG:ZBULK_11"
     ],
     "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "required",
     "manualPost": [
       "Verify customizing table content",
       "Check result with functional team"
@@ -1335,6 +1529,8 @@
       "PROG:ZBULK_12"
     ],
     "reversible": false,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "required",
     "manualPost": [
       "Run report ZSETUP"
     ]
@@ -1350,6 +1546,8 @@
       "PROG:ZBULK_13"
     ],
     "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "none",
     "downtime": true
   },
   {
@@ -1362,7 +1560,9 @@
     "objects": [
       "PROG:ZBULK_14"
     ],
-    "reversible": true
+    "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "none"
   },
   {
     "note": "3100095",
@@ -1375,6 +1575,8 @@
       "PROG:ZBULK_15"
     ],
     "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "required",
     "manualPre": [
       "Create customizing entry in ZCUST"
     ],
@@ -1391,6 +1593,8 @@
       "PROG:ZBULK_16"
     ],
     "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "required",
     "manualPost": [
       "Run report ZSETUP"
     ]
@@ -1405,7 +1609,9 @@
     "objects": [
       "PROG:ZBULK_17"
     ],
-    "reversible": true
+    "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "none"
   },
   {
     "note": "3100098",
@@ -1417,7 +1623,9 @@
     "objects": [
       "PROG:ZBULK_18"
     ],
-    "reversible": true
+    "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "none"
   },
   {
     "note": "3100099",
@@ -1430,6 +1638,8 @@
       "PROG:ZBULK_19"
     ],
     "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "none",
     "prerequisites": [
       "3100098"
     ],
@@ -1446,13 +1656,16 @@
       "PROG:ZBULK_20"
     ],
     "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "required",
     "manualPre": [
       "Create customizing entry in ZCUST"
     ],
     "manualPost": [
       "Run report ZSETUP"
     ],
-    "tci": true
+    "tci": true,
+    "tciReady": true
   },
   {
     "note": "3100101",
@@ -1464,7 +1677,9 @@
     "objects": [
       "PROG:ZBULK_21"
     ],
-    "reversible": true
+    "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "none"
   },
   {
     "note": "3100102",
@@ -1476,7 +1691,9 @@
     "objects": [
       "PROG:ZBULK_22"
     ],
-    "reversible": true
+    "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "none"
   },
   {
     "note": "3100103",
@@ -1488,7 +1705,9 @@
     "objects": [
       "PROG:ZBULK_23"
     ],
-    "reversible": true
+    "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "none"
   },
   {
     "note": "3100104",
@@ -1501,6 +1720,8 @@
       "PROG:ZBULK_24"
     ],
     "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "required",
     "manualPost": [
       "Run report ZSETUP",
       "Verify customizing table content",
@@ -1518,6 +1739,8 @@
       "PROG:ZBULK_25"
     ],
     "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "required",
     "manualPre": [
       "Create customizing entry in ZCUST"
     ],
@@ -1533,7 +1756,9 @@
     "objects": [
       "PROG:ZBULK_26"
     ],
-    "reversible": true
+    "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "none"
   },
   {
     "note": "3100107",
@@ -1545,7 +1770,9 @@
     "objects": [
       "PROG:ZBULK_27"
     ],
-    "reversible": true
+    "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "none"
   },
   {
     "note": "3100108",
@@ -1558,6 +1785,8 @@
       "PROG:ZBULK_28"
     ],
     "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "required",
     "prerequisites": [
       "3100107"
     ],
@@ -1575,7 +1804,9 @@
     "objects": [
       "PROG:ZBULK_29"
     ],
-    "reversible": true
+    "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "none"
   },
   {
     "note": "3100110",
@@ -1588,11 +1819,14 @@
       "PROG:ZBULK_30"
     ],
     "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "required",
     "manualPre": [
       "Create customizing entry in ZCUST"
     ],
     "status": "Obsolete",
-    "tci": true
+    "tci": true,
+    "tciReady": false
   },
   {
     "note": "3100111",
@@ -1604,7 +1838,9 @@
     "objects": [
       "PROG:ZBULK_31"
     ],
-    "reversible": true
+    "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "none"
   },
   {
     "note": "3100112",
@@ -1617,6 +1853,8 @@
       "PROG:ZBULK_32"
     ],
     "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "required",
     "manualPost": [
       "Run report ZSETUP"
     ]
@@ -1631,7 +1869,9 @@
     "objects": [
       "PROG:ZBULK_33"
     ],
-    "reversible": true
+    "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "none"
   },
   {
     "note": "3100114",
@@ -1644,6 +1884,8 @@
       "PROG:ZBULK_34"
     ],
     "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "none",
     "supersededBy": "3100113"
   },
   {
@@ -1657,6 +1899,8 @@
       "PROG:ZBULK_35"
     ],
     "reversible": false,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "required",
     "manualPre": [
       "Create customizing entry in ZCUST"
     ]
@@ -1672,6 +1916,8 @@
       "PROG:ZBULK_36"
     ],
     "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "required",
     "manualPost": [
       "Run report ZSETUP"
     ],
@@ -1688,6 +1934,8 @@
       "PROG:ZBULK_37"
     ],
     "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "required",
     "prerequisites": [
       "3100116"
     ],
@@ -1706,7 +1954,9 @@
     "objects": [
       "PROG:ZBULK_38"
     ],
-    "reversible": true
+    "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "none"
   },
   {
     "note": "3100119",
@@ -1718,7 +1968,9 @@
     "objects": [
       "PROG:ZBULK_39"
     ],
-    "reversible": true
+    "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "none"
   },
   {
     "note": "3100001",
@@ -1730,6 +1982,8 @@
     "objects": [
       "PROG:ZBULK_1"
     ],
-    "reversible": true
+    "reversible": true,
+    "snoteApplicability": "applicable",
+    "manualActivityStatus": "none"
   }
 ]
