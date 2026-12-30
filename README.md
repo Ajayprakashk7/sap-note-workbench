@@ -13,9 +13,9 @@ SNOTE implements corrections inside one system. It does not plan the whole chang
 
 ## Hundreds of notes?
 
-SNOTE batches execution; the bottleneck is deciding which notes. The bulk funnel: relevance filter -> superseded-by-SP/TCI pruning -> compatibility matrix (every note x system, unknown never compatible) -> waves of compatible notes (TCI candidates flagged) -> manual activities consolidated across notes by owner -> exception-only human review.
+Native SNOTE Batch Processing batches execution; the bottleneck is deciding which notes may enter a batch. This tool prepares waves for native SNOTE Batch Processing — it is not a replacement implementation engine and never implements anything itself. The bulk funnel: relevance filter -> superseded/SP pruning (per system; DEV inclusion never prunes QAS/PRD; an obsolete version that is implemented is never pruned) -> compatibility matrix (every note x system, prerequisite completion requires exact version + exact system, unknown never compatible) -> automatic-candidate gate (manual/unknown activity, missing SNOTE applicability, locked objects and unready TCI are excluded) -> waves in topological order (never re-sorted by risk/component) -> manual activities register (transportable consolidated across notes; nontransportable repeated per system, never consolidated across systems) -> exception-only human review.
 
-120-note fictional sample (`examples/bulk`): 25 pruned with reasons, 91 ready in 4 waves, 4 blocked, 15 exceptions, 4 consolidated manual activities. Time model is an estimate, printed in every report: 88h one-by-one vs 21.1h funnel. 500 notes planned in 36ms.
+120-note fictional sample (`examples/bulk`): 25 pruned with reasons, 49 automatic candidates in 2 waves, 52 exceptions, 10 manual activities (nontransportable counted per system). Time model is an estimate, printed in every report: 88h one-by-one vs 37.1h funnel.
 
 ## Quickstart (<60s, clone-and-run; npm not yet published)
 
@@ -39,13 +39,13 @@ Full evidence pack: [examples/sample-report.md](examples/sample-report.md) (MD/H
 
 ## Inputs (metadata only — never paste SAP Note body text)
 
-`notes.json|csv`: note, version, component, priority, prerequisites, conflicts, supersedes, correctionInstructions, manualPre/manualPost (`;`-separated), objects (`PROG:ZX;TABL:ZT`), kernelMin, componentMin (`S4CORE:107/4`), downtime, restart, tci, reversible.
+`notes.json|csv`: note, version, component, priority, prerequisites (exact-version form `3001001:3`), conflicts, supersedes, correctionInstructions, manualPre/manualPost (`;`-separated; mark `[transportable]`/`[nontransportable]` to override classification), manualActivityStatus (`none|required|unknown`; missing = unknown), snoteApplicability (`applicable|not-applicable|unknown`; missing = unknown), lockedObjects, objects (`PROG:ZX;TABL:ZT`), kernelMin, componentMin (`S4CORE:107/4`), downtime, restart, tci, tciReady, reversible, status, supersededBy, includedIn, componentMax.
 `systems.json|csv`: sid, role (DEV/QAS/PRD), kernel, components.
 `implemented.csv|json` (optional), `config.json` (optional: baseline accepted risks with expiry, owner mapping). See [docs/input-contract.md](docs/input-contract.md).
 
-## Rules NW000–NW018
+## Rules NW000–NW024
 
-Missing input = INCOMPLETE (never OK) · duplicate metadata · missing prerequisite · conflict · superseded note in plan · missing component · empty metadata · irreversible · downtime · restart · TCI/SPAM · prerequisite cycle · no DEV · kernel below minimum / unknown · component below minimum / unknown · object collision · no test objects. Verdicts GO / GO-WITH-CAUTION / NO-GO / INCOMPLETE; CI exits 0/1/2.
+Missing input = INCOMPLETE (never OK) · duplicate metadata · missing prerequisite · conflict · superseded note in plan · missing component · empty metadata · irreversible · downtime · restart · TCI/SPAM · prerequisite cycle · no DEV · kernel below minimum / unknown · component below minimum / unknown · object collision · no test objects · NW019 obsolete version implemented (never pruned) · NW023 locked objects · NW024 TCI package not ready. Verdicts GO / GO-WITH-CAUTION / NO-GO / INCOMPLETE; CI exits 0/1/2.
 
 ## Library
 
