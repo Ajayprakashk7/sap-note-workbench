@@ -27,6 +27,8 @@ cd sap-note-workbench && npm ci --ignore-scripts && npm run build
 node dist/cli.js plan examples/sample --as-of 2026-12-30 --out examples --name sample-report
 ```
 
+To start your own input directory, run `node dist/cli.js init input`. Replace the fictional rows in `notes.csv` (including prerequisites and manual steps), `systems.csv` and `implemented.csv`, then run `node dist/cli.js plan input`. Omitting the directory writes to the current directory. Existing templates are protected unless you pass `--force`. The single DEV example is intentionally incomplete and cannot establish readiness. Use a fresh directory because JSON notes and systems take precedence over CSV.
+
 Real output on the fictional sample:
 
 ```
